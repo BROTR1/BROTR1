@@ -2,6 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+(function () {
+  try {
+    const url = new URL(window.location.href);
+    let changed = false;
+    for (const key of Array.from(url.searchParams.keys())) {
+      if (/^utm_/i.test(key) || /^(fbclid|gclid|msclkid)$/i.test(key)) {
+        url.searchParams.delete(key);
+        changed = true;
+      }
+    }
+    if (changed) history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+  } catch (_) { /* Leave URL unchanged if cleanup is unavailable. */ }
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="BROTR — official home of Minecraft mods, games, applications, websites, community resources and official profiles.">
 <meta name="theme-color" content="#0c0d0e">
