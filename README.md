@@ -28,6 +28,16 @@ I create Minecraft mods, games, and applications with a focus on engaging gamepl
 - Games · Applications · Gameplay systems
 - Interface design · Customization · Localization
 
+## Project hub
+
+| Resources | Links |
+| :--- | :--- |
+| Community support | [Hub](COMMUNITY.md) · [Bug reports](https://github.com/BROTR1/BROTR1/issues/new?template=bug_report.md) · [Suggestions](https://github.com/BROTR1/BROTR1/issues/new?template=feature_request.md) |
+| Documentation | [Guides & commands](docs/GUIDES.md) · [Security](SECURITY.md) |
+| Development | [Roadmap](ROADMAP.md) · [Announcements](ANNOUNCEMENTS.md) |
+| Community contributions | [Translations](https://github.com/BROTR1/Mahoraga-Wheel-Translations) · [Credits](CONTRIBUTORS.md) |
+| Official information | [Project statistics](STATS.md) · [Verified links](LINKS.md) |
+
 ## Community
 
 I'm working toward an international community around my current and future projects. Feedback, suggestions, bug reports, and voluntary translation contributions are welcome.
