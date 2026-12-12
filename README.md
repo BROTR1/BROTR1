@@ -1,36 +1,44 @@
 <h1 align="center">BROTR</h1>
-<p align="center"><strong>Minecraft Mod Developer · Game & App Creator</strong></p>
-<p align="center">Building immersive systems, creative gameplay experiences, and community-driven projects.</p>
-<p align="center"><a href="https://www.curseforge.com/members/brotr/projects">CurseForge Projects</a> · <a href="https://github.com/BROTR1/Mahoraga-Wheel-Translations">Community Translations</a></p>
-
----
-
-## Featured Projects
-
-| Project | Description | Links |
-| :--- | :--- | :--- |
-| **Mahoraga Wheel: Absolute Adaptation** | A wearable adaptation wheel with progressive resistance, cinematic effects, and customizable gameplay. | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/mahoraga-wheel-absolute-adaptation) · [Translations](https://github.com/BROTR1/Mahoraga-Wheel-Translations) |
-| **Levelist: SYSTEM** | A Minecraft progression experience featuring leveling, character development, abilities, and quests. | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/levelist-system) |
-
-## Development Focus
-
-- Minecraft Java Edition modding with Forge and NeoForge
-- Gameplay systems, progression, customization, and interfaces
-- Game and application development
-- Localization, accessibility, and community feedback
-
-## Community & Contributions
-
-I'm building a welcoming international community around my current and future projects. Feedback, suggestions, bug reports, and translation contributions are always appreciated.
-
-- **Feedback and bug reports:** Use the relevant project's CurseForge page.
-- **Translations:** See the [translation repository and contribution guidelines](https://github.com/BROTR1/Mahoraga-Wheel-Translations).
-- **Support:** If you enjoy a project, consider sharing it with other players.
-
-## Project Availability
-
-Published releases are available on CurseForge. Public translation repositories are separate from the closed-source mod projects. Please respect each project's stated license and contribution guidelines.
-
----
-
+<p align="center"><strong>Mod Developer · Game & App Creator</strong></p>
 <p align="center">Create. Improve. Evolve.</p>
+<p align="center">
+  <a href="https://www.curseforge.com/members/brotr/projects">CurseForge</a> &nbsp;·&nbsp;
+  <a href="https://github.com/BROTR1?tab=repositories">Projects</a> &nbsp;·&nbsp;
+  <a href="https://github.com/BROTR1/Mahoraga-Wheel-Translations">Translations</a>
+</p>
+
+---
+
+## About
+
+I create Minecraft mods, games, and applications with a focus on engaging gameplay, thoughtful systems, customization, and polished user experiences. My goal is to build projects that players can enjoy and help shape through their feedback.
+
+## Published projects
+
+| Project | Overview |
+| :--- | :--- |
+| **[Mahoraga Wheel: Absolute Adaptation](https://www.curseforge.com/minecraft/mc-mods/mahoraga-wheel-absolute-adaptation)** | A wearable adaptation wheel with progressive resistance, cinematic effects, and configurable gameplay. Available for Minecraft 1.21.1 NeoForge and 1.20.1 Forge. |
+| **[Levelist: SYSTEM](https://www.curseforge.com/minecraft/mc-mods/levelist-system)** | A Minecraft progression experience centered on leveling and character development. |
+
+[Explore all published projects on CurseForge](https://www.curseforge.com/members/brotr/projects)
+
+## Development focus
+
+- Minecraft modding · Forge & NeoForge
+- Games · Applications · Gameplay systems
+- Interface design · Customization · Localization
+
+## Community
+
+I'm working toward an international community around my current and future projects. Feedback, suggestions, bug reports, and voluntary translation contributions are welcome.
+
+| Get involved | Where |
+| :--- | :--- |
+| Play, share & suggest improvements | [CurseForge projects](https://www.curseforge.com/members/brotr/projects) |
+| Contribute a translation | [Mahoraga Wheel Translations](https://github.com/BROTR1/Mahoraga-Wheel-Translations) |
+
+Published releases are distributed through CurseForge. Public translation repositories are separate from closed-source mod projects. Please respect each project's license and contribution guidelines.
+
+---
+
+<p align="center"><strong>BROTR</strong></p>
