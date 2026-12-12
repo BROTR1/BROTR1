@@ -477,6 +477,20 @@ html[data-motion="off"] .studio-ripple{display:none}
 .studio-contour-fan{opacity:.75}
 @media(max-width:650px){.hero h1{font-size:clamp(40px,11vw,65px)}.hero h1 em{font-size:clamp(26px,7vw,42px)}.strip{grid-template-columns:minmax(0,1fr)}.strip>div{padding:14px 16px}.studio-contours{opacity:.30}.hero-mark{width:min(58vw,245px)}}
 
+
+/* Stability pass 2: narrow screen and input behavior */
+.nav-tools{min-width:0;flex-shrink:0}.navlinks,.navlinks a{min-width:0}
+.hero .eyebrow{max-width:100%;white-space:normal}.hero .eyebrow span:not(.pip){min-width:0;overflow-wrap:anywhere}.hero .pip{flex:none}
+.language-panel{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+.search{flex:1 1 220px;max-width:340px}
+.command>div,.directory-card>div,.version>div,.empty-category>div,.strip>div{min-width:0}
+.command code{max-width:100%;white-space:pre-wrap}
+.project .actions{align-items:stretch}.project .actions .btn{justify-content:center}.project .actions .link{align-self:center}
+.btn:focus-visible,.language-option:focus-visible,.navlinks a:focus-visible,.menu-toggle:focus-visible,.motion-toggle:focus-visible{outline:2px solid var(--active-accent,#e1e7f2);outline-offset:2px}
+@media(max-width:1250px) and (min-width:651px){.navlinks{justify-content:flex-start;gap:4px 10px}.navlinks a{flex:0 1 auto}}
+@media(max-width:650px){.nav-tools{flex-wrap:wrap;justify-content:flex-end}.search{max-width:none}.project .actions .btn{flex:1 1 auto}.project .actions .link{flex:1 1 100%;justify-content:flex-start}.language-trigger,.motion-toggle,.menu-toggle{min-height:36px}.empty-category>div{flex:1}.empty-category p{overflow-wrap:anywhere}}
+@media(max-width:340px){.nav{gap:5px}.nav .brand{font-size:13px}.nav-tools{gap:3px}.hero h1{font-size:36px}.hero h1 em{font-size:25px}.strip strong{font-size:16px}.section-head h2{font-size:27px}}
+
 </style>
 </head>
 <body>
@@ -742,6 +756,7 @@ window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setT
 window.addEventListener("scroll",requestScene,{passive:true});window.addEventListener("hashchange",syncHash);document.addEventListener("visibilitychange",sync);
 if(reduced.addEventListener)reduced.addEventListener("change",sync);else if(reduced.addListener)reduced.addListener(sync);
 if("MutationObserver" in window)new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["data-motion"]});
+if("MutationObserver" in window){const visibilityObserver=new MutationObserver(()=>{if(selectedProject){const selected=document.getElementById(selectedProject);if(!selected||selected.hidden){selectedProject="";navigationUntil=0;requestScene();}}});document.querySelectorAll(".project[data-theme]").forEach(el=>visibilityObserver.observe(el,{attributes:true,attributeFilter:["hidden"]}));}
 resize();sync();syncHash();
 })();
 </script>
@@ -827,4 +842,12 @@ document.addEventListener("pointerdown",e=>{
 })();
 
 </script>
-</body></html>
+<script>(function(){
+"use strict";
+const nav=document.getElementById("navigation"),toggle=document.getElementById("menu");
+const mobile=matchMedia("(max-width:650px)");
+function closeMenu(){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}
+document.addEventListener("pointerdown",e=>{if(mobile.matches&&nav.classList.contains("open")&&!nav.contains(e.target)&&!toggle.contains(e.target))closeMenu();});
+if(mobile.addEventListener)mobile.addEventListener("change",closeMenu);else if(mobile.addListener)mobile.addListener(closeMenu);
+document.addEventListener("dragstart",e=>{if(e.target.closest(".brand img,.mark-core img"))e.preventDefault();});
+})();</script></body></html>
