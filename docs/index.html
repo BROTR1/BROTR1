@@ -747,6 +747,15 @@ html:not([data-motion="off"]):not([data-device-effects="lite"]) .hero-news-link:
 html[data-brotr-base="en"] [data-brotr-pane="tr"]:not(option),html[data-brotr-base="tr"] [data-brotr-pane="en"]:not(option){display:none!important}
 .language-panel{max-height:min(76vh,510px);overflow-y:auto;overscroll-behavior:contain}
 .language-option{min-width:0}.language-code{flex:none}.language-name{overflow-wrap:anywhere}
+
+/* Keep the ten-language control in the branded panel; the native list is only a no-JS fallback. */
+.language-panel{box-sizing:border-box;width:min(258px,calc(100vw - 24px));padding:6px;background:linear-gradient(156deg,#222e42,#111824 75%);border:1px solid color-mix(in srgb,var(--active-accent,#adbfdb) 33%,#283244);border-radius:13px;scrollbar-width:thin;scrollbar-color:#5f7591 transparent}
+.language-panel .language-panel-heading{position:sticky;top:-6px;z-index:1;padding:8px 8px 7px;background:#202a3c;border-radius:7px;color:#d3e0f3}
+.language-panel .language-option{min-height:40px;padding:6px 8px;gap:9px;white-space:normal}
+.language-panel .language-option[aria-pressed="true"]{background:#3c526a65;border-color:#7e9bbe6b;color:#fff}
+.language-panel .language-option:focus-visible{outline:2px solid #b5cdef;outline-offset:-2px}
+.language-panel .language-code{min-width:34px;text-align:center}
+@media(pointer:coarse){.language-panel .language-option{min-height:44px}}
 </style>
 </head>
 <body>
@@ -757,6 +766,83 @@ html[data-brotr-base="en"] [data-brotr-pane="tr"]:not(option),html[data-brotr-ba
 <nav class="navlinks" id="navigation" aria-label="Navigation"><a href="#main"><svg class="brotr-icon icon-home" data-icon="home" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H15v-7H9v7H3Z"/></svg><span lang="en">Home</span><span lang="tr">Ana Sayfa</span></a><a href="#announcements"><svg class="brotr-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v2a2 2 0 0 0 2 2h2l9 4V5l-9 4H6a2 2 0 0 0-2 2ZM8 15l1.5 4.5h3L11 16.4M20 9l2-1m-2 4h2m-2 3 2 1"/></svg><span lang="en">News</span><span lang="tr">Duyurular</span></a><a href="#projects"><svg class="brotr-icon icon-mods" data-icon="mods" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8.6 4.9v9.7L12 22.2l-8.6-4.8V7.7Zm-8.6 4.9 8.6 5 8.6-5M12 12.7v9.5"/><path class="icon-detail" d="m7.7 5.3 8.7 5v4.1l-3 1.7M7 12.3v3.4l2 1.2"/></svg><span lang="en">Mods</span><span lang="tr">Modlar</span></a><a href="#games"><svg class="brotr-icon icon-games" data-icon="games" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 6.5h8.8c2.3 0 3.5 1.6 4.2 4l1.2 5.2c.7 3.2-2.5 4.8-4.5 2.6L15 16H9l-2.3 2.3c-2 2.2-5.2.6-4.5-2.6l1.2-5.2c.7-2.4 1.9-4 4.2-4ZM7.5 10v5m-2.5-2.5h5"/><circle cx="16" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18.5" cy="13" r=".9" fill="currentColor" stroke="none"/><path class="icon-detail" d="M11 4h2m-2 9h2"/></svg><span lang="en">Games</span><span lang="tr">Oyunlar</span></a><a href="#apps"><svg class="brotr-icon icon-apps" data-icon="apps" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path class="icon-detail" d="M6 7h2m8-1h2m-2 2h2M6 16h2m-2 2h2m8-1h2"/></svg><span lang="en">Applications</span><span lang="tr">Uygulamalar</span></a><a href="#websites"><svg class="brotr-icon icon-sites" data-icon="sites" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M2.5 8.5h19M8.5 12l-3 2.7 3 2.7m7-5.4 3 2.7-3 2.7m-2-5.6-3 6.5"/><path class="icon-detail" d="M6 6h.01M9 6h.01M12 6h.01"/></svg><span lang="en">Websites</span><span lang="tr">İnternet Siteleri</span></a><a href="#social"><svg class="brotr-icon icon-social" data-icon="social" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><circle cx="5" cy="5" r="2.3"/><circle cx="19" cy="5" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="m6.7 6.7 2.9 2.9m7.7-2.9-2.9 2.9m-7.7 7.7 2.9-2.9m7.7 2.9-2.9-2.9"/><circle class="icon-detail" cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg><span lang="en">Social</span><span lang="tr">Sosyal Medya</span></a><a href="#community"><svg class="brotr-icon icon-community" data-icon="community" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.4"/><path d="M2.4 20v-2.3a6.6 6.6 0 0 1 13.2 0V20Z"/><path class="icon-detail" d="M16.2 3.8a3.4 3.4 0 0 1 0 6.4M18.4 13a5.6 5.6 0 0 1 3.2 5v2h-3.4"/></svg><span lang="en">Community</span><span lang="tr">Topluluk</span></a></nav>
 <div class="nav-tools"><div class="language-control js-only"><svg class="brotr-icon icon-globe" data-icon="globe" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3 12h18"/><path class="icon-detail" d="M5 6.3a15 15 0 0 0 14 0M5 17.7a15 15 0 0 1 14 0"/></svg><label for="language-select"><span lang="en">Language</span><span lang="tr">Dil</span></label><select id="language-select" aria-label="Choose language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="es" lang="es">Español</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="ja" lang="ja">日本語</option><option value="pt" lang="pt">Português (Brasil)</option><option value="ru" lang="ru">Русский</option><option value="it" lang="it">Italiano</option><option value="zh-CN" lang="zh-CN">简体中文</option></select><button type="button" id="language-trigger" class="language-trigger" aria-expanded="false" aria-controls="language-panel" aria-label="Choose language" hidden><svg class="brotr-icon icon-globe" data-icon="globe" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3 12h18"/><path class="icon-detail" d="M5 6.3a15 15 0 0 0 14 0M5 17.7a15 15 0 0 1 14 0"/></svg><span id="language-current">EN</span><svg class="language-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="language-panel" class="language-panel" role="group" aria-label="Language options" hidden><div class="language-panel-heading"><span lang="en">Site language</span><span lang="tr">Site dili</span></div><button type="button" class="language-option" data-site-language="en" aria-pressed="false"><span class="language-code">EN</span><span class="language-name" lang="en" data-locale-autonym>English</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="tr" aria-pressed="false"><span class="language-code">TR</span><span class="language-name" lang="tr" data-locale-autonym>Türkçe</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="es" aria-pressed="false"><span class="language-code">ES</span><span class="language-name" lang="es" data-locale-autonym>Español</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="de" aria-pressed="false"><span class="language-code">DE</span><span class="language-name" lang="de" data-locale-autonym>Deutsch</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="fr" aria-pressed="false"><span class="language-code">FR</span><span class="language-name" lang="fr" data-locale-autonym>Français</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="ja" aria-pressed="false"><span class="language-code">JA</span><span class="language-name" lang="ja" data-locale-autonym>日本語</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="pt" aria-pressed="false"><span class="language-code">PT</span><span class="language-name" lang="pt" data-locale-autonym>Português (Brasil)</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="ru" aria-pressed="false"><span class="language-code">RU</span><span class="language-name" lang="ru" data-locale-autonym>Русский</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="it" aria-pressed="false"><span class="language-code">IT</span><span class="language-name" lang="it" data-locale-autonym>Italiano</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="zh-CN" aria-pressed="false"><span class="language-code">简中</span><span class="language-name" lang="zh-CN" data-locale-autonym>简体中文</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div></div><button class="motion-toggle js-only" id="motion-toggle" type="button" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion"><svg class="brotr-icon icon-motion" data-icon="motion" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 5 14 3-7h5"/><path class="icon-detail" d="M3 4h3M18 20h3"/></svg><span lang="en">Effects</span><span lang="tr">Efektler</span></button><button class="menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="brotr-icon icon-menu" data-icon="menu" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 </div><div class="read-progress" aria-hidden="true"><span id="read-progress"></span></div></header>
+<script>
+(function(){
+"use strict";
+const get=id=>document.getElementById(id), select=get("language-select"), trigger=get("language-trigger"), panel=get("language-panel"), current=get("language-current");
+if(!select||!trigger||!panel||!current)return;
+const control=trigger.closest(".language-control"), options=[...panel.querySelectorAll("[data-site-language]")], root=document.documentElement;
+function sync(){
+ const active=options.find(b=>b.dataset.siteLanguage===select.value)||options[0];if(!active)return;
+ const i18n=window.BROTRI18N, name=active.querySelector(".language-name").textContent;
+ current.textContent=active.querySelector(".language-code").textContent;
+ trigger.setAttribute("aria-label",i18n?i18n.t("Choose language: {name}","Dil seç: {name}",{name}):"Choose language: "+name);
+ panel.setAttribute("aria-label",i18n?i18n.t("Language options","Dil seçenekleri"):"Language options");
+ options.forEach(b=>b.setAttribute("aria-pressed",String(b===active)));
+}
+function position(){
+ if(panel.hidden)return;
+ const r=trigger.getBoundingClientRect(), view=window.visualViewport;
+ const left=view?.offsetLeft||0,top=view?.offsetTop||0,vw=view?.width||innerWidth,vh=view?.height||innerHeight;
+ const margin=12,gap=8;
+ const below=Math.max(0,top+vh-r.bottom-gap-margin),above=Math.max(0,r.top-top-gap-margin);
+ const down=below>=Math.min(260,above);
+ const available=Math.max(72,down?below:above);
+ panel.style.maxHeight=Math.min(450,available)+"px";
+ const p=panel.getBoundingClientRect(),panelTop=down?r.bottom+gap:r.top-gap-p.height;
+ panel.style.left=Math.max(left+margin,Math.min(left+vw-p.width-margin,r.right-p.width))+"px";
+ panel.style.top=Math.max(top+margin,Math.min(top+vh-p.height-margin,panelTop))+"px";
+}
+function close(restore=false){
+ if(panel.hidden)return;
+ panel.hidden=true;trigger.setAttribute("aria-expanded","false");
+ if(restore)trigger.focus({preventScroll:true});
+}
+function visibleRow(row){
+ if(!row)return;
+ const p=panel.getBoundingClientRect(),r=row.getBoundingClientRect();
+ const roof=Math.max(p.top+6,panel.querySelector(".language-panel-heading")?.getBoundingClientRect().bottom||0);
+ if(r.bottom>p.bottom-6)panel.scrollTop+=r.bottom-p.bottom+6;
+ else if(r.top<roof)panel.scrollTop-=roof-r.top;
+}
+function focusRow(row){if(row){row.focus({preventScroll:true});visibleRow(row);}}
+function open(){
+ sync();panel.hidden=false;trigger.setAttribute("aria-expanded","true");position();
+ focusRow(options.find(b=>b.dataset.siteLanguage===select.value)||options[0]);
+}
+trigger.addEventListener("click",()=>panel.hidden?open():close());
+trigger.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();open();}});
+options.forEach(b=>b.addEventListener("click",()=>{
+ const next=b.dataset.siteLanguage;
+ if(next!==select.value){
+   select.value=next;
+   if(root.dataset.brotrLocalesReady==="true")select.dispatchEvent(new Event("change",{bubbles:true}));
+   else{
+     window.BROTRPendingLanguage=next;
+     if(document.readyState==="complete"){
+       try { const url=new URL(location.href);url.searchParams.set("lang",next);location.assign(url); } catch {}
+     }
+   }
+ }
+ sync();close(true);
+}));
+panel.addEventListener("keydown",e=>{
+ const i=options.indexOf(document.activeElement);
+ if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
+ e.preventDefault();const next=e.key==="Home"?0:e.key==="End"?options.length-1:(i+(e.key==="ArrowDown"?1:-1)+options.length)%options.length;
+ focusRow(options[next]);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();close(true);}});
+document.addEventListener("pointerdown",e=>{if(!panel.hidden&&!control.contains(e.target)&&!panel.contains(e.target))close();});
+document.addEventListener("focusin",e=>{if(!panel.hidden&&!control.contains(e.target)&&!panel.contains(e.target))close();});
+window.addEventListener("resize",position,{passive:true});window.addEventListener("scroll",position,{passive:true});
+window.visualViewport?.addEventListener("resize",position,{passive:true});window.visualViewport?.addEventListener("scroll",position,{passive:true});
+document.addEventListener("brotr:locale",()=>{sync();position();});
+document.body.appendChild(panel);
+control.classList.add("language-ready");trigger.hidden=false;root.classList.add("js");
+sync();
+})();
+</script>
 <main class="wrap" id="main">
 <section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow"><span class="pip"></span><span lang="en">Independent developer · Official project hub</span><span lang="tr">Bağımsız geliştirici · Resmî proje merkezi</span></div><h1 id="hero-title"><span lang="en"><span class="hero-brand-word">BROTR</span><em>Project Hub</em></span><span lang="tr"><span class="hero-brand-word">BROTR</span><em>Proje Merkezi</em></span></h1><p><span lang="en">Our official hub for mods, games, applications, websites, updates and community resources.</span><span lang="tr">Modlarımız, oyunlarımız, uygulamalarımız, internet sitelerimiz, güncellemelerimiz ve topluluğumuz tek bir adreste.</span></p><div class="actions"><a class="btn primary" href="#explore"><span lang="en">View projects</span><span lang="tr">Projelerimiz</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn" href="https://github.com/BROTR1"><span lang="en">GitHub profile</span><span lang="tr">GitHub profili</span><svg class="brotr-icon icon-external" data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path class="icon-detail" d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div><a class="hero-news-link" href="#announcements"><span class="hero-news-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-12 5h6m-6 3h4"/></svg></span><span class="hero-news-copy"><span lang="en">From the studio</span><span lang="tr">BROTR’den haberler</span><strong id="hero-news-title"><span lang="en">Absolute: Titles</span><span lang="tr">Absolute: Titles</span></strong><small id="hero-news-date"><span lang="en">Latest announcement · December 14, 2026</span><span lang="tr">En yeni duyuru · 14 Aralık 2026</span></small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><div class="hero-caption-rule"><span lang="en">INDEPENDENT DEVELOPMENT</span><span lang="tr">BAĞIMSIZ GELİŞTİRME</span></div></div>
 <div class="hero-mark"><svg class="hero-orbit-instrument" viewBox="0 0 400 400" aria-hidden="true" fill="none"><g stroke="#a5b0c8" stroke-width=".8"><path d="M200 17V25" transform="rotate(0 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(6 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(12 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(18 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(24 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(30 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(36 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(42 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(48 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(54 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(60 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(66 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(72 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(78 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(84 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(90 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(96 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(102 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(108 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(114 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(120 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(126 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(132 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(138 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(144 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(150 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(156 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(162 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(168 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(174 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(180 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(186 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(192 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(198 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(204 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(210 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(216 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(222 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(228 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(234 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(240 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(246 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(252 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(258 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(264 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(270 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(276 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(282 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(288 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(294 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(300 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(306 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(312 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(318 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(324 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(330 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(336 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(342 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(348 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(354 200 200)" opacity=".23"/><circle cx="200" cy="200" r="164" opacity=".16"/><circle cx="200" cy="200" r="149" stroke-dasharray="1 7" opacity=".27"/><g class="instrument-spin"><circle cx="200" cy="200" r="181" stroke-dasharray="74 1063" stroke-linecap="round" opacity=".85"/><circle cx="381" cy="200" r="3" fill="#dce5f9" stroke="none"/><path d="M200 19v8M200 373v8M19 200h8M373 200h8" opacity=".75"/></g><g class="instrument-counter"><circle cx="200" cy="200" r="153" stroke-dasharray="35 926" stroke-linecap="round" opacity=".65"/><circle cx="47" cy="200" r="2" fill="#aabbd8" stroke="none"/></g></g></svg><div class="hero-stars" aria-hidden="true"><i style="left:83.00%;top:50.00%;--dot:3px;--alpha:0.24;--period:7s;--delay:-0s;--dx:-3px;--dy:-4px"></i><i style="left:23.45%;top:74.32%;--dot:2px;--alpha:0.34;--period:8s;--delay:-1s;--dx:4px;--dy:5px"></i><i style="left:53.41%;top:11.15%;--dot:2px;--alpha:0.44;--period:9s;--delay:-2s;--dx:-5px;--dy:6px"></i><i style="left:75.55%;top:83.33%;--dot:2px;--alpha:0.54;--period:10s;--delay:-3s;--dx:6px;--dy:-7px"></i><i style="left:5.69%;top:42.16%;--dot:3px;--alpha:0.64;--period:11s;--delay:-4s;--dx:-7px;--dy:4px"></i><i style="left:77.84%;top:32.29%;--dot:2px;--alpha:0.24;--period:12s;--delay:-5s;--dx:3px;--dy:5px"></i><i style="left:40.65%;top:84.77%;--dot:2px;--alpha:0.34;--period:7s;--delay:-6s;--dx:-4px;--dy:-6px"></i><i style="left:32.03%;top:15.39%;--dot:2px;--alpha:0.44;--period:8s;--delay:-7s;--dx:5px;--dy:7px"></i><i style="left:89.45%;top:64.41%;--dot:3px;--alpha:0.54;--period:9s;--delay:-0s;--dx:-6px;--dy:4px"></i><i style="left:8.40%;top:67.17%;--dot:2px;--alpha:0.64;--period:10s;--delay:-1s;--dx:7px;--dy:-5px"></i><i style="left:63.99%;top:20.11%;--dot:2px;--alpha:0.24;--period:11s;--delay:-2s;--dx:-3px;--dy:6px"></i><i style="left:60.77%;top:84.35%;--dot:2px;--alpha:0.34;--period:12s;--delay:-3s;--dx:4px;--dy:7px"></i><i style="left:16.26%;top:30.44%;--dot:3px;--alpha:0.44;--period:7s;--delay:-4s;--dx:-5px;--dy:-4px"></i><i style="left:91.02%;top:40.98%;--dot:2px;--alpha:0.54;--period:8s;--delay:-5s;--dx:6px;--dy:5px"></i><i style="left:24.12%;top:86.81%;--dot:2px;--alpha:0.64;--period:9s;--delay:-6s;--dx:-7px;--dy:6px"></i><i style="left:45.76%;top:17.27%;--dot:2px;--alpha:0.24;--period:10s;--delay:-7s;--dx:3px;--dy:-7px"></i><i style="left:77.53%;top:73.20%;--dot:3px;--alpha:0.34;--period:11s;--delay:-0s;--dx:-4px;--dy:4px"></i><i style="left:11.03%;top:51.61%;--dot:2px;--alpha:0.44;--period:12s;--delay:-1s;--dx:5px;--dy:5px"></i><i style="left:79.77%;top:20.38%;--dot:2px;--alpha:0.54;--period:7s;--delay:-2s;--dx:-6px;--dy:-6px"></i><i style="left:47.92%;top:94.95%;--dot:2px;--alpha:0.64;--period:8s;--delay:-3s;--dx:7px;--dy:7px"></i><i style="left:28.86%;top:24.66%;--dot:3px;--alpha:0.24;--period:9s;--delay:-4s;--dx:-3px;--dy:4px"></i><i style="left:85.68%;top:54.80%;--dot:2px;--alpha:0.34;--period:10s;--delay:-5s;--dx:4px;--dy:-5px"></i></div><div class="orbit-detail" aria-hidden="true"></div><div class="orbit-detail second" aria-hidden="true"></div><div class="mark-core"><img draggable="false" src="assets/brotr-logo.svg" alt="BROTR" width="288" height="288" referrerpolicy="no-referrer"></div><span class="mark-caption"><span lang="en">BROTR / ORIGINAL MARK</span><span lang="tr">BROTR / ORİJİNAL LOGO</span></span></div></section>
@@ -877,7 +963,7 @@ html[data-brotr-base="en"] [data-brotr-pane="tr"]:not(option),html[data-brotr-ba
     <div id="announcement-past" class="announcement-list"></div>
   </div>
 </details>
-<script src="brotr-i18n.js"></script>
+<script src="brotr-i18n.js?v=20261214-menu2"></script>
 <script src="brotr-news.js"></script>
 <script>
 (function () {
@@ -1039,7 +1125,8 @@ async function setLanguage(next,updateUrl=false){
   filterProjects();
   document.dispatchEvent(new CustomEvent("brotr:locale",{detail:lang}));
 }
-setLanguage(locale.selectInitial());
+document.documentElement.dataset.brotrLocalesReady="true";
+setLanguage(window.BROTRPendingLanguage||locale.selectInitial(),Boolean(window.BROTRPendingLanguage));
 if(location.hash==="#guides")byId("mod-guides").open=true;
 window.addEventListener("hashchange",()=>{if(location.hash==="#guides")byId("mod-guides").open=true;});
 languageSelect.addEventListener("change",()=>setLanguage(languageSelect.value,true));
@@ -1248,55 +1335,7 @@ if("MutationObserver" in window){const visibilityObserver=new MutationObserver((
 resize();sync();syncHash();
 })();
 </script>
-<script>
 
-(function(){
-"use strict";
-const select=document.getElementById("language-select"),trigger=document.getElementById("language-trigger"),panel=document.getElementById("language-panel"),current=document.getElementById("language-current"),control=trigger.closest(".language-control"),options=Array.from(panel.querySelectorAll("[data-site-language]"));
-function sync(){
- const tr=select.value==="tr";
- current.textContent=window.BROTRI18N.badge(select.value);
- trigger.setAttribute("aria-label",window.BROTRI18N.t("Choose language: {name}","Dil seç: {name}",{name:window.BROTRI18N.name(select.value)}));
- panel.setAttribute("aria-label",window.BROTRI18N.t("Language options","Dil seçenekleri"));
- options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.siteLanguage===select.value)));
-}
-function position(){
- if(panel.hidden)return;
- const r=trigger.getBoundingClientRect(),w=panel.offsetWidth,h=panel.offsetHeight;
- const view=window.visualViewport;const left=view?view.offsetLeft:0,top=view?view.offsetTop:0,vw=view?view.width:innerWidth,vh=view?view.height:innerHeight;panel.style.left=Math.max(left+12,Math.min(left+vw-w-12,r.right-w))+"px";
- panel.style.top=Math.max(top+8,Math.min(top+vh-h-8,r.bottom+9))+"px";
-}
-function close(restore=false){
- if(panel.hidden)return;
- panel.hidden=true;trigger.setAttribute("aria-expanded","false");
- if(restore)trigger.focus();
-}
-function open(focus=false){
- panel.hidden=false;trigger.setAttribute("aria-expanded","true");position();
- if(focus)(options.find(b=>b.dataset.siteLanguage===select.value)||options[0]).focus();
-}
-trigger.addEventListener("click",()=>panel.hidden?open(true):close());
-trigger.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();open(true);}});
-options.forEach(b=>b.addEventListener("click",()=>{
- const next=b.dataset.siteLanguage;
- if(next!==select.value){select.value=next;select.dispatchEvent(new Event("change",{bubbles:true}));}
- sync();close(true);
-}));
-panel.addEventListener("keydown",e=>{
- const i=options.indexOf(document.activeElement);
- if(["ArrowDown","ArrowUp","Home","End"].includes(e.key)){e.preventDefault();const next=e.key==="Home"?0:e.key==="End"?options.length-1:(i+(e.key==="ArrowDown"?1:-1)+options.length)%options.length;options[next].focus();}
-});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();close(true);}});
-document.addEventListener("pointerdown",e=>{if(!panel.hidden&&!control.contains(e.target)&&!panel.contains(e.target))close();});
-document.addEventListener("focusin",e=>{if(!panel.hidden&&!control.contains(e.target)&&!panel.contains(e.target))close();});
-window.addEventListener("resize",position,{passive:true});window.addEventListener("scroll",position,{passive:true});if(window.visualViewport){window.visualViewport.addEventListener("resize",position,{passive:true});window.visualViewport.addEventListener("scroll",position,{passive:true});}
-document.addEventListener("brotr:locale",()=>{sync();position();});
-sync();
-document.body.appendChild(panel);
-control.classList.add("language-ready");trigger.hidden=false;
-})();
-
-</script>
 <script>
 
 (function(){
