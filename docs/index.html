@@ -607,6 +607,21 @@ a{color:#222!important}
 .announcement-features li span{display:block;color:#b8c2d0;font-size:.87rem;margin-top:2px}
 @media(min-width:651px) and (max-width:1024px){.navlinks a[href="#announcements"]{padding-inline:5px}}
 @media(max-width:560px){.announcement-features{grid-template-columns:minmax(0,1fr)}}
+
+/* Announcements timeline */
+.announcement-list-label{margin-bottom:8px;color:#a0afc3;font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.announcement-list{display:grid;gap:12px;min-width:0}
+.announcement-archive{margin-top:14px;border:1px solid var(--studio-stroke);border-radius:12px;background:var(--surface);overflow:hidden}
+.announcement-archive>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,3vw,24px);min-height:48px;cursor:pointer;font-weight:650;list-style:none}
+.announcement-archive>summary::-webkit-details-marker{display:none}
+.announcement-archive>summary:hover{background:rgba(255,255,255,.05)}
+.announcement-archive>summary:focus-visible{outline:2px solid #e9ca89;outline-offset:-3px}
+.announcement-archive[open]>summary svg{transform:rotate(180deg)}
+.announcement-archive-content{padding:12px clamp(12px,2.5vw,20px) clamp(12px,2.5vw,20px);border-top:1px solid var(--studio-stroke)}
+#announcement-empty{margin:0;color:#b8c2d0;font-size:.9rem}
+#announcement-past .announcement-card{border-top-width:1px;border-top-color:var(--studio-stroke)}
+#announcement-past .announcement-intro{padding-block:16px;background:none}
+#announcement-past .announcement-intro h3{font-size:clamp(1.2rem,3.5vw,1.62rem)}
 </style>
 </head>
 <body>
@@ -628,9 +643,13 @@ a{color:#222!important}
   <div><span class="section-emblem"><svg class="brotr-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v2a2 2 0 0 0 2 2h2l9 4V5l-9 4H6a2 2 0 0 0-2 2ZM8 15l1.5 4.5h3L11 16.4M20 9l2-1m-2 4h2m-2 3 2 1"/></svg></span><h2 id="announcements-heading"><span lang="en">Announcements</span><span lang="tr">Duyurular</span></h2></div>
   <p><span lang="en">Project news and release updates from BROTR.</span><span lang="tr">BROTR projelerinden duyurular ve çıkış haberleri.</span></p>
 </div>
-<article class="panel announcement-card" id="absolute-titles" aria-labelledby="absolute-titles-heading">
+
+<div class="announcement-list-label"><span lang="en">Latest announcement</span><span lang="tr">En yeni duyuru</span></div>
+<!-- Add each new article to announcement-featured with a unique id, ISO data-published and a visible time element in both languages. The newest stays featured; earlier entries move into the archive. -->
+<div id="announcement-featured" class="announcement-list">
+<article class="panel announcement-card" id="absolute-titles" data-published="2026-12-14" aria-labelledby="absolute-titles-heading">
   <header class="announcement-intro">
-    <div class="announcement-meta"><span class="tag announcement-status"><span lang="en">IN DEVELOPMENT</span><span lang="tr">GELİŞTİRME AŞAMASINDA</span></span><time datetime="2026-12"><span lang="en">December 2026</span><span lang="tr">Aralık 2026</span></time></div>
+    <div class="announcement-meta"><span class="tag announcement-status"><span lang="en">IN DEVELOPMENT</span><span lang="tr">GELİŞTİRME AŞAMASINDA</span></span><time datetime="2026-12-14"><span lang="en">December 14, 2026</span><span lang="tr">14 Aralık 2026</span></time></div>
     <h3 id="absolute-titles-heading">Absolute: Titles</h3>
     <p><span lang="en">Collect titles, unlock abilities, and shape how you progress in Minecraft.</span><span lang="tr">Minecraft’ta unvan topla, yetenekler aç ve kendi ilerleme yolunu belirle.</span></p>
     <div class="announcement-target"><span class="tag">Minecraft Java Edition</span><span class="tag">NeoForge</span><span class="announcement-date"><span lang="en">Target: late 2026 or early 2027</span><span lang="tr">Çıkış hedefi: 2026 sonu veya 2027 başı</span></span></div>
@@ -719,6 +738,57 @@ a{color:#222!important}
 <p>Mojang Studios veya Microsoft ile bağlantılı değildir.</p></div>
   </details>
 </article>
+</div>
+<details class="announcement-archive" id="announcement-archive">
+  <summary><span lang="en">Browse past announcements</span><span lang="tr">Eski duyurulara göz at</span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary>
+  <div class="announcement-archive-content">
+    <p id="announcement-empty"><span lang="en">There are no past announcements yet. They will appear here with their original dates.</span><span lang="tr">Henüz eski duyuru yok. Önceki duyurular yayımlandıkları tarihlerle burada görünecek.</span></p>
+    <div id="announcement-past" class="announcement-list"></div>
+  </div>
+</details>
+<script>
+(function () {
+  const featured = document.getElementById("announcement-featured");
+  const archive = document.getElementById("announcement-archive");
+  const past = document.getElementById("announcement-past");
+  const empty = document.getElementById("announcement-empty");
+  if (!featured || !archive || !past || !empty) return;
+
+  const records = [...featured.children, ...past.children].filter(
+    (entry) => entry.matches("article[data-published]")
+  );
+  const timestamp = (entry) => {
+    const parsed = Date.parse(entry.dataset.published);
+    return Number.isFinite(parsed) ? parsed : -Infinity;
+  };
+  records.sort((a, b) => {
+    const first = timestamp(a);
+    const second = timestamp(b);
+    return first === second ? 0 : first > second ? -1 : 1;
+  });
+  if (records.length) {
+    featured.append(records[0]);
+    for (const entry of records.slice(1)) past.append(entry);
+  }
+  empty.hidden = records.length > 1;
+  archive.dataset.entries = String(Math.max(0, records.length - 1));
+
+  function revealArchivedLink() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); }
+    catch { return; }
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target || !past.contains(target)) return;
+    archive.open = true;
+    const insideDetails = target.closest("details.announcement-details");
+    if (insideDetails) insideDetails.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  }
+  revealArchivedLink();
+  window.addEventListener("hashchange", revealArchivedLink);
+})();
+</script>
 </section>
 <section class="section" id="projects"><div class="section-head"><div><span class="section-emblem"><svg class="brotr-icon icon-mods" data-icon="mods" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8.6 4.9v9.7L12 22.2l-8.6-4.8V7.7Zm-8.6 4.9 8.6 5 8.6-5M12 12.7v9.5"/><path class="icon-detail" d="m7.7 5.3 8.7 5v4.1l-3 1.7M7 12.3v3.4l2 1.2"/></svg></span><span class="index">01 /</span><h2><span lang="en">Minecraft Mods</span><span lang="tr">Minecraft Modları</span></h2></div><p><span lang="en">Real published releases. Find your project and go directly to the official download page.</span><span lang="tr">Gerçek yayımlanmış sürümler. Projeni bul ve resmî indirme sayfasına doğrudan ulaş.</span></p></div>
 <div class="toolbar js-only"><div class="filters" role="group" id="project-filters" aria-label="Project filter"><span class="filter-icon"><svg class="brotr-icon icon-filter" data-icon="filter" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10m-7 6h4"/><circle class="icon-detail" cx="8" cy="6" r="2" fill="var(--surface)"/><circle class="icon-detail" cx="15" cy="12" r="2" fill="var(--surface)"/></svg></span><button class="filter" type="button" data-filter="all" aria-pressed="true"><span lang="en">All projects</span><span lang="tr">Tüm projeler</span></button><button class="filter" type="button" data-filter="adaptation" aria-pressed="false"><span lang="en">Adaptation</span><span lang="tr">Adaptasyon</span></button><button class="filter" type="button" data-filter="progression" aria-pressed="false"><span lang="en">Progression</span><span lang="tr">Gelişim</span></button></div><label class="search"><svg class="brotr-icon icon-search" data-icon="search" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.3 15.3 4.8 4.8"/><path class="icon-detail" d="M7.3 10.5a3.2 3.2 0 0 1 3.2-3.2"/></svg><span class="visually-hidden"><span lang="en">Search projects</span><span lang="tr">Projelerde ara</span></span><input id="search" type="search" placeholder="Search projects…" autocomplete="off"></label></div>
