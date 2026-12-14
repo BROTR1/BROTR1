@@ -1006,7 +1006,6 @@ html[data-motion="off"] :is(.appearance-toggle-icon circle,.appearance-advanced>
 @keyframes brotr-contour-light{0%,13%{opacity:0;stroke-dashoffset:13}30%{opacity:.25}67%{opacity:.10}79%,100%{opacity:0;stroke-dashoffset:-103}}
 @media(prefers-reduced-motion:no-preference) and (any-hover:hover) and (any-pointer:fine){
  html[data-pointer-depth] .adaptive-layer svg.atmosphere-relief{translate:var(--depth-x,0px) var(--depth-y,0px);transition:translate .48s cubic-bezier(.2,.72,.28,1)}
- html[data-pointer-depth] .hero-mark .brotr-logo-frame{translate:calc(var(--depth-x,0px)*.38) calc(var(--depth-y,0px)*.38);transition:translate .48s cubic-bezier(.2,.72,.28,1)}
  html[data-pointer-depth] .hub-card .hub-art{translate:var(--card-depth-x,0px) var(--card-depth-y,0px);transition:opacity .35s ease,transform .55s var(--motion-ease),translate .35s cubic-bezier(.2,.72,.28,1)}
  html[data-pointer-depth] .hub-card .hub-art .hub-watermark{translate:var(--card-ink-x,0px) var(--card-ink-y,0px);transition:translate .42s cubic-bezier(.2,.72,.28,1)}
 }
@@ -1059,13 +1058,30 @@ html[data-motion="off"] :is(.appearance-toggle-icon circle,.appearance-advanced>
 .hero-mark::before,.hero-mark::after,.hero-mark .hero-stars,.hero-mark .orbit-detail{display:none}
 @property --brotr-halo-tone{syntax:"<color>";inherits:true;initial-value:#c9d9ef}
 html{transition:--brotr-halo-tone .95s cubic-bezier(.22,.72,.26,1)}
-.hero-mark .brotr-logo-frame{position:absolute;inset:8%;width:84%;height:84%;z-index:1;pointer-events:none;color:var(--brotr-halo-tone);overflow:visible}
-.hero-mark .brotr-halo-line{opacity:.30}
-.hero-mark .brotr-halo-arc{transform-origin:200px 200px;opacity:.86}
-.hero-mark .brotr-halo-arc.alt{opacity:.6}
+/* The hero frame is decorative; the original logo and all cards stay still. */
+.hero-mark .brotr-logo-frame{position:absolute;inset:8%;width:84%;height:84%;z-index:1;pointer-events:none;color:var(--brotr-halo-tone);overflow:visible;--halo-ease:cubic-bezier(.22,.72,.26,1)}
+.brotr-logo-frame .halo-steel{opacity:.77}
+.brotr-logo-frame .halo-inlay{opacity:.48}
+.brotr-logo-frame .halo-engraving{opacity:.37}
+.brotr-logo-frame .halo-drift,.brotr-logo-frame .halo-reactive,.brotr-logo-frame .halo-expansion{transform-origin:200px 200px;transform-box:view-box}
+.brotr-logo-frame .halo-drift{opacity:.86}
+.brotr-logo-frame .halo-reactive{opacity:0}
+.brotr-logo-frame .halo-expansion{opacity:0;transform:scale(.965)}
+@keyframes brotr-halo-drift{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(22deg)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]):not([data-device-effects="lite"]) .brotr-logo-frame .halo-drift{animation:brotr-halo-drift 18s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:no-preference) and (any-hover:hover) and (any-pointer:fine){
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]):not([data-device-effects="lite"]) .brotr-logo-frame{translate:var(--halo-x,0px) var(--halo-y,0px);transition:translate .52s var(--halo-ease)}
+ .brotr-logo-frame .halo-reactive{transform:rotate(var(--halo-angle,0deg));transition:transform .46s var(--halo-ease),opacity .48s ease}
+ .brotr-logo-frame .halo-expansion{transition:transform .68s var(--halo-ease),opacity .53s ease}
+ .brotr-logo-frame .halo-drift,.brotr-logo-frame .halo-steel{transition:opacity .45s ease}
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]):not([data-device-effects="lite"]) .hero-mark.is-halo-hover .halo-reactive{opacity:1}
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]):not([data-device-effects="lite"]) .hero-mark.is-halo-hover .halo-expansion{opacity:.76;transform:scale(1.035)}
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]):not([data-device-effects="lite"]) .hero-mark.is-halo-hover .halo-steel{opacity:1}
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]):not([data-device-effects="lite"]) .hero-mark.is-halo-hover .halo-drift{opacity:.28}
+}
 .hero-mark .mark-caption{bottom:5%;font-size:9px}
-@keyframes brotr-halo-turn{to{transform:rotate(360deg)}}
-@keyframes brotr-halo-breathe{from{opacity:.68;scale:.993}to{opacity:1;scale:1.011}}
 .adaptive-layer{transition:opacity .96s cubic-bezier(.23,.68,.24,1)}
 .adaptive-layer svg.atmosphere-relief{inset:-3%;width:106%;height:106%;opacity:.64;mask-image:radial-gradient(ellipse 64% 66% at 75% 49%,#000 9%,#000d 51%,#0005 77%,transparent 100%)}
 .adaptive-layer .scene-illustration{width:100%;height:100%;position:absolute;inset:0;transform-origin:72% 51%}
@@ -1075,9 +1091,6 @@ html[data-device-effects="lite"] .adaptive-layer svg.atmosphere-relief{opacity:.
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion="off"]):not([data-personal-motion="calm"]) .adaptive-layer.visible .scene-illustration{animation:var(--scene-enter) var(--scene-enter-time,.96s) cubic-bezier(.24,.72,.26,1) both}
  html:not([data-motion="off"]):not([data-personal-motion="calm"]) .adaptive-layer.visible .scene-float{animation:var(--scene-float) var(--scene-period,17s) cubic-bezier(.42,0,.58,1) infinite alternate;animation-delay:var(--scene-enter-time,.96s)}
- html:not([data-motion="off"]):not([data-personal-motion="calm"]) .brotr-halo-arc{animation:brotr-halo-turn 23s linear infinite}
- html:not([data-motion="off"]):not([data-personal-motion="calm"]) .brotr-halo-arc.alt{animation-duration:33s;animation-direction:reverse}
- html:not([data-motion="off"]):not([data-personal-motion="calm"]) .brotr-logo-frame{animation:brotr-halo-breathe 6s ease-in-out infinite alternate}
 }
 html[data-motion="off"]{transition:none}
 @media(prefers-reduced-motion:reduce){html{transition:none}}
@@ -1543,10 +1556,34 @@ sync();
 <main class="wrap" id="main">
 <section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow"><span class="pip"></span><span lang="en">Independent developer · Official project hub</span><span lang="tr">Bağımsız geliştirici · Resmî proje merkezi</span></div><h1 id="hero-title"><span lang="en"><span class="hero-brand-word">BROTR</span><em>Project Hub</em></span><span lang="tr"><span class="hero-brand-word">BROTR</span><em>Proje Merkezi</em></span></h1><p><span lang="en">Our official hub for mods, games, applications, websites, updates and community resources.</span><span lang="tr">Modlarımız, oyunlarımız, uygulamalarımız, internet sitelerimiz, güncellemelerimiz ve topluluğumuz tek bir adreste.</span></p><div class="actions"><a class="btn primary" href="#explore"><span lang="en">View projects</span><span lang="tr">Projelerimiz</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn" href="https://github.com/BROTR1"><span lang="en">GitHub profile</span><span lang="tr">GitHub profili</span><svg class="brotr-icon icon-external" data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path class="icon-detail" d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div><a class="hero-news-link" href="#announcements"><span class="hero-news-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-12 5h6m-6 3h4"/></svg></span><span class="hero-news-copy"><span lang="en">Announcements</span><span lang="tr">Duyurular</span><strong id="hero-news-title"><span lang="en">Absolute: Titles</span><span lang="tr">Absolute: Titles</span></strong><small id="hero-news-date"><span lang="en">Latest announcement · December 14, 2026</span><span lang="tr">En yeni duyuru · 14 Aralık 2026</span></small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><div class="hero-caption-rule"><span lang="en">INDEPENDENT DEVELOPMENT</span><span lang="tr">BAĞIMSIZ GELİŞTİRME</span></div></div>
 <div class="hero-mark"><svg class="brotr-logo-frame" viewBox="0 0 400 400" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
- <circle class="brotr-halo-line" cx="200" cy="200" r="158" stroke-width="1.3"/>
- <circle class="brotr-halo-line" cx="200" cy="200" r="174" stroke-width=".8" stroke-dasharray="1 7"/>
- <g class="brotr-halo-arc"><path d="M200 35a165 165 0 0 1 153 104" stroke-width="3" stroke-linecap="round"/><path d="M105 335a165 165 0 0 1-56-67" stroke-width="1.55" stroke-opacity=".45" stroke-linecap="round"/><circle cx="200" cy="35" r="3" fill="currentColor" stroke="none"/></g>
- <g class="brotr-halo-arc alt"><path d="M325 327a177 177 0 0 1-122 50" stroke-width="2" stroke-linecap="round"/><circle cx="325" cy="327" r="2.2" fill="currentColor" stroke="none"/></g>
+ <defs>
+  <linearGradient id="brotr-halo-metal" x1="15%" y1="0%" x2="75%" y2="100%">
+   <stop stop-color="#f5faff" stop-opacity=".64"/><stop offset=".34" stop-color="currentColor" stop-opacity=".3"/><stop offset=".64" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="#e8f3ff" stop-opacity=".58"/>
+  </linearGradient>
+  <linearGradient id="brotr-halo-rim-light" gradientUnits="userSpaceOnUse" x1="100" y1="70" x2="300" y2="70">
+   <stop stop-color="currentColor" stop-opacity="0"/><stop offset=".29" stop-color="currentColor" stop-opacity=".52"/><stop offset=".52" stop-color="#f9fcff"/><stop offset=".73" stop-color="currentColor" stop-opacity=".66"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+  </linearGradient>
+ </defs>
+ <circle class="halo-steel" cx="200" cy="200" r="157" stroke="url(#brotr-halo-metal)" stroke-width="2.1"/>
+ <circle class="halo-inlay" cx="200" cy="200" r="163" stroke="url(#brotr-halo-metal)" stroke-width="1"/>
+ <g class="halo-engraving" stroke-width="1" stroke-linecap="round">
+  <path d="M200 26v5m0 338v5m-174-174h5m338 0h5"/>
+  <path d="m113 49 2 3m170 296 2 3M49 113l3 2m296 170 3 2M49 287l3-2m296-170 3-2M113 351l2-3m170-296 2-3" stroke-opacity=".48"/>
+ </g>
+ <g class="halo-drift" stroke-linecap="round">
+  <path d="M98 73a163 163 0 0 1 204 0" stroke="url(#brotr-halo-rim-light)" stroke-width="2.65"/>
+  <path d="M98 327a163 163 0 0 0 204 0" stroke="url(#brotr-halo-rim-light)" stroke-opacity=".57" stroke-width="1.75"/>
+ </g>
+ <g class="halo-expansion" stroke-linecap="round">
+  <circle cx="200" cy="200" r="173" stroke="url(#brotr-halo-metal)" stroke-width="1.15"/>
+  <path d="M142 37a173 173 0 0 1 116 0m-116 326a173 173 0 0 0 116 0" stroke-opacity=".43" stroke-width="1.5"/>
+ </g>
+ <g class="halo-reactive" stroke-linecap="round">
+  <path d="M98 73a163 163 0 0 1 204 0" stroke="url(#brotr-halo-rim-light)" stroke-opacity=".19" stroke-width="8"/>
+  <path d="M98 73a163 163 0 0 1 204 0" stroke="url(#brotr-halo-rim-light)" stroke-width="3.3"/>
+  <path d="M144 28a181 181 0 0 1 112 0" stroke="url(#brotr-halo-rim-light)" stroke-opacity=".74" stroke-width="1.5"/>
+  <path d="M98 327a163 163 0 0 0 204 0" stroke="url(#brotr-halo-rim-light)" stroke-opacity=".47" stroke-width="1.7"/>
+ </g>
 </svg><div class="orbit-detail" aria-hidden="true"></div><div class="orbit-detail second" aria-hidden="true"></div><div class="mark-core"><img draggable="false" src="assets/brotr-logo.svg" alt="BROTR" width="288" height="288" referrerpolicy="no-referrer"></div><span class="mark-caption"><span lang="en">BROTR / ORIGINAL MARK</span><span lang="tr">BROTR / ORİJİNAL LOGO</span></span></div></section>
 <div class="strip brotr-quick-links">
 <a class="brotr-quick-link" href="#projects"><svg class="brotr-quick-icon" aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Zm-8 4.5 8 4.5 8-4.5M12 12v9"/></svg><div><strong><span lang="en">Mods</span><span lang="tr">Modlar</span></strong><p><span lang="en">Featured published mods</span><span lang="tr">Öne çıkan yayımlanmış mod</span></p></div></a>
@@ -2414,6 +2451,57 @@ document.addEventListener("dragstart",e=>{if(e.target.closest(".brand img,.mark-
  document.addEventListener("brotr:appearance",settings);
  new MutationObserver(settings).observe(root,{attributes:true,attributeFilter:["data-motion"]});
  pointer.addEventListener?.("change",settings);reduce.addEventListener?.("change",settings);settings();
+})();
+</script>
+<script>
+(() => {
+ const mark = document.querySelector(".hero-mark");
+ if (!mark) return;
+ const root = document.documentElement;
+ const input = matchMedia("(any-hover:hover) and (any-pointer:fine)");
+ const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+ let sample, frame = 0, angle = -22;
+ const enabled = () => input.matches && !reduced.matches && root.dataset.motion !== "off" && root.dataset.personalMotion !== "calm" && root.dataset.deviceEffects !== "lite";
+ function reset() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  sample = null;
+  mark.classList.remove("is-halo-hover");
+  mark.style.removeProperty("--halo-x");
+  mark.style.removeProperty("--halo-y");
+ }
+ function paint() {
+  frame = 0;
+  if (!sample || !enabled()) return reset();
+  const box = mark.getBoundingClientRect();
+  const x = (sample[0] - box.left - box.width / 2) / (box.width / 2);
+  const y = (sample[1] - box.top - box.height / 2) / (box.height / 2);
+  const radius = Math.hypot(x, y);
+  if (!Number.isFinite(radius) || radius > .86) return reset();
+  // The center is a dead zone for direction, so tiny moves cannot spin the light.
+  if (radius >= .12) {
+   const next = Math.atan2(y, x) * 180 / Math.PI + 90;
+   angle += ((next - angle + 180) % 360 + 360) % 360 - 180;
+  }
+  mark.style.setProperty("--halo-angle", angle.toFixed(2) + "deg");
+  mark.style.setProperty("--halo-x", (x * 4).toFixed(2) + "px");
+  mark.style.setProperty("--halo-y", (y * 4).toFixed(2) + "px");
+  mark.classList.add("is-halo-hover");
+ }
+ function track(event) {
+  if (event.pointerType !== "mouse" || !enabled()) return;
+  sample = [event.clientX, event.clientY];
+  if (!frame) frame = requestAnimationFrame(paint);
+ }
+ mark.addEventListener("pointerenter", track, {passive:true});
+ mark.addEventListener("pointermove", track, {passive:true});
+ for (const event of ["pointerleave","pointercancel"]) mark.addEventListener(event, reset);
+ window.addEventListener("blur", reset);
+ document.addEventListener("visibilitychange", () => { if (document.hidden) reset(); });
+ const recover = () => { if (!enabled()) reset(); };
+ input.addEventListener?.("change", recover);
+ reduced.addEventListener?.("change", recover);
+ new MutationObserver(recover).observe(root, {attributes:true,attributeFilter:["data-motion","data-personal-motion","data-device-effects"]});
 })();
 </script>
 </body></html>
