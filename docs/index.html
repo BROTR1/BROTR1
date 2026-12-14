@@ -690,6 +690,58 @@ main .section-head p{max-width:43ch;color:var(--editorial-muted);line-height:1.6
 .managed-announcement-paragraph{white-space:pre-line;overflow-wrap:anywhere}
 .announcement-chevron{flex:none;color:var(--editorial-gold)}
 .announcement-details[open]>summary .announcement-chevron{transform:rotate(180deg)}
+
+/* BROTR | Studio presentation */
+:root{--studio-white:#f3f6fc;--studio-copy:#c7d1df;--studio-dark:#101521;--studio-line:#a4b5cd29}
+.site-header{background:linear-gradient(180deg,#101621f7,#0d121bf5);border-bottom-color:var(--studio-line)}
+.navlinks a[aria-current="location"]{color:var(--studio-white);box-shadow:inset 0 0 0 1px rgba(var(--active-rgb),.22);background:rgba(var(--active-rgb),.12)}
+.hero{isolation:isolate;position:relative}
+.hero::before{content:"";position:absolute;inset:7% 0 4%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 81% 37%,rgba(var(--active-rgb),.095),transparent 61%);border-radius:4rem}
+.hero h1 em{color:#b9cce5}
+.hero .eyebrow{width:fit-content;padding:6px 10px;letter-spacing:.12em;border:1px solid var(--studio-line);border-radius:999px;background:#14203051}
+.hero p{max-width:45ch;color:var(--studio-copy)}
+.hero-news-link{position:relative;overflow:hidden;border-color:#a9bddd32;max-width:395px;padding-block:10px}
+.hero-news-copy strong{font-size:clamp(.87rem,1.5vw,1rem);line-height:1.2}
+.hero-news-copy small{color:#aebbd0;font-size:.72rem;text-wrap:pretty}
+.hero-news-icon{width:38px;height:38px;border:1px solid #afc7eb2f}
+main>.section:not(.hub-section):not(#language-info){border-top:1px solid var(--studio-line)}
+main>.section .section-head{padding-top:3px}
+.section-head .index{font-family:ui-monospace,monospace;font-size:.72rem}
+.section-head p{border-inline-start:1px solid rgba(var(--active-rgb),.47);padding-inline-start:12px}
+.hub-card,.project,.resource,.directory-card,.update-grid>.panel{border-radius:18px;isolation:isolate}
+.hub-card::after,.project::after,.resource::after{pointer-events:none}
+.project-body .actions .btn.primary{box-shadow:0 9px 20px #05080e40}
+.project-body .actions .btn.primary:hover{box-shadow:0 10px 22px rgba(var(--active-rgb),.15)}
+.browse-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;color:var(--studio-copy);margin:0 0 12px;font-size:.8rem}
+.browse-reset{display:inline-flex;align-items:center;min-height:44px;background:#172132;border:1px solid var(--studio-line);border-radius:9px;color:var(--studio-white);padding:5px 11px;font-size:.79rem}
+.browse-reset:hover{border-color:var(--active-accent)}
+#announcements{position:relative;isolation:isolate}
+#announcements::before{content:"";position:absolute;inset:1px 0 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 83% 43%,#b0854022,transparent 58%)}
+#announcements .section-head .section-emblem{color:#f4d5a3;border-color:#d4ae7466}
+#announcement-featured .announcement-card{border-radius:21px;border-color:#d1a36273;box-shadow:0 26px 60px #07090f5c}
+#announcement-featured .announcement-intro{background:radial-gradient(ellipse at 92% 40%,#be925733,transparent 56%),linear-gradient(114deg,#192239,#121829 58%,#211b20);min-height:190px}
+#announcement-featured .announcement-intro h3{color:#fff3dc;letter-spacing:-.049em}
+#announcement-featured .announcement-intro p{color:#d4dceb}
+#announcement-featured .announcement-status{background:#d2a55726;border-color:#dbaf7466;color:#ffe4ad}
+#announcement-featured .announcement-details>summary{background:#d7af7420;border-top-color:#d6aa6450}
+#announcement-featured .announcement-details>summary:hover{background:#d7af7433}
+#announcement-featured .announcement-emblem-art{color:#f6cf8d;opacity:1;filter:drop-shadow(0 0 12px #d9a35e66)}
+.announcement-emblem-art svg>circle{transform-box:fill-box;transform-origin:center}
+.announcement-archive{background:linear-gradient(130deg,#182234,#111825)}
+.announcement-archive>summary:hover{background:#d1e0ff0d}
+@keyframes brotrStudioRing{to{transform:rotate(360deg)}}
+@keyframes brotrStudioGlint{from{transform:translateX(-135%) rotate(-10deg);opacity:0}14%{opacity:.75}to{transform:translateX(520%) rotate(-10deg);opacity:0}}
+@keyframes brotrDetailIn{from{opacity:.45;translate:0 6px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion="off"]):not([data-device-effects="lite"]) .studio-in-view .announcement-emblem-art svg>circle{animation:brotrStudioRing 28s linear infinite}
+html:not([data-motion="off"]) .announcement-details[open]>.announcement-content,html:not([data-motion="off"]) .announcement-archive[open]>.announcement-archive-content{animation:brotrDetailIn .32s ease-out both}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+html:not([data-motion="off"]):not([data-device-effects="lite"]) .hero-news-link::after{content:"";position:absolute;inset:-30% auto -30% 0;width:28%;pointer-events:none;background:linear-gradient(90deg,transparent,#cedef52b,transparent);opacity:0}
+html:not([data-motion="off"]):not([data-device-effects="lite"]) .hero-news-link:is(:hover,:focus-visible)::after{animation:brotrStudioGlint .8s ease-out both}
+}
+@media(max-width:650px){.hero::before,#announcements::before{inset-inline:0}.section-head p{border-inline-start:0;padding-inline-start:0}#announcement-featured .announcement-emblem-art{opacity:.2;filter:none}.hero .eyebrow{border-radius:11px}#announcement-featured .announcement-intro{min-height:0}.browse-meta{min-height:38px}}
+@media print{.hero::before,#announcements::before{display:none}.section-head p{border-inline-start:0}}
 </style>
 </head>
 <body>
@@ -701,7 +753,7 @@ main .section-head p{max-width:43ch;color:var(--editorial-muted);line-height:1.6
 <div class="nav-tools"><div class="language-control js-only"><svg class="brotr-icon icon-globe" data-icon="globe" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3 12h18"/><path class="icon-detail" d="M5 6.3a15 15 0 0 0 14 0M5 17.7a15 15 0 0 1 14 0"/></svg><label for="language-select"><span lang="en">Language</span><span lang="tr">Dil</span></label><select id="language-select" aria-label="Choose language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select><button type="button" id="language-trigger" class="language-trigger" aria-expanded="false" aria-controls="language-panel" aria-label="Choose language" hidden><svg class="brotr-icon icon-globe" data-icon="globe" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3 12h18"/><path class="icon-detail" d="M5 6.3a15 15 0 0 0 14 0M5 17.7a15 15 0 0 1 14 0"/></svg><span id="language-current">EN</span><svg class="language-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="language-panel" class="language-panel" role="group" aria-label="Language options" hidden><div class="language-panel-heading"><span lang="en">Site language</span><span lang="tr">Site dili</span></div><button type="button" class="language-option" data-site-language="tr" aria-pressed="false"><span class="language-code">TR</span><span class="language-name">Türkçe</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="en" aria-pressed="false"><span class="language-code">EN</span><span class="language-name">English</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div></div><button class="motion-toggle js-only" id="motion-toggle" type="button" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion"><svg class="brotr-icon icon-motion" data-icon="motion" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 5 14 3-7h5"/><path class="icon-detail" d="M3 4h3M18 20h3"/></svg><span lang="en">Effects</span><span lang="tr">Efektler</span></button><button class="menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="brotr-icon icon-menu" data-icon="menu" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 </div><div class="read-progress" aria-hidden="true"><span id="read-progress"></span></div></header>
 <main class="wrap" id="main">
-<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow"><span class="pip"></span><span lang="en">Independent developer · Official project hub</span><span lang="tr">Bağımsız geliştirici · Resmî proje merkezi</span></div><h1 id="hero-title"><span lang="en"><span class="hero-brand-word">BROTR</span><em>Project Hub</em></span><span lang="tr"><span class="hero-brand-word">BROTR</span><em>Proje Merkezi</em></span></h1><p><span lang="en">Our official hub for mods, games, applications, websites, updates and community resources.</span><span lang="tr">Modlarımız, oyunlarımız, uygulamalarımız, internet sitelerimiz, güncellemelerimiz ve topluluğumuz tek bir adreste.</span></p><div class="actions"><a class="btn primary" href="#explore"><span lang="en">View projects</span><span lang="tr">Projelerimiz</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn" href="https://github.com/BROTR1"><span lang="en">GitHub profile</span><span lang="tr">GitHub profili</span><svg class="brotr-icon icon-external" data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path class="icon-detail" d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div><a class="hero-news-link" href="#announcements"><span class="hero-news-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-12 5h6m-6 3h4"/></svg></span><span class="hero-news-copy"><span lang="en">From the studio</span><span lang="tr">BROTR’den haberler</span><strong><span lang="en">Read the latest announcements</span><span lang="tr">Son duyurulara göz at</span></strong></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><div class="hero-caption-rule"><span lang="en">INDEPENDENT DEVELOPMENT</span><span lang="tr">BAĞIMSIZ GELİŞTİRME</span></div></div>
+<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow"><span class="pip"></span><span lang="en">Independent developer · Official project hub</span><span lang="tr">Bağımsız geliştirici · Resmî proje merkezi</span></div><h1 id="hero-title"><span lang="en"><span class="hero-brand-word">BROTR</span><em>Project Hub</em></span><span lang="tr"><span class="hero-brand-word">BROTR</span><em>Proje Merkezi</em></span></h1><p><span lang="en">Our official hub for mods, games, applications, websites, updates and community resources.</span><span lang="tr">Modlarımız, oyunlarımız, uygulamalarımız, internet sitelerimiz, güncellemelerimiz ve topluluğumuz tek bir adreste.</span></p><div class="actions"><a class="btn primary" href="#explore"><span lang="en">View projects</span><span lang="tr">Projelerimiz</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn" href="https://github.com/BROTR1"><span lang="en">GitHub profile</span><span lang="tr">GitHub profili</span><svg class="brotr-icon icon-external" data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path class="icon-detail" d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div><a class="hero-news-link" href="#announcements"><span class="hero-news-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-12 5h6m-6 3h4"/></svg></span><span class="hero-news-copy"><span lang="en">From the studio</span><span lang="tr">BROTR’den haberler</span><strong id="hero-news-title"><span lang="en">Absolute: Titles</span><span lang="tr">Absolute: Titles</span></strong><small id="hero-news-date"><span lang="en">Latest announcement · December 14, 2026</span><span lang="tr">En yeni duyuru · 14 Aralık 2026</span></small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><div class="hero-caption-rule"><span lang="en">INDEPENDENT DEVELOPMENT</span><span lang="tr">BAĞIMSIZ GELİŞTİRME</span></div></div>
 <div class="hero-mark"><svg class="hero-orbit-instrument" viewBox="0 0 400 400" aria-hidden="true" fill="none"><g stroke="#a5b0c8" stroke-width=".8"><path d="M200 17V25" transform="rotate(0 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(6 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(12 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(18 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(24 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(30 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(36 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(42 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(48 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(54 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(60 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(66 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(72 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(78 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(84 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(90 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(96 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(102 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(108 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(114 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(120 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(126 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(132 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(138 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(144 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(150 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(156 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(162 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(168 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(174 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(180 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(186 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(192 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(198 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(204 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(210 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(216 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(222 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(228 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(234 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(240 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(246 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(252 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(258 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(264 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(270 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(276 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(282 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(288 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(294 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(300 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(306 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(312 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(318 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(324 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(330 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(336 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(342 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(348 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(354 200 200)" opacity=".23"/><circle cx="200" cy="200" r="164" opacity=".16"/><circle cx="200" cy="200" r="149" stroke-dasharray="1 7" opacity=".27"/><g class="instrument-spin"><circle cx="200" cy="200" r="181" stroke-dasharray="74 1063" stroke-linecap="round" opacity=".85"/><circle cx="381" cy="200" r="3" fill="#dce5f9" stroke="none"/><path d="M200 19v8M200 373v8M19 200h8M373 200h8" opacity=".75"/></g><g class="instrument-counter"><circle cx="200" cy="200" r="153" stroke-dasharray="35 926" stroke-linecap="round" opacity=".65"/><circle cx="47" cy="200" r="2" fill="#aabbd8" stroke="none"/></g></g></svg><div class="hero-stars" aria-hidden="true"><i style="left:83.00%;top:50.00%;--dot:3px;--alpha:0.24;--period:7s;--delay:-0s;--dx:-3px;--dy:-4px"></i><i style="left:23.45%;top:74.32%;--dot:2px;--alpha:0.34;--period:8s;--delay:-1s;--dx:4px;--dy:5px"></i><i style="left:53.41%;top:11.15%;--dot:2px;--alpha:0.44;--period:9s;--delay:-2s;--dx:-5px;--dy:6px"></i><i style="left:75.55%;top:83.33%;--dot:2px;--alpha:0.54;--period:10s;--delay:-3s;--dx:6px;--dy:-7px"></i><i style="left:5.69%;top:42.16%;--dot:3px;--alpha:0.64;--period:11s;--delay:-4s;--dx:-7px;--dy:4px"></i><i style="left:77.84%;top:32.29%;--dot:2px;--alpha:0.24;--period:12s;--delay:-5s;--dx:3px;--dy:5px"></i><i style="left:40.65%;top:84.77%;--dot:2px;--alpha:0.34;--period:7s;--delay:-6s;--dx:-4px;--dy:-6px"></i><i style="left:32.03%;top:15.39%;--dot:2px;--alpha:0.44;--period:8s;--delay:-7s;--dx:5px;--dy:7px"></i><i style="left:89.45%;top:64.41%;--dot:3px;--alpha:0.54;--period:9s;--delay:-0s;--dx:-6px;--dy:4px"></i><i style="left:8.40%;top:67.17%;--dot:2px;--alpha:0.64;--period:10s;--delay:-1s;--dx:7px;--dy:-5px"></i><i style="left:63.99%;top:20.11%;--dot:2px;--alpha:0.24;--period:11s;--delay:-2s;--dx:-3px;--dy:6px"></i><i style="left:60.77%;top:84.35%;--dot:2px;--alpha:0.34;--period:12s;--delay:-3s;--dx:4px;--dy:7px"></i><i style="left:16.26%;top:30.44%;--dot:3px;--alpha:0.44;--period:7s;--delay:-4s;--dx:-5px;--dy:-4px"></i><i style="left:91.02%;top:40.98%;--dot:2px;--alpha:0.54;--period:8s;--delay:-5s;--dx:6px;--dy:5px"></i><i style="left:24.12%;top:86.81%;--dot:2px;--alpha:0.64;--period:9s;--delay:-6s;--dx:-7px;--dy:6px"></i><i style="left:45.76%;top:17.27%;--dot:2px;--alpha:0.24;--period:10s;--delay:-7s;--dx:3px;--dy:-7px"></i><i style="left:77.53%;top:73.20%;--dot:3px;--alpha:0.34;--period:11s;--delay:-0s;--dx:-4px;--dy:4px"></i><i style="left:11.03%;top:51.61%;--dot:2px;--alpha:0.44;--period:12s;--delay:-1s;--dx:5px;--dy:5px"></i><i style="left:79.77%;top:20.38%;--dot:2px;--alpha:0.54;--period:7s;--delay:-2s;--dx:-6px;--dy:-6px"></i><i style="left:47.92%;top:94.95%;--dot:2px;--alpha:0.64;--period:8s;--delay:-3s;--dx:7px;--dy:7px"></i><i style="left:28.86%;top:24.66%;--dot:3px;--alpha:0.24;--period:9s;--delay:-4s;--dx:-3px;--dy:4px"></i><i style="left:85.68%;top:54.80%;--dot:2px;--alpha:0.34;--period:10s;--delay:-5s;--dx:4px;--dy:-5px"></i></div><div class="orbit-detail" aria-hidden="true"></div><div class="orbit-detail second" aria-hidden="true"></div><div class="mark-core"><img draggable="false" src="assets/brotr-logo.svg" alt="BROTR" width="288" height="288" referrerpolicy="no-referrer"></div><span class="mark-caption"><span lang="en">BROTR / ORIGINAL MARK</span><span lang="tr">BROTR / ORİJİNAL LOGO</span></span></div></section>
 <div class="strip"><div><strong>02</strong><p><span lang="en">Featured published mods</span><span lang="tr">Öne çıkan yayımlanmış mod</span></p></div><div><strong><span lang="en">One ecosystem</span><span lang="tr">Tek ekosistem</span></strong><p><span lang="en">Mods · Games · Apps · Web</span><span lang="tr">Modlar · Oyunlar · Uygulamalar · Web</span></p></div><div><strong><span lang="en">Community first</span><span lang="tr">Topluluk odaklı</span></strong><p><span lang="en">Feedback &amp; translations</span><span lang="tr">Geri bildirim ve çeviriler</span></p></div></div>
 <section class="section hub-section" id="explore"><div class="section-head"><div><span class="section-emblem"><svg class="brotr-icon icon-folder" data-icon="folder" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="icon-detail" d="M3 10h18"/></svg></span><span class="index">00 /</span><h2><span lang="en">Project categories</span><span lang="tr">Proje kategorileri</span></h2></div><p><span lang="en">One home for every kind of project. Choose a category to explore.</span><span lang="tr">Her tür proje için tek merkez. Keşfetmek istediğin kategoriyi seç.</span></p></div>
@@ -822,89 +874,90 @@ main .section-head p{max-width:43ch;color:var(--editorial-muted);line-height:1.6
 </details>
 <script src="brotr-news.js"></script>
 <script>
-(async function () {
-  const featured = document.getElementById("announcement-featured");
-  const archive = document.getElementById("announcement-archive");
-  const past = document.getElementById("announcement-past");
-  const empty = document.getElementById("announcement-empty");
+(function () {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const featured=get("announcement-featured"), archive=get("announcement-archive"), past=get("announcement-past"), empty=get("announcement-empty");
   if (!featured || !archive || !past || !empty) return;
-
-  // The separately editable feed is data, not markup; the original static cards still work if it is unavailable.
-  if (globalThis.BROTRNews) {
-    try {
-      const saved = await BROTRNews.read(new URL("brotr-announcements.json", document.baseURI));
-      const cards = saved.posts.filter((row) => !document.getElementById(row.id)).map((row) => BROTRNews.render(document,row));
-      featured.append(...cards);
-    } catch (error) {
-      // Do not let an unavailable feed disable the static archive.
+  const count=get("announcement-archive-count"), search=get("announcement-search"), tools=get("announcement-search-tools"), noResults=get("announcement-no-results");
+  let previous=[];
+  const fold = value => String(value).toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").trim();
+  const timestamp = entry => { const value=Date.parse(entry.dataset.published);return Number.isFinite(value)?value:-Infinity; };
+  const summaryWords = new WeakMap();
+  function updateSearch(){
+    const words=fold(search?.value||"").split(/\s+/).filter(Boolean);
+    let matches=0;
+    for(const row of previous){
+      if(!summaryWords.has(row))summaryWords.set(row,fold(row.textContent));
+      row.hidden=words.length>0&&!words.every(word=>summaryWords.get(row).includes(word));
+      if(!row.hidden)matches++;
+    }
+    if(noResults)noResults.hidden=words.length===0||matches>0;
+  }
+  function updateHero(row){
+    const heading=row?.querySelector("h3"), date=row?.querySelector("time");
+    const label=get("hero-news-title"), sub=get("hero-news-date");
+    if(!heading||!label||!sub)return;
+    for(const lang of ["tr","en"]){
+      const title=heading.querySelector('[lang="'+lang+'"]')?.textContent || heading.textContent;
+      const shown=date?.querySelector('[lang="'+lang+'"]')?.textContent || "";
+      const titleNode=label.querySelector('[lang="'+lang+'"]'), dateNode=sub.querySelector('[lang="'+lang+'"]');
+      if(titleNode)titleNode.textContent=title.trim();
+      if(dateNode)dateNode.textContent=(lang==="tr"?"En yeni duyuru":"Latest announcement")+(shown?" · "+shown.trim():"");
     }
   }
-  const records = [...featured.children, ...past.children].filter(
-    (entry) => entry.matches("article[data-published]")
-  );
-  const timestamp = (entry) => {
-    const parsed = Date.parse(entry.dataset.published);
-    return Number.isFinite(parsed) ? parsed : -Infinity;
-  };
-  records.sort((a, b) => {
-    const first = timestamp(a);
-    const second = timestamp(b);
-    return first === second ? 0 : first > second ? -1 : 1;
-  });
-  if (records.length) {
-    featured.append(records[0]);
-    for (const entry of records.slice(1)) past.append(entry);
-  }
-  empty.hidden = records.length > 1;
-  archive.dataset.entries = String(Math.max(0, records.length - 1));
-  const count = document.getElementById("announcement-archive-count");
-  const search = document.getElementById("announcement-search");
-  const tools = document.getElementById("announcement-search-tools");
-  const noResults = document.getElementById("announcement-no-results");
-  const previous = records.slice(1);
-  if (count && previous.length) {
-    count.textContent = String(previous.length);
-    count.hidden = false;
-  }
-  const fold = (value) => value.toLocaleLowerCase("tr-TR").normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").trim();
-  const updateSearch = () => {
-    const query = fold(search?.value || "");
-    let matched = 0;
-    for (const entry of previous) {
-      entry.hidden = query !== "" && !fold(entry.textContent).includes(query);
-      if (!entry.hidden) matched++;
+  function refreshArchive(){
+    const rows=[...featured.children,...past.children].filter(row=>row.matches("article[data-published]"));
+    rows.sort((a,b)=>{const x=timestamp(a),y=timestamp(b);return x===y?0:x>y?-1:1;});
+    previous=rows.slice(1);
+    if(rows[0]){
+      rows[0].hidden=false;
+      if(rows[0].parentElement!==featured)featured.append(rows[0]);
+      const oldOrder=[...past.children];
+      if(oldOrder.length!==previous.length||previous.some((row,i)=>oldOrder[i]!==row))past.append(...previous);
+      updateHero(rows[0]);
     }
-    if (noResults) noResults.hidden = query === "" || matched > 0;
-  };
-  if (search && tools && previous.length >= 3) {
-    tools.hidden = false;
-    search.addEventListener("input", updateSearch);
+    empty.hidden=previous.length>0;
+    archive.dataset.entries=String(previous.length);
+    if(count){count.hidden=previous.length===0;count.textContent=String(previous.length);}
+    if(tools)tools.hidden=previous.length<3;
+    if(search&&previous.length<3)search.value="";
+    updateSearch();
   }
-
-  function revealArchivedLink() {
-    let id;
-    try { id = decodeURIComponent(location.hash.slice(1)); }
-    catch { return; }
-    if (!id) return;
-    const target = document.getElementById(id);
-    if (!target || !past.contains(target)) return;
-    if (search && target.closest("article")?.hidden) {
-      search.value = "";
-      updateSearch();
-    }
-    archive.open = true;
-    const insideDetails = target.closest("details.announcement-details");
-    if (insideDetails) insideDetails.open = true;
-    requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  function revealArchivedLink(){
+    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return false;}
+    const node=id&&get(id);
+    if(!node||!past.contains(node))return false;
+    if(search&&node.closest("article")?.hidden){search.value="";updateSearch();}
+    archive.open=true;
+    const details=node.closest("details.announcement-details");
+    if(details)details.open=true;
+    requestAnimationFrame(()=>node.scrollIntoView({block:"start",behavior:"instant"}));
+    return true;
   }
+  if(search)search.addEventListener("input",updateSearch);
+  window.addEventListener("hashchange",revealArchivedLink);
+  refreshArchive();
   revealArchivedLink();
-  window.addEventListener("hashchange", revealArchivedLink);
+  if(globalThis.BROTRNews){
+    BROTRNews.read(new URL("brotr-announcements.json",document.baseURI)).then(saved=>{
+      const entries=saved.posts.filter(row=>!get(row.id)).map(row=>BROTRNews.render(document,row));
+      if(!entries.length)return;
+      featured.append(...entries);
+      refreshArchive();
+      if(!revealArchivedLink()){
+        let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+        const entry=entries.find(row=>row.id===id||row.contains(get(id)));
+        if(entry)requestAnimationFrame(()=>{const target=get(id)||entry;target.scrollIntoView({block:"start",behavior:"instant"});});
+      }
+    }).catch(()=>{ /* Keep the pre-rendered news and archive usable. */ });
+  }
 })();
 </script>
 </section>
 <section class="section" id="projects"><div class="section-head"><div><span class="section-emblem"><svg class="brotr-icon icon-mods" data-icon="mods" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8.6 4.9v9.7L12 22.2l-8.6-4.8V7.7Zm-8.6 4.9 8.6 5 8.6-5M12 12.7v9.5"/><path class="icon-detail" d="m7.7 5.3 8.7 5v4.1l-3 1.7M7 12.3v3.4l2 1.2"/></svg></span><span class="index">01 /</span><h2><span lang="en">Minecraft Mods</span><span lang="tr">Minecraft Modları</span></h2></div><p><span lang="en">Real published releases. Find your project and go directly to the official download page.</span><span lang="tr">Gerçek yayımlanmış sürümler. Projeni bul ve resmî indirme sayfasına doğrudan ulaş.</span></p></div>
 <div class="toolbar js-only"><div class="filters" role="group" id="project-filters" aria-label="Project filter"><span class="filter-icon"><svg class="brotr-icon icon-filter" data-icon="filter" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10m-7 6h4"/><circle class="icon-detail" cx="8" cy="6" r="2" fill="var(--surface)"/><circle class="icon-detail" cx="15" cy="12" r="2" fill="var(--surface)"/></svg></span><button class="filter" type="button" data-filter="all" aria-pressed="true"><span lang="en">All projects</span><span lang="tr">Tüm projeler</span></button><button class="filter" type="button" data-filter="adaptation" aria-pressed="false"><span lang="en">Adaptation</span><span lang="tr">Adaptasyon</span></button><button class="filter" type="button" data-filter="progression" aria-pressed="false"><span lang="en">Progression</span><span lang="tr">Gelişim</span></button></div><label class="search"><svg class="brotr-icon icon-search" data-icon="search" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.3 15.3 4.8 4.8"/><path class="icon-detail" d="M7.3 10.5a3.2 3.2 0 0 1 3.2-3.2"/></svg><span class="visually-hidden"><span lang="en">Search projects</span><span lang="tr">Projelerde ara</span></span><input id="search" type="search" placeholder="Search projects…" autocomplete="off"></label></div>
+<div class="browse-meta js-only"><div id="project-result-count" role="status" aria-live="polite"><span lang="en">2 projects</span><span lang="tr">2 proje</span></div><button type="button" class="browse-reset" id="project-reset" hidden><span lang="en">Reset filters</span><span lang="tr">Filtreleri temizle</span></button></div>
 <div class="projects" id="project-list">
 <article class="project" id="mahoraga" data-theme="mahoraga" data-category="adaptation" data-search="Mahoraga Wheel Absolute Adaptation adaptasyon çark wheel Minecraft Forge NeoForge 1.21.1 1.20.1"><svg viewBox="0 0 620 340" aria-hidden="true" class="art wheel-art"><defs><radialGradient id="gold"><stop stop-color="#927044" stop-opacity=".36"/><stop offset="1" stop-color="#171512" stop-opacity="0"/></radialGradient></defs><rect width="620" height="340" fill="#141311"/><circle cx="310" cy="170" r="230" fill="url(#gold)"/><g fill="none" stroke="#c9a36b" opacity=".2"><circle cx="310" cy="170" r="150"/><circle cx="310" cy="170" r="132" stroke-dasharray="2 9"/><path d="M0 170h620M310 0v340M175 35l270 270m0-270L175 305"/></g><g transform="translate(310 170)" fill="none" stroke="#dfc28e" stroke-width="4"><g class="wheel-spin"><circle r="89"/><circle r="55" stroke-width="1.5"/><circle r="16" fill="#c5a36b" stroke="none"/><g transform="rotate(0)"><path d="M0 -17V-101"/><circle cy="-109" r="13" fill="#282218"/><circle cy="-109" r="5" fill="#dfc28e" stroke="none"/></g><g transform="rotate(45)"><path d="M0 -17V-101"/><circle cy="-109" r="13" fill="#282218"/><circle cy="-109" r="5" fill="#dfc28e" stroke="none"/></g><g transform="rotate(90)"><path d="M0 -17V-101"/><circle cy="-109" r="13" fill="#282218"/><circle cy="-109" r="5" fill="#dfc28e" stroke="none"/></g><g transform="rotate(135)"><path d="M0 -17V-101"/><circle cy="-109" r="13" fill="#282218"/><circle cy="-109" r="5" fill="#dfc28e" stroke="none"/></g><g transform="rotate(180)"><path d="M0 -17V-101"/><circle cy="-109" r="13" fill="#282218"/><circle cy="-109" r="5" fill="#dfc28e" stroke="none"/></g><g transform="rotate(225)"><path d="M0 -17V-101"/><circle cy="-109" r="13" fill="#282218"/><circle cy="-109" r="5" fill="#dfc28e" stroke="none"/></g><g transform="rotate(270)"><path d="M0 -17V-101"/><circle cy="-109" r="13" fill="#282218"/><circle cy="-109" r="5" fill="#dfc28e" stroke="none"/></g><g transform="rotate(315)"><path d="M0 -17V-101"/><circle cy="-109" r="13" fill="#282218"/><circle cy="-109" r="5" fill="#dfc28e" stroke="none"/></g></g></g><text x="22" y="316" fill="#bfae92" font-size="10" letter-spacing="3" font-family="monospace"><tspan lang="en">ADAPTATION / 08</tspan><tspan lang="tr">ADAPTASYON / 08</tspan></text></svg><div class="project-body"><div class="tags"><span class="tag">MINECRAFT</span><span class="tag">v0.9.60</span><span class="tag">FORGE / NEOFORGE</span></div><h3>Mahoraga Wheel:<br>Absolute Adaptation</h3><p><span lang="en">A wearable wheel that adapts to damage through progressive rotations. Explore a detailed adaptation catalog, cinematic effects and customizable rules.</span><span lang="tr">Hasarlara aşamalı dönüşlerle adapte olan kuşanılabilir bir çark. Detaylı adaptasyon kataloğunu, sinematik efektleri ve özelleştirilebilir kuralları keşfet.</span></p><div class="actions"><button type="button" class="btn project-theme-button js-only" data-theme-select="mahoraga" aria-pressed="false"><span lang="en">View project</span><span lang="tr">Projeyi görüntüle</span></button><a class="btn primary" href="https://www.curseforge.com/minecraft/mc-mods/mahoraga-wheel-absolute-adaptation/files/all"><span lang="en">Downloads</span><span lang="tr">İndir</span><svg class="brotr-icon icon-download" data-icon="download" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4.5-4.5L12 14l4.5-4.5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/><path class="icon-detail" d="M8 17h8"/></svg></a><a class="link" href="https://www.curseforge.com/minecraft/mc-mods/mahoraga-wheel-absolute-adaptation"><span lang="en">Project details</span><span lang="tr">Proje detayları</span><svg class="brotr-icon icon-external" data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path class="icon-detail" d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div></div></article>
 <article class="project" id="levelist" data-theme="levelist" data-category="progression" data-search="Levelist SYSTEM Minecraft leveling levels progression RPG karakter gelişim seviye"><svg viewBox="0 0 620 340" aria-hidden="true" class="art level-art"><defs><radialGradient id="ice"><stop stop-color="#486a91" stop-opacity=".4"/><stop offset="1" stop-color="#111722" stop-opacity="0"/></radialGradient></defs><rect width="620" height="340" fill="#101620"/><circle cx="310" cy="170" r="230" fill="url(#ice)"/><g fill="none" stroke="#a6c4e4" opacity=".16"><path d="M0 75h620M0 265h620M90 0v340M530 0v340"/><rect x="140" y="50" width="340" height="240" rx="10"/><rect x="153" y="63" width="314" height="214" rx="6"/></g><g transform="translate(310 160)" fill="none" stroke="#a6c4e4" stroke-width="2"><path d="M0-86 74-43v86L0 86l-74-43v-86z" opacity=".5"/><path d="M0-65 56-32v64L0 65l-56-33v-64z"/><path d="M-24 12 0-16l24 28M-24 36 0 8l24 28M-24-12 0-40l24 28" stroke-width="6" stroke-linejoin="round"/></g><g fill="#a6c4e4"><rect x="190" y="265" width="240" height="3" rx="1.5" opacity=".16"/><rect x="190" y="265" width="160" height="3" rx="1.5" opacity=".9"/></g><text x="22" y="316" fill="#a9bfd7" font-size="10" letter-spacing="3" font-family="monospace"><tspan lang="en">PROGRESSION / SYSTEM</tspan><tspan lang="tr">GELİŞİM / SİSTEM</tspan></text><path class="level-scan" d="M154 92H466" fill="none" stroke="#bad9ff" stroke-width="1.5" pointer-events="none"/></svg><div class="project-body"><div class="tags"><span class="tag">MINECRAFT</span><span class="tag"><span lang="en">PROGRESSION</span><span lang="tr">GELİŞİM</span></span></div><h3>Levelist: SYSTEM</h3><p><span lang="en">A Minecraft progression experience centered on leveling and character development. Explore the official project page for features and supported releases.</span><span lang="tr">Seviye atlama ve karakter gelişimi odaklı Minecraft deneyimi. Özellikler ve desteklenen sürümler için resmî proje sayfasını incele.</span></p><div class="actions"><button type="button" class="btn project-theme-button js-only" data-theme-select="levelist" aria-pressed="false"><span lang="en">View project</span><span lang="tr">Projeyi görüntüle</span></button><a class="btn primary" href="https://www.curseforge.com/minecraft/mc-mods/levelist-system/files/all"><span lang="en">Downloads</span><span lang="tr">İndir</span><svg class="brotr-icon icon-download" data-icon="download" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4.5-4.5L12 14l4.5-4.5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/><path class="icon-detail" d="M8 17h8"/></svg></a><a class="link" href="https://www.curseforge.com/minecraft/mc-mods/levelist-system"><span lang="en">Project details</span><span lang="tr">Proje detayları</span><svg class="brotr-icon icon-external" data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path class="icon-detail" d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div></div></article>
@@ -933,10 +986,30 @@ main .section-head p{max-width:43ch;color:var(--editorial-muted);line-height:1.6
 document.documentElement.classList.add("js");
 const byId=id=>document.getElementById(id);
 const languageSelect=byId("language-select");
-const search=byId("search"), cards=[...document.querySelectorAll("[data-category]")], filters=[...document.querySelectorAll("[data-filter]")];
+const search=byId("search"), cards=[...document.querySelectorAll("#project-list > .project[data-category]")], filters=[...document.querySelectorAll("#project-filters [data-filter]")], reset=byId("project-reset"), resultCount=byId("project-result-count");
 let lang="en",category="all";
 function normalize(s){return s.toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-function filterProjects(){const query=normalize(search.value.trim());let visible=0;cards.forEach(card=>{const match=(category==="all"||card.dataset.category===category)&&normalize(card.dataset.search).includes(query);card.hidden=!match;if(match)visible++;});byId("no-results").hidden=visible!==0;}
+const cardTerms=new Map(cards.map(card=>[card,normalize((card.dataset.search||"")+" "+card.querySelector("h3")?.textContent+" "+(card.querySelector(".project-body p")?.textContent||""))]));
+function filterProjects(){
+  const words=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+  let visible=0;
+  cards.forEach(card=>{
+    const match=(category==="all"||card.dataset.category===category)&&words.every(word=>cardTerms.get(card).includes(word));
+    card.hidden=!match;if(match)visible++;
+  });
+  byId("no-results").hidden=visible!==0;
+  const en=resultCount.querySelector('[lang="en"]'), tr=resultCount.querySelector('[lang="tr"]');
+  const nextEN=visible+" "+(visible===1?"project":"projects"),nextTR=visible+" proje";
+  if(en.textContent!==nextEN)en.textContent=nextEN;
+  if(tr.textContent!==nextTR)tr.textContent=nextTR;
+  reset.hidden=category==="all"&&words.length===0;
+  document.dispatchEvent(new CustomEvent("brotr:projects-filtered"));
+}
+function chooseProjectFilter(next){
+  category=next;
+  filters.forEach(filter=>filter.setAttribute("aria-pressed",String(filter.dataset.filter===next)));
+  filterProjects();
+}
 function setLanguage(next,updateUrl=false){
 lang=next==="tr"?"tr":"en";const tr=lang==="tr";
 document.documentElement.lang=lang;languageSelect.value=lang;
@@ -957,7 +1030,10 @@ setLanguage(initial);
 if(location.hash==="#guides")byId("mod-guides").open=true;
 window.addEventListener("hashchange",()=>{if(location.hash==="#guides")byId("mod-guides").open=true;});
 languageSelect.addEventListener("change",()=>setLanguage(languageSelect.value,true));
-filters.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.filter;filters.forEach(f=>f.setAttribute("aria-pressed",String(f===b)));filterProjects();}));search.addEventListener("input",filterProjects);
+filters.forEach(b=>b.addEventListener("click",()=>chooseProjectFilter(b.dataset.filter)));
+search.addEventListener("input",filterProjects);
+reset.addEventListener("click",()=>{search.value="";chooseProjectFilter("all");search.focus({preventScroll:true});});
+filterProjects();
 const menu=byId("menu"),nav=byId("navigation");function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus();}});
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const code=byId(b.dataset.copy);try{await navigator.clipboard.writeText(code.textContent);byId("copy-status").textContent=lang==="tr"?"Komut kopyalandı.":"Command copied.";b.classList.add("copy-confirmed");window.setTimeout(()=>b.classList.remove("copy-confirmed"),1000);}catch{const selection=window.getSelection();if(selection){const range=document.createRange();range.selectNodeContents(code);selection.removeAllRanges();selection.addRange(range);}byId("copy-status").textContent=lang==="tr"?"Komut seçildi; Ctrl+C ile kopyalayabilirsin.":"Command selected; press Ctrl+C to copy.";} }));
 </script>
@@ -987,7 +1063,8 @@ function syncMotion(){
  if(off){document.querySelectorAll(".fx-intro,.fx-reveal,.fx-filter-in,.fx-press").forEach(e=>e.classList.remove("fx-intro","fx-reveal","fx-filter-in","fx-press"));root.classList.remove("fx-lang-change");}
 }
 toggle.addEventListener("click",()=>{
- if(media.matches){saved=saved==="off"?"on":"off";}else{saved=isReduced()?"on":"off";}
+ if(media.matches)return;
+ saved=isReduced()?"on":"off";
  try{localStorage.setItem("brotr-motion",saved);}catch{}
  syncMotion();
 });
@@ -1074,6 +1151,7 @@ const sections=Array.from(document.querySelectorAll("main>section[id],main>detai
 const identities={
  main:{accent:"#dce3ef",rgb:"220,227,239",muted:"#a1abc0",surface:"#161920",edge:"#414753",base:"#090a0d",deep:"#17202e",motif:"waves"},
  explore:{accent:"#dce3ef",rgb:"220,227,239",muted:"#a1abc0",surface:"#161920",edge:"#414753",base:"#090a0d",deep:"#17202e",motif:"waves"},
+ announcements:{accent:"#f1d4a0",rgb:"241,212,160",muted:"#b99b69",surface:"#211d1b",edge:"#645133",base:"#100e14",deep:"#33271c",motif:"orbits"},
  projects:{accent:"#ead4ad",rgb:"234,212,173",muted:"#b69b70",surface:"#201b15",edge:"#60513c",base:"#100d09",deep:"#302518",motif:"orbits"},
  mahoraga:{accent:"#f1d394",rgb:"241,211,148",muted:"#a6864e",surface:"#231d13",edge:"#6e5833",base:"#110d08",deep:"#38270f",motif:"wheel"},
  levelist:{accent:"#9edcff",rgb:"158,220,255",muted:"#6898d3",surface:"#121c2a",edge:"#3f648c",base:"#080f1c",deep:"#142c4b",motif:"system"},
@@ -1123,7 +1201,7 @@ function applyIdentity(id){
  document.querySelectorAll("[data-theme-select]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.themeSelect===id)));
  if(!enabled())draw(0,0);
 }
-function hashIdentity(){let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch(_){}return hash==="mod-guides"||hash==="guides"?"projects":pickIdentity(hash);}
+function hashIdentity(){let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch(_){}if(hash==="mod-guides"||hash==="guides")return "projects";const item=document.getElementById(hash);if(item?.closest("#announcements"))return "announcements";return pickIdentity(hash);}
 function selectIdentity(id,project){
  id=pickIdentity(id);selectedProject=project?id:"";navigationUntil=performance.now()+950;applyIdentity(id);
  clearTimeout(navigationTimer);navigationTimer=setTimeout(requestScene,1000);
@@ -1146,6 +1224,7 @@ function syncHash(){
 
 function scene(){scrollFrame=0;if(performance.now()<navigationUntil)return;let sectionName="main";for(const el of sections){if(el.getBoundingClientRect().top<=innerHeight*.37)sectionName=el.id;}if(sectionName==="mod-guides")sectionName="projects";if(selectedProject&&sectionName==="projects"){const selected=document.getElementById(selectedProject);if(selected&&!selected.hidden){applyIdentity(selectedProject);return;}}selectedProject="";applyIdentity(pickIdentity(sectionName));}
 function requestScene(){if(!scrollFrame)scrollFrame=requestAnimationFrame(scene);}
+document.addEventListener("brotr:projects-filtered",()=>{if(selectedProject&&document.getElementById(selectedProject)?.hidden){selectedProject="";navigationUntil=0;}requestScene();});
 if("IntersectionObserver" in window){new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;if(!heroVisible){mark.style.removeProperty("--hero-shift-x");mark.style.removeProperty("--hero-shift-y");}},{threshold:.05}).observe(hero);}
 window.addEventListener("pointermove",e=>{if(!enabled()||coarse.matches||e.pointerType==="touch")return;px=e.clientX/Math.max(1,innerWidth);py=e.clientY/Math.max(1,innerHeight);if(pointerFrame)return;pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;if(!enabled())return;root.style.setProperty("--scene-x",(px*60+20).toFixed(1)+"%");root.style.setProperty("--scene-y",(py*50+10).toFixed(1)+"%");if(heroVisible){mark.style.setProperty("--hero-shift-x",((px-.5)*12).toFixed(2)+"px");mark.style.setProperty("--hero-shift-y",((py-.5)*9).toFixed(2)+"px");}});},{passive:true});
 window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{resize();requestScene();},160);},{passive:true});
@@ -1246,4 +1325,14 @@ function closeMenu(){nav.classList.remove("open");toggle.setAttribute("aria-expa
 document.addEventListener("pointerdown",e=>{if(mobile.matches&&nav.classList.contains("open")&&!nav.contains(e.target)&&!toggle.contains(e.target))closeMenu();});
 if(mobile.addEventListener)mobile.addEventListener("change",closeMenu);else if(mobile.addListener)mobile.addListener(closeMenu);
 document.addEventListener("dragstart",e=>{if(e.target.closest(".brand img,.mark-core img"))e.preventDefault();});
-})();</script></body></html>
+})();</script><script>
+(function(){
+  const news=document.getElementById("announcements");
+  if(!news||!("IntersectionObserver" in window))return;
+  let visible=false;
+  function state(){news.classList.toggle("studio-in-view",visible&&!document.hidden);}
+  new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);state();},{threshold:.08}).observe(news);
+  document.addEventListener("visibilitychange",state);
+})();
+</script>
+</body></html>
