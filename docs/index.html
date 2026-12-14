@@ -1411,18 +1411,13 @@ main #language-info>.notice{padding:13px 16px;border-radius:10px;border-inline-s
 </style>
 <style>
 /* Glazed sculptures are local, passive artwork. The original vectors are a no-art fallback. */
-.scene-illustration>.scene-glass-photo,#projects .glass-cover-photo{filter:url(#brotr-clear-glass-matte);background:transparent!important}
+.scene-illustration>.scene-glass-photo{filter:url(#brotr-clear-glass-matte);background:transparent!important}
 .scene-illustration>.scene-glass-photo{position:absolute;display:block;inset:0 clamp(0px,3vw,45px) 0 auto;width:min(61vw,690px);height:min(98vh,690px);max-inline-size:none;object-fit:contain;object-position:right center;margin:auto 0;opacity:0;pointer-events:none;mix-blend-mode:screen;user-select:none}
 .scene-illustration.scene-glass-ready>.scene-glass-photo{opacity:.60}
 .scene-illustration.scene-glass-ready>svg.atmosphere-relief{opacity:.09}
 .adaptive-layer[data-motif="announcements"] .scene-glass-photo,.adaptive-layer[data-motif="absolute-titles"] .scene-glass-photo,.adaptive-layer[data-motif="announcement-archive"] .scene-glass-photo{inset-inline-end:clamp(0px,4vw,68px);width:min(52vw,605px)}
 .adaptive-layer[data-motif="announcements"] .scene-glass-ready>.scene-glass-photo,.adaptive-layer[data-motif="absolute-titles"] .scene-glass-ready>.scene-glass-photo,.adaptive-layer[data-motif="announcement-archive"] .scene-glass-ready>.scene-glass-photo{opacity:.53}
 #projects #mahoraga,#projects #levelist{position:relative}
-#projects .glass-cover{position:absolute;display:grid;place-items:center;inset:0 0 auto;aspect-ratio:2.2;overflow:hidden;isolation:isolate;opacity:0;pointer-events:none;border-block-end:1px solid rgba(var(--local-rgb,var(--active-rgb)),.20)}
-#projects .glass-cover.glass-cover-ready{opacity:1}
-#projects #mahoraga .glass-cover{background:radial-gradient(ellipse at 50% 65%,#473728 0%,#251d18 45%,#131215 87%)}
-#projects #levelist .glass-cover{background:radial-gradient(ellipse at 50% 64%,#293e58 0%,#192538 46%,#101522 90%)}
-#projects .glass-cover-photo{width:min(78%,356px);height:116%;object-fit:contain;mix-blend-mode:screen;pointer-events:none;opacity:.97;translate:0 -3%}
 @keyframes brotr-glass-idle{from{transform:translate3d(1.25%,.75%,0) rotate(-.7deg)}to{transform:translate3d(-1.5%,-1.05%,0) rotate(.7deg)}}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion="off"]):not([data-personal-motion="calm"]) .adaptive-layer.visible .scene-glass-ready>.scene-glass-photo{
@@ -1430,21 +1425,15 @@ main #language-info>.notice{padding:13px 16px;border-radius:10px;border-inline-s
   transition:opacity .55s var(--brotr-ui-ease),translate .52s var(--brotr-ui-ease);
  }
  html[data-pointer-depth] .scene-illustration>.scene-glass-photo{translate:calc(var(--depth-x,0px)*.71) calc(var(--depth-y,0px)*.71)}
- html:not([data-motion="off"]) #projects .glass-cover{transition:opacity .36s ease}
- html:not([data-motion="off"]):not([data-personal-motion="calm"]) #projects .glass-cover-photo{transition:transform .46s var(--brotr-ui-ease)}
- html:not([data-motion="off"]):not([data-personal-motion="calm"]) #projects .project:hover .glass-cover-photo{transform:scale(1.04) translateY(-1px)}
 }
 @media(max-width:700px){
  .scene-illustration>.scene-glass-photo{width:min(99vw,465px);height:min(78vh,440px);inset-inline-end:-7vw}
  .scene-illustration.scene-glass-ready>.scene-glass-photo,.adaptive-layer:is([data-motif="announcements"],[data-motif="absolute-titles"],[data-motif="announcement-archive"]) .scene-illustration.scene-glass-ready>.scene-glass-photo{opacity:.37;width:min(99vw,465px);inset-inline-end:-7vw}
 }
-@media(max-width:650px){#projects .glass-cover{aspect-ratio:620/340}}
 @media(prefers-contrast:more){.scene-illustration.scene-glass-ready>.scene-glass-photo{opacity:.23}}
-@media print{#projects .glass-cover{display:none!important}}
 </style>
 <style>
 /* One decorative source per scene. No outline silhouette behind the glass art. */
-#projects .project.brotr-cover-installed>svg.art{visibility:hidden}
 .adaptive-layer[data-motif="main"] .scene-illustration>.scene-glass-photo{width:min(59vw,690px);inset-inline-end:clamp(0px,4vw,48px)}
 .adaptive-layer[data-motif="main"] .scene-glass-ready>.scene-glass-photo{opacity:.49}
 @media(max-width:700px){.adaptive-layer[data-motif="main"] .scene-illustration>.scene-glass-photo{width:min(99vw,450px);inset-inline-end:-6vw}
@@ -1992,17 +1981,11 @@ requestScroll();
  const glazedArts=Object.freeze({"main":"orbital","projects":"projects","explore":"projects","games":"games","apps":"apps","websites":"websites","social":"social","community":"community","announcements":"announcements","absolute-titles":"titles","absolute-titles-mod":"titles","announcement-archive":"archive","mahoraga":"mahoraga","levelist":"levelist","mod-guides":"guides","updates":"updates","faq":"faq","language-info":"languages","personal-night":"night","personal-ocean":"ocean","personal-forest":"forest","personal-sand":"sand","personal-plum":"plum"});
  function glassImage(file,cls,parent,ready){
   const image=document.createElement("img");image.className=cls;image.alt="";image.setAttribute("aria-hidden","true");image.draggable=false;image.width=512;image.height=512;image.decoding="async";
-  image.addEventListener("load",()=>{parent.classList.add(ready);if(ready==="glass-cover-ready")parent.closest(".project")?.classList.add("brotr-cover-installed");},{once:true});
+  image.addEventListener("load",()=>{parent.classList.add(ready);},{once:true});
   image.addEventListener("error",()=>image.remove(),{once:true});
   parent.append(image);image.src="assets/scenes/"+file+".webp";
  }
- for(const id of ["mahoraga","levelist"]){
-  const card=document.getElementById(id);
-  if(card){
-   const pane=document.createElement("div");pane.className="glass-cover";pane.setAttribute("aria-hidden","true");
-   card.append(pane);glassImage(id,"glass-cover-photo",pane,"glass-cover-ready");
-  }
- }
+ // Keep Mahoraga Wheel and Levelist’s original inline cover illustrations.
  function ornament(t,kind){
   const item=document.createElement("div");item.className="scene-illustration";item.dataset.illustration=kind;
   glassImage(glazedArts[kind]||glazedArts.projects,"scene-glass-photo",item,"scene-glass-ready");
