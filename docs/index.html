@@ -926,10 +926,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .adaptive-layer svg.atmosphere-relief{position:absolute;inset:-6%;width:112%;height:112%;opacity:.86;pointer-events:none;mask-image:linear-gradient(99deg,transparent 2%,#0009 28%,#000 60%)}
 .studio-hover-wash{position:absolute;inset:0;z-index:1;--hover-wash:transparent;background:radial-gradient(ellipse at 73% 32%,var(--hover-wash),transparent 68%),radial-gradient(ellipse at 95% 83%,color-mix(in srgb,var(--hover-wash) 67%,transparent),transparent 55%);transition:--hover-wash .5s cubic-bezier(.22,.65,.3,1)}
 html[data-preview-theme] .studio-hover-wash{--hover-wash:rgba(var(--hover-rgb,190,205,228),.145)}
-@keyframes brotr-relief-drift{from{transform:translate3d(-.7%,-.45%,0) scale(1.018)}to{transform:translate3d(.7%,.55%,0) scale(1.036)}}
-@media(prefers-reduced-motion:no-preference) and (pointer:fine){
- html:not([data-motion="off"]):not([data-personal-motion="calm"]):not([data-device-effects="lite"]) .adaptive-layer.visible .atmosphere-relief{animation:brotr-relief-drift 28s ease-in-out infinite alternate}
-}
 html[data-motion="off"] .studio-hover-wash{transition:none}
 @media(prefers-reduced-motion:reduce){.studio-hover-wash{transition:none}}
 @keyframes studio-art-approach{from{translate:7px 4px;scale:.98}to{translate:0 0;scale:1}}
@@ -1009,6 +1005,80 @@ html[data-motion="off"] :is(.appearance-toggle-icon circle,.appearance-cursor-bo
  .appearance-dialog .appearance-cursor-body{min-height:70px}
 }
 @media(max-height:385px){.appearance-dialog-head{padding-block:7px}.appearance-scroll{padding-block:8px}}
+</style>
+<style>
+/* Separate the continuous illustrations, crossfade, and pointer tint. */
+.hero::before{display:none}
+.hero-mark::before,.hero-mark::after,.hero-mark .hero-stars,.hero-mark .orbit-detail{display:none}
+@property --brotr-halo-tone{syntax:"<color>";inherits:true;initial-value:#c9d9ef}
+html{transition:--brotr-halo-tone .95s cubic-bezier(.22,.72,.26,1)}
+.hero-mark .brotr-logo-frame{position:absolute;inset:8%;width:84%;height:84%;z-index:1;pointer-events:none;color:var(--brotr-halo-tone);overflow:visible}
+.hero-mark .brotr-halo-line{opacity:.30}
+.hero-mark .brotr-halo-arc{transform-origin:200px 200px;opacity:.86}
+.hero-mark .brotr-halo-arc.alt{opacity:.6}
+.hero-mark .mark-caption{bottom:5%;font-size:9px}
+@keyframes brotr-halo-turn{to{transform:rotate(360deg)}}
+@keyframes brotr-halo-breathe{from{opacity:.68;scale:.993}to{opacity:1;scale:1.011}}
+.adaptive-layer{transition:opacity .96s cubic-bezier(.23,.68,.24,1)}
+.adaptive-layer svg.atmosphere-relief{inset:-3%;width:106%;height:106%;opacity:.95;mask-image:linear-gradient(99deg,transparent 3%,#0003 25%,#000 58%)}
+.adaptive-layer .scene-illustration{width:100%;height:100%;position:absolute;inset:0;transform-origin:72% 51%}
+.adaptive-layer .atmosphere-relief .scene-float{transform-origin:72% 51%;transform-box:view-box}
+@media(max-width:700px){.adaptive-layer svg.atmosphere-relief{opacity:.69;mask-image:linear-gradient(93deg,transparent,#0007 19%,#000 53%)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]) .adaptive-layer.visible .scene-illustration{animation:var(--scene-enter) var(--scene-enter-time,.96s) cubic-bezier(.24,.72,.26,1) both}
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]) .adaptive-layer.visible .scene-float{animation:var(--scene-float) var(--scene-period,17s) cubic-bezier(.42,0,.58,1) infinite alternate;animation-delay:var(--scene-enter-time,.96s)}
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]) .brotr-halo-arc{animation:brotr-halo-turn 23s linear infinite}
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]) .brotr-halo-arc.alt{animation-duration:33s;animation-direction:reverse}
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]) .brotr-logo-frame{animation:brotr-halo-breathe 6s ease-in-out infinite alternate}
+}
+html[data-motion="off"]{transition:none}
+@media(prefers-reduced-motion:reduce){html{transition:none}}
+@keyframes scene-enter-main{from{transform:translate3d(4%,2%,0) rotate(-3deg) scale(1.08)}}
+@keyframes scene-float-main{from{transform:translate3d(0.55%,0.65%,0) rotate(-0.4deg) scale(1.014)}to{transform:translate3d(-1.1%,-1.3%,0) rotate(0.8deg) scale(1.025)}}
+@keyframes scene-enter-explore{from{transform:translate3d(-5%,1%,0) rotate(5deg) scale(1.03)}}
+@keyframes scene-float-explore{from{transform:translate3d(-0.6%,0.3%,0) rotate(0.35deg) scale(1.014)}to{transform:translate3d(1.2%,-0.6%,0) rotate(-0.7deg) scale(1.025)}}
+@keyframes scene-enter-announcements{from{transform:translate3d(0%,6%,0) rotate(-5deg) scale(1.09)}}
+@keyframes scene-float-announcements{from{transform:translate3d(-0.3%,0.75%,0) rotate(-0.8deg) scale(1.014)}to{transform:translate3d(0.6%,-1.5%,0) rotate(1.6deg) scale(1.025)}}
+@keyframes scene-enter-absolute-titles{from{transform:translate3d(0%,-4%,0) rotate(2deg) scale(0.91)}}
+@keyframes scene-float-absolute-titles{from{transform:translate3d(0%,-0.7%,0) rotate(-0.6deg) scale(1.014)}to{transform:translate3d(0%,1.4%,0) rotate(1.2deg) scale(1.025)}}
+@keyframes scene-enter-absolute-titles-mod{from{transform:translate3d(3%,4%,0) rotate(-4deg) scale(0.94)}}
+@keyframes scene-float-absolute-titles-mod{from{transform:translate3d(-0.2%,0.6%,0) rotate(0.5deg) scale(1.014)}to{transform:translate3d(0.4%,-1.2%,0) rotate(-1deg) scale(1.025)}}
+@keyframes scene-enter-announcement-archive{from{transform:translate3d(-4%,4%,0) rotate(0deg) scale(1.06)}}
+@keyframes scene-float-announcement-archive{from{transform:translate3d(-0.75%,0.5%,0) rotate(0deg) scale(1.014)}to{transform:translate3d(1.5%,-1%,0) rotate(0deg) scale(1.025)}}
+@keyframes scene-enter-projects{from{transform:translate3d(4%,-4%,0) rotate(6deg) scale(1.05)}}
+@keyframes scene-float-projects{from{transform:translate3d(-0.4%,-0.75%,0) rotate(0.55deg) scale(1.014)}to{transform:translate3d(0.8%,1.5%,0) rotate(-1.1deg) scale(1.025)}}
+@keyframes scene-enter-mahoraga{from{transform:translate3d(0%,0%,0) rotate(-18deg) scale(1.11)}}
+@keyframes scene-float-mahoraga{from{transform:translate3d(0.3%,-0.5%,0) rotate(-1.5deg) scale(1.014)}to{transform:translate3d(-0.6%,1%,0) rotate(3deg) scale(1.025)}}
+@keyframes scene-enter-levelist{from{transform:translate3d(-6%,3%,0) rotate(0deg) scale(0.96)}}
+@keyframes scene-float-levelist{from{transform:translate3d(-0.9%,0%,0) rotate(0deg) scale(1.014)}to{transform:translate3d(1.8%,0%,0) rotate(0deg) scale(1.025)}}
+@keyframes scene-enter-mod-guides{from{transform:translate3d(5%,2%,0) rotate(-4deg) scale(1.07)}}
+@keyframes scene-float-mod-guides{from{transform:translate3d(0.45%,-0.5%,0) rotate(-0.5deg) scale(1.014)}to{transform:translate3d(-0.9%,1%,0) rotate(1deg) scale(1.025)}}
+@keyframes scene-enter-games{from{transform:translate3d(3%,4%,0) rotate(8deg) scale(1.07)}}
+@keyframes scene-float-games{from{transform:translate3d(-0.7%,0.4%,0) rotate(0.6deg) scale(1.014)}to{transform:translate3d(1.4%,-0.8%,0) rotate(-1.2deg) scale(1.025)}}
+@keyframes scene-enter-apps{from{transform:translate3d(0%,7%,0) rotate(0deg) scale(0.9)}}
+@keyframes scene-float-apps{from{transform:translate3d(-0.4%,-0.8%,0) rotate(0deg) scale(1.014)}to{transform:translate3d(0.8%,1.6%,0) rotate(0deg) scale(1.025)}}
+@keyframes scene-enter-websites{from{transform:translate3d(6%,-2%,0) rotate(0deg) scale(1.04)}}
+@keyframes scene-float-websites{from{transform:translate3d(0.6%,0.35%,0) rotate(0deg) scale(1.014)}to{transform:translate3d(-1.2%,-0.7%,0) rotate(0deg) scale(1.025)}}
+@keyframes scene-enter-social{from{transform:translate3d(-3%,3%,0) rotate(-6deg) scale(1.08)}}
+@keyframes scene-float-social{from{transform:translate3d(-0.7%,-0.2%,0) rotate(-0.65deg) scale(1.014)}to{transform:translate3d(1.4%,0.4%,0) rotate(1.3deg) scale(1.025)}}
+@keyframes scene-enter-community{from{transform:translate3d(6%,5%,0) rotate(5deg) scale(1.03)}}
+@keyframes scene-float-community{from{transform:translate3d(0.25%,0.75%,0) rotate(0.65deg) scale(1.014)}to{transform:translate3d(-0.5%,-1.5%,0) rotate(-1.3deg) scale(1.025)}}
+@keyframes scene-enter-updates{from{transform:translate3d(3%,-5%,0) rotate(0deg) scale(1.06)}}
+@keyframes scene-float-updates{from{transform:translate3d(-0.4%,0.7%,0) rotate(0deg) scale(1.014)}to{transform:translate3d(0.8%,-1.4%,0) rotate(0deg) scale(1.025)}}
+@keyframes scene-enter-faq{from{transform:translate3d(-2%,5%,0) rotate(7deg) scale(0.95)}}
+@keyframes scene-float-faq{from{transform:translate3d(0.3%,0.75%,0) rotate(-0.4deg) scale(1.014)}to{transform:translate3d(-0.6%,-1.5%,0) rotate(0.8deg) scale(1.025)}}
+@keyframes scene-enter-language-info{from{transform:translate3d(0%,-3%,0) rotate(-14deg) scale(1.11)}}
+@keyframes scene-float-language-info{from{transform:translate3d(-0.75%,-0.05%,0) rotate(-1.4deg) scale(1.014)}to{transform:translate3d(1.5%,0.1%,0) rotate(2.8deg) scale(1.025)}}
+@keyframes scene-enter-personal-night{from{transform:translate3d(-4%,-3%,0) rotate(8deg) scale(1.05)}}
+@keyframes scene-float-personal-night{from{transform:translate3d(-0.55%,-0.6%,0) rotate(0.75deg) scale(1.014)}to{transform:translate3d(1.1%,1.2%,0) rotate(-1.5deg) scale(1.025)}}
+@keyframes scene-enter-personal-ocean{from{transform:translate3d(5%,4%,0) rotate(-2deg) scale(1.11)}}
+@keyframes scene-float-personal-ocean{from{transform:translate3d(0.8%,0.45%,0) rotate(0.65deg) scale(1.014)}to{transform:translate3d(-1.6%,-0.9%,0) rotate(-1.3deg) scale(1.025)}}
+@keyframes scene-enter-personal-forest{from{transform:translate3d(2%,-6%,0) rotate(4deg) scale(1.05)}}
+@keyframes scene-float-personal-forest{from{transform:translate3d(0.2%,-0.75%,0) rotate(-0.45deg) scale(1.014)}to{transform:translate3d(-0.4%,1.5%,0) rotate(0.9deg) scale(1.025)}}
+@keyframes scene-enter-personal-sand{from{transform:translate3d(-6%,1%,0) rotate(2deg) scale(1.06)}}
+@keyframes scene-float-personal-sand{from{transform:translate3d(-0.9%,-0.3%,0) rotate(0.25deg) scale(1.014)}to{transform:translate3d(1.8%,0.6%,0) rotate(-0.5deg) scale(1.025)}}
+@keyframes scene-enter-personal-plum{from{transform:translate3d(-2%,0%,0) rotate(-9deg) scale(0.91)}}
+@keyframes scene-float-personal-plum{from{transform:translate3d(-0.3%,-0.55%,0) rotate(-0.9deg) scale(1.014)}to{transform:translate3d(0.6%,1.1%,0) rotate(1.8deg) scale(1.025)}}
 </style>
 <style>
 /* Keep all catalogue artwork inside its own quiet corner. */
@@ -1174,7 +1244,12 @@ sync();
 </script>
 <main class="wrap" id="main">
 <section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow"><span class="pip"></span><span lang="en">Independent developer · Official project hub</span><span lang="tr">Bağımsız geliştirici · Resmî proje merkezi</span></div><h1 id="hero-title"><span lang="en"><span class="hero-brand-word">BROTR</span><em>Project Hub</em></span><span lang="tr"><span class="hero-brand-word">BROTR</span><em>Proje Merkezi</em></span></h1><p><span lang="en">Our official hub for mods, games, applications, websites, updates and community resources.</span><span lang="tr">Modlarımız, oyunlarımız, uygulamalarımız, internet sitelerimiz, güncellemelerimiz ve topluluğumuz tek bir adreste.</span></p><div class="actions"><a class="btn primary" href="#explore"><span lang="en">View projects</span><span lang="tr">Projelerimiz</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn" href="https://github.com/BROTR1"><span lang="en">GitHub profile</span><span lang="tr">GitHub profili</span><svg class="brotr-icon icon-external" data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path class="icon-detail" d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div><a class="hero-news-link" href="#announcements"><span class="hero-news-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-12 5h6m-6 3h4"/></svg></span><span class="hero-news-copy"><span lang="en">Announcements</span><span lang="tr">Duyurular</span><strong id="hero-news-title"><span lang="en">Absolute: Titles</span><span lang="tr">Absolute: Titles</span></strong><small id="hero-news-date"><span lang="en">Latest announcement · December 14, 2026</span><span lang="tr">En yeni duyuru · 14 Aralık 2026</span></small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><div class="hero-caption-rule"><span lang="en">INDEPENDENT DEVELOPMENT</span><span lang="tr">BAĞIMSIZ GELİŞTİRME</span></div></div>
-<div class="hero-mark"><svg class="hero-orbit-instrument" viewBox="0 0 400 400" aria-hidden="true" fill="none"><g stroke="#a5b0c8" stroke-width=".8"><path d="M200 17V25" transform="rotate(0 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(6 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(12 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(18 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(24 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(30 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(36 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(42 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(48 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(54 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(60 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(66 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(72 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(78 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(84 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(90 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(96 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(102 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(108 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(114 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(120 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(126 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(132 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(138 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(144 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(150 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(156 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(162 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(168 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(174 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(180 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(186 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(192 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(198 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(204 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(210 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(216 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(222 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(228 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(234 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(240 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(246 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(252 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(258 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(264 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(270 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(276 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(282 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(288 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(294 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(300 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(306 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(312 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(318 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(324 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(330 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(336 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(342 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(348 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(354 200 200)" opacity=".23"/><circle cx="200" cy="200" r="164" opacity=".16"/><circle cx="200" cy="200" r="149" stroke-dasharray="1 7" opacity=".27"/><g class="instrument-spin"><circle cx="200" cy="200" r="181" stroke-dasharray="74 1063" stroke-linecap="round" opacity=".85"/><circle cx="381" cy="200" r="3" fill="#dce5f9" stroke="none"/><path d="M200 19v8M200 373v8M19 200h8M373 200h8" opacity=".75"/></g><g class="instrument-counter"><circle cx="200" cy="200" r="153" stroke-dasharray="35 926" stroke-linecap="round" opacity=".65"/><circle cx="47" cy="200" r="2" fill="#aabbd8" stroke="none"/></g></g></svg><div class="hero-stars" aria-hidden="true"><i style="left:83.00%;top:50.00%;--dot:3px;--alpha:0.24;--period:7s;--delay:-0s;--dx:-3px;--dy:-4px"></i><i style="left:23.45%;top:74.32%;--dot:2px;--alpha:0.34;--period:8s;--delay:-1s;--dx:4px;--dy:5px"></i><i style="left:53.41%;top:11.15%;--dot:2px;--alpha:0.44;--period:9s;--delay:-2s;--dx:-5px;--dy:6px"></i><i style="left:75.55%;top:83.33%;--dot:2px;--alpha:0.54;--period:10s;--delay:-3s;--dx:6px;--dy:-7px"></i><i style="left:5.69%;top:42.16%;--dot:3px;--alpha:0.64;--period:11s;--delay:-4s;--dx:-7px;--dy:4px"></i><i style="left:77.84%;top:32.29%;--dot:2px;--alpha:0.24;--period:12s;--delay:-5s;--dx:3px;--dy:5px"></i><i style="left:40.65%;top:84.77%;--dot:2px;--alpha:0.34;--period:7s;--delay:-6s;--dx:-4px;--dy:-6px"></i><i style="left:32.03%;top:15.39%;--dot:2px;--alpha:0.44;--period:8s;--delay:-7s;--dx:5px;--dy:7px"></i><i style="left:89.45%;top:64.41%;--dot:3px;--alpha:0.54;--period:9s;--delay:-0s;--dx:-6px;--dy:4px"></i><i style="left:8.40%;top:67.17%;--dot:2px;--alpha:0.64;--period:10s;--delay:-1s;--dx:7px;--dy:-5px"></i><i style="left:63.99%;top:20.11%;--dot:2px;--alpha:0.24;--period:11s;--delay:-2s;--dx:-3px;--dy:6px"></i><i style="left:60.77%;top:84.35%;--dot:2px;--alpha:0.34;--period:12s;--delay:-3s;--dx:4px;--dy:7px"></i><i style="left:16.26%;top:30.44%;--dot:3px;--alpha:0.44;--period:7s;--delay:-4s;--dx:-5px;--dy:-4px"></i><i style="left:91.02%;top:40.98%;--dot:2px;--alpha:0.54;--period:8s;--delay:-5s;--dx:6px;--dy:5px"></i><i style="left:24.12%;top:86.81%;--dot:2px;--alpha:0.64;--period:9s;--delay:-6s;--dx:-7px;--dy:6px"></i><i style="left:45.76%;top:17.27%;--dot:2px;--alpha:0.24;--period:10s;--delay:-7s;--dx:3px;--dy:-7px"></i><i style="left:77.53%;top:73.20%;--dot:3px;--alpha:0.34;--period:11s;--delay:-0s;--dx:-4px;--dy:4px"></i><i style="left:11.03%;top:51.61%;--dot:2px;--alpha:0.44;--period:12s;--delay:-1s;--dx:5px;--dy:5px"></i><i style="left:79.77%;top:20.38%;--dot:2px;--alpha:0.54;--period:7s;--delay:-2s;--dx:-6px;--dy:-6px"></i><i style="left:47.92%;top:94.95%;--dot:2px;--alpha:0.64;--period:8s;--delay:-3s;--dx:7px;--dy:7px"></i><i style="left:28.86%;top:24.66%;--dot:3px;--alpha:0.24;--period:9s;--delay:-4s;--dx:-3px;--dy:4px"></i><i style="left:85.68%;top:54.80%;--dot:2px;--alpha:0.34;--period:10s;--delay:-5s;--dx:4px;--dy:-5px"></i></div><div class="orbit-detail" aria-hidden="true"></div><div class="orbit-detail second" aria-hidden="true"></div><div class="mark-core"><img draggable="false" src="assets/brotr-logo.svg" alt="BROTR" width="288" height="288" referrerpolicy="no-referrer"></div><span class="mark-caption"><span lang="en">BROTR / ORIGINAL MARK</span><span lang="tr">BROTR / ORİJİNAL LOGO</span></span></div></section>
+<div class="hero-mark"><svg class="brotr-logo-frame" viewBox="0 0 400 400" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+ <circle class="brotr-halo-line" cx="200" cy="200" r="158" stroke-width="1.3"/>
+ <circle class="brotr-halo-line" cx="200" cy="200" r="174" stroke-width=".8" stroke-dasharray="1 7"/>
+ <g class="brotr-halo-arc"><path d="M200 35a165 165 0 0 1 153 104" stroke-width="3" stroke-linecap="round"/><path d="M105 335a165 165 0 0 1-56-67" stroke-width="1.55" stroke-opacity=".45" stroke-linecap="round"/><circle cx="200" cy="35" r="3" fill="currentColor" stroke="none"/></g>
+ <g class="brotr-halo-arc alt"><path d="M325 327a177 177 0 0 1-122 50" stroke-width="2" stroke-linecap="round"/><circle cx="325" cy="327" r="2.2" fill="currentColor" stroke="none"/></g>
+</svg><div class="orbit-detail" aria-hidden="true"></div><div class="orbit-detail second" aria-hidden="true"></div><div class="mark-core"><img draggable="false" src="assets/brotr-logo.svg" alt="BROTR" width="288" height="288" referrerpolicy="no-referrer"></div><span class="mark-caption"><span lang="en">BROTR / ORIGINAL MARK</span><span lang="tr">BROTR / ORİJİNAL LOGO</span></span></div></section>
 <div class="strip"><div><strong>02</strong><p><span lang="en">Featured published mods</span><span lang="tr">Öne çıkan yayımlanmış mod</span></p></div><div><strong><span lang="en">One ecosystem</span><span lang="tr">Tek ekosistem</span></strong><p><span lang="en">Mods · Games · Apps · Web</span><span lang="tr">Modlar · Oyunlar · Uygulamalar · Web</span></p></div><div><strong><span lang="en">Community first</span><span lang="tr">Topluluk odaklı</span></strong><p><span lang="en">Feedback &amp; translations</span><span lang="tr">Geri bildirim ve çeviriler</span></p></div></div>
 <section class="section hub-section" id="explore"><div class="section-head"><div><span class="section-emblem"><svg class="brotr-icon icon-folder" data-icon="folder" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="icon-detail" d="M3 10h18"/></svg></span><span class="index">00 /</span><h2><span lang="en">Project categories</span><span lang="tr">Proje kategorileri</span></h2></div><p><span lang="en">One home for every kind of project. Choose a category to explore.</span><span lang="tr">Her tür proje için tek merkez. Keşfetmek istediğin kategoriyi seç.</span></p></div>
 <div class="hub-grid"><a class="hub-card" data-hub="mods" href="#projects"><div class="hub-art" aria-hidden="true"><svg class="brotr-icon icon-mods hub-watermark" data-icon="mods" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8.6 4.9v9.7L12 22.2l-8.6-4.8V7.7Zm-8.6 4.9 8.6 5 8.6-5M12 12.7v9.5"/><path class="icon-detail" d="m7.7 5.3 8.7 5v4.1l-3 1.7M7 12.3v3.4l2 1.2"/></svg><svg class="hub-art-accent" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 7 4v8l-7 4-7-4V8zm-7 4 7 4 7-4m-7 4v8"/></svg></div><div class="hub-top"><span class="hub-icon"><svg class="brotr-icon icon-mods" data-icon="mods" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8.6 4.9v9.7L12 22.2l-8.6-4.8V7.7Zm-8.6 4.9 8.6 5 8.6-5M12 12.7v9.5"/><path class="icon-detail" d="m7.7 5.3 8.7 5v4.1l-3 1.7M7 12.3v3.4l2 1.2"/></svg></span><span class="hub-number">01</span></div><h3><span lang="en">Minecraft Mods</span><span lang="tr">Minecraft Modları</span></h3><p><span lang="en">Published mods, versions and official downloads.</span><span lang="tr">Yayımlanan modlar, sürümler ve resmî indirmeler.</span></p><div class="hub-bottom"><span lang="en">Explore</span><span lang="tr">Keşfet</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></a><a class="hub-card" data-hub="games" href="#games"><div class="hub-art" aria-hidden="true"><svg class="brotr-icon icon-games hub-watermark" data-icon="games" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 6.5h8.8c2.3 0 3.5 1.6 4.2 4l1.2 5.2c.7 3.2-2.5 4.8-4.5 2.6L15 16H9l-2.3 2.3c-2 2.2-5.2.6-4.5-2.6l1.2-5.2c.7-2.4 1.9-4 4.2-4ZM7.5 10v5m-2.5-2.5h5"/><circle cx="16" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18.5" cy="13" r=".9" fill="currentColor" stroke="none"/><path class="icon-detail" d="M11 4h2m-2 9h2"/></svg><svg class="hub-art-accent" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div><div class="hub-top"><span class="hub-icon"><svg class="brotr-icon icon-games" data-icon="games" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 6.5h8.8c2.3 0 3.5 1.6 4.2 4l1.2 5.2c.7 3.2-2.5 4.8-4.5 2.6L15 16H9l-2.3 2.3c-2 2.2-5.2.6-4.5-2.6l1.2-5.2c.7-2.4 1.9-4 4.2-4ZM7.5 10v5m-2.5-2.5h5"/><circle cx="16" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18.5" cy="13" r=".9" fill="currentColor" stroke="none"/><path class="icon-detail" d="M11 4h2m-2 9h2"/></svg></span><span class="hub-number">02</span></div><h3><span lang="en">Games</span><span lang="tr">Oyunlar</span></h3><p><span lang="en">A dedicated catalog for BROTR game releases.</span><span lang="tr">BROTR oyunlarının yayımlanacağı özel katalog.</span></p><div class="hub-bottom"><span lang="en">Explore</span><span lang="tr">Keşfet</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></a><a class="hub-card" data-hub="apps" href="#apps"><div class="hub-art" aria-hidden="true"><svg class="brotr-icon icon-apps hub-watermark" data-icon="apps" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path class="icon-detail" d="M6 7h2m8-1h2m-2 2h2M6 16h2m-2 2h2m8-1h2"/></svg><svg class="hub-art-accent" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M11 7h2m-2 10h2"/></svg></div><div class="hub-top"><span class="hub-icon"><svg class="brotr-icon icon-apps" data-icon="apps" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path class="icon-detail" d="M6 7h2m8-1h2m-2 2h2M6 16h2m-2 2h2m8-1h2"/></svg></span><span class="hub-number">03</span></div><h3><span lang="en">Applications</span><span lang="tr">Uygulamalar</span></h3><p><span lang="en">Software and tools across supported platforms.</span><span lang="tr">Desteklenen platformlar için yazılımlar ve araçlar.</span></p><div class="hub-bottom"><span lang="en">Explore</span><span lang="tr">Keşfet</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></a><a class="hub-card" data-hub="sites" href="#websites"><div class="hub-art" aria-hidden="true"><svg class="brotr-icon icon-sites hub-watermark" data-icon="sites" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M2.5 8.5h19M8.5 12l-3 2.7 3 2.7m7-5.4 3 2.7-3 2.7m-2-5.6-3 6.5"/><path class="icon-detail" d="M6 6h.01M9 6h.01M12 6h.01"/></svg><svg class="hub-art-accent" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6h15v12h-15zM4.5 9.5h15m-9 2.5-2 2 2 2m3-4 2 2-2 2"/></svg></div><div class="hub-top"><span class="hub-icon"><svg class="brotr-icon icon-sites" data-icon="sites" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M2.5 8.5h19M8.5 12l-3 2.7 3 2.7m7-5.4 3 2.7-3 2.7m-2-5.6-3 6.5"/><path class="icon-detail" d="M6 6h.01M9 6h.01M12 6h.01"/></svg></span><span class="hub-number">04</span></div><h3><span lang="en">Websites</span><span lang="tr">İnternet Siteleri</span></h3><p><span lang="en">Official websites and web experiences.</span><span lang="tr">Resmî internet siteleri ve web deneyimleri.</span></p><div class="hub-bottom"><span lang="en">Explore</span><span lang="tr">Keşfet</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></a><a class="hub-card" data-hub="social" href="#social"><div class="hub-art" aria-hidden="true"><svg class="brotr-icon icon-social hub-watermark" data-icon="social" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><circle cx="5" cy="5" r="2.3"/><circle cx="19" cy="5" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="m6.7 6.7 2.9 2.9m7.7-2.9-2.9 2.9m-7.7 7.7 2.9-2.9m7.7 2.9-2.9-2.9"/><circle class="icon-detail" cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg><svg class="hub-art-accent" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m11 13 2-2m-4 5-1 1a3 3 0 0 1-4.3-4.3L7 9.5a3 3 0 0 1 4.3 0m1.4 5a3 3 0 0 0 4.3 0l3.3-3.3A3 3 0 0 0 16 7l-1 1"/></svg></div><div class="hub-top"><span class="hub-icon"><svg class="brotr-icon icon-social" data-icon="social" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><circle cx="5" cy="5" r="2.3"/><circle cx="19" cy="5" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="m6.7 6.7 2.9 2.9m7.7-2.9-2.9 2.9m-7.7 7.7 2.9-2.9m7.7 2.9-2.9-2.9"/><circle class="icon-detail" cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span><span class="hub-number">05</span></div><h3><span lang="en">Social & official links</span><span lang="tr">Sosyal Medya ve Bağlantılar</span></h3><p><span lang="en">Find verified BROTR profiles in one place.</span><span lang="tr">Doğrulanmış BROTR hesaplarını tek yerden bul.</span></p><div class="hub-bottom"><span lang="en">Explore</span><span lang="tr">Keşfet</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></a><a class="hub-card" data-hub="community" href="#community"><div class="hub-art" aria-hidden="true"><svg class="brotr-icon icon-community hub-watermark" data-icon="community" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.4"/><path d="M2.4 20v-2.3a6.6 6.6 0 0 1 13.2 0V20Z"/><path class="icon-detail" d="M16.2 3.8a3.4 3.4 0 0 1 0 6.4M18.4 13a5.6 5.6 0 0 1 3.2 5v2h-3.4"/></svg><svg class="hub-art-accent" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v9h-6l-4 4v-4H5zM8 10.5h8"/></svg></div><div class="hub-top"><span class="hub-icon"><svg class="brotr-icon icon-community" data-icon="community" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.4"/><path d="M2.4 20v-2.3a6.6 6.6 0 0 1 13.2 0V20Z"/><path class="icon-detail" d="M16.2 3.8a3.4 3.4 0 0 1 0 6.4M18.4 13a5.6 5.6 0 0 1 3.2 5v2h-3.4"/></svg></span><span class="hub-number">06</span></div><h3><span lang="en">Community</span><span lang="tr">Topluluk</span></h3><p><span lang="en">Feedback, translations and project support.</span><span lang="tr">Geri bildirim, çeviriler ve proje desteği.</span></p><div class="hub-bottom"><span lang="en">Explore</span><span lang="tr">Keşfet</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></a></div></section>
@@ -1556,9 +1631,9 @@ requestScroll();
 <script>
 (function () {
  "use strict";
- const root=document.documentElement, layers=[...document.querySelectorAll(".adaptive-layer")];
+ const root=document.documentElement, sceneDeck=document.querySelector(".adaptive-scene");
  const main=document.querySelector("main"), header=document.querySelector(".site-header");
- if(!main||layers.length!==2)return;
+ if(!main||!sceneDeck)return;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)"), coarse=matchMedia("(pointer: coarse)");
  const svgNS="http://www.w3.org/2000/svg";
  const themes={
@@ -1598,39 +1673,135 @@ requestScroll();
   return auto.get(key);
  }
  const rgb=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16)).join(",");
- const lines={
-  dawn:["M0 365 Q155 276 310 324 T670 230","M0 405 Q155 316 310 364 T670 270","M60 448 Q195 380 344 395 T690 331"],
-  atlas:["M95 370 470 145 632 205 255 432Z","M142 405 490 198 586 235 235 446Z","M265 433v64m206-352V85m115 150 57 46"],
-  signal:["M132 404 Q282 127 504 130","M178 430 Q307 199 525 178","M237 447 Q359 274 553 223","M289 461 Q410 335 591 271"],
-  crown:["m239 342-35-123 104 43 75-103 75 103 104-43-35 123Z","M258 373h250","m213 247 16 108m325-108-16 108"],
-  archive:["M207 231h351v156H207z","M223 208h319m-286-23h250m-205 115h152m-152 32h109"],
-  tiles:["m380 158 160 82v150l-160 82-160-82V240z","m220 240 160 83 160-83m-160 83v149","m271 213 158 79 56-28-161-80"],
-  system:["M152 277h154v-82h189v155h114","M210 381h165v-92h113","M266 259v-75m280 240v-74"],
-  guide:["M143 335h170v-106h151v-56h119","M143 369h206V266h230","M310 414h138v-99h129"],
-  game:["M152 300h134l53-76h100l51 76h119","M197 351h103l58-56h65l53 56h80","M238 391h246"],
-  modules:["M184 208h124v98H184zm156 0h124v98H340zm156 0h124v98H496zM184 333h124v98H184zm156 0h124v98H340zm156 0h124v98H496z"],
-  web:["M172 208h401v228H172z","M172 245h401m-275 0v191m30-147h190m-190 32h139m-139 32h162"],
-  network:["m166 350 122-123 115 112 121-134 87 123","M166 350l148 78 89-89 110 94 98-105","M288 227l236-22M314 428l199 5"],
-  timeline:["M158 318h466","M203 318v-64h84m36 64v68h90m30-68v-64h84m35 64v68h59"]
- };
+ const motifs={
+ "main": [
+  "M-120 725C240 715 430 420 770 260S1260 145 1540 315",
+  "M-160 785C305 750 460 466 812 309S1260 204 1540 374",
+  "M370 900C658 641 872 550 1070 560S1370 615 1540 728",
+  "M790 115C918 176 1069 204 1215 186S1400 127 1510 111"
+ ],
+ "explore": [
+  "M484 536 845 126 1370 243 1540 617 1175 828 622 751Z",
+  "M484 536 942 445 1370 243m-428 202 233 383m-553-77 320-306 598 172m-695-491 97 319",
+  "M714 638 925 273 1317 415 1200 681Z"
+ ],
+ "announcements": [
+  "M655 751C665 472 869 254 1197 203",
+  "M751 732C753 497 938 335 1219 291",
+  "M850 711C881 523 995 421 1249 387",
+  "M946 706Q980 534 1266 479"
+ ],
+ "absolute-titles": [
+  "M655 654 563 302 793 401 984 184 1171 401 1402 302 1310 654Z",
+  "M666 712h636M751 578 699 398l127 55 158-170 158 170 127-55-51 180Z",
+  "M984 454l59 67-59 67-59-67Z"
+ ],
+ "absolute-titles-mod": [
+  "M636 684 567 451 790 492 981 233 1172 492 1395 451 1326 684Z",
+  "M752 718h459M981 364l96 123-96 115-96-115Z",
+  "M736 411 687 364 735 300l49 63Zm487 0-48-47 48-63 49 63Z"
+ ],
+ "announcement-archive": [
+  "M672 215h702v438H672Z",
+  "M624 276h702v438H624Z",
+  "M576 337h702v438H576Z",
+  "M664 453h385m-385 79h294m-294 79h430"
+ ],
+ "projects": [
+  "M646 463 861 350 1076 463 860 575Z m0 0v179l214 113 216-111V463 M860 575v180",
+  "M905 265 1118 152 1333 265 1118 377Z m213 112v162m215-274v163l-215 111-43-22",
+  "M1076 589l157-80 165 86-165 83Z m157 89v116m165-199v116l-165 83-157-83v-122"
+ ],
+ "mahoraga": [
+  "M983 183a265 265 0 1 1-.1 0Z M983 251a197 197 0 1 1-.1 0Z M983 312a136 136 0 1 1-.1 0Z",
+  "M983 152v134m0 320v134M689 446h134m320 0h134M774 237l96 96m226 226 96 96M774 655l96-96m226-226 96-96",
+  "M983 367 1062 447 983 527 904 447Z"
+ ],
+ "levelist": [
+  "M540 671h157V533h169V401h186V278h288",
+  "M680 755h182V635h191V504h172V389h139",
+  "M609 419h119v-90h167V188h440",
+  "M1267 236l67 42-67 42m11 51 64 41-64 41"
+ ],
+ "mod-guides": [
+  "M575 711Q827 589 981 705Q1135 589 1387 711V305Q1135 190 981 313Q827 190 575 305Z M981 313v392",
+  "M635 359q157-59 276 12m-276 63q157-59 276 12m-276 63q157-59 276 12m140-150q119-71 276-12m-276 86q119-71 276-12m-276 86q119-71 276-12"
+ ],
+ "games": [
+  "M566 528 724 309 892 309 987 400h126l94-91h139l119 219-121 180-149-89H821l-141 89Z",
+  "M777 416v128m-64-64h128M1205 449l37 38-37 38-37-38Zm100 0 37 38-37 38-37-38Z",
+  "M885 484h60m63 0h60"
+ ],
+ "apps": [
+  "M602 263Q602 211 653 211h185q51 0 51 52v195q0 51-51 51H653q-51 0-51-51Z",
+  "M965 263q0-52 51-52h186q51 0 51 52v195q0 51-51 51h-186q-51 0-51-51Z",
+  "M786 584q0-42 42-42h183q42 0 42 42v145q0 42-42 42H828q-42 0-42-42Z",
+  "M686 365h117m304-58v116m-58-58h116M862 659h109"
+ ],
+ "websites": [
+  "M546 258h839v449H546Z M546 326h839",
+  "M643 376h318v243H643Zm367 0h273v105h-273Zm0 153h273v90h-273Z",
+  "M759 456l-58 45 58 45m83-90 58 45-58 45m-28-101-39 115"
+ ],
+ "social": [
+  "M597 239h439v255H801L721 572v-78H597Z",
+  "M931 398h456v247h-118v80l-95-80H931Z",
+  "M683 335h245m-245 70h171M1025 499h261m-261 71h205"
+ ],
+ "community": [
+  "M550 590 761 283 994 449 1167 219 1397 529 1205 730 994 449 550 590m211-307 406-64m38 511-444-447",
+  "M550 573a17 17 0 1 1-.1 0Zm211-307a17 17 0 1 1-.1 0Zm233 166a17 17 0 1 1-.1 0Zm173-230a17 17 0 1 1-.1 0Zm230 310a17 17 0 1 1-.1 0Zm-192 201a17 17 0 1 1-.1 0Z"
+ ],
+ "updates": [
+  "M566 633 792 633 792 480 1043 480 1043 343 1291 343 1291 191",
+  "M695 709v-76m176-76v-77m257-61v-76m70 0v-79",
+  "M643 395h157m-157 34h104m211-171h160m-160 34h110m-99 331h220m-220 38h174"
+ ],
+ "faq": [
+  "M760 426C760 316 846 253 955 253 1073 253 1156 310 1156 411 1156 498 1064 527 1010 569 985 589 979 618 979 648",
+  "M971 706a26 26 0 1 1-.1 0Z",
+  "M582 635Q541 409 719 254M1260 314Q1402 522 1265 722"
+ ],
+ "language-info": [
+  "M984 185a268 268 0 1 1-.1 0Z",
+  "M984 185C766 218 766 688 984 721 1202 688 1202 218 984 185ZM984 185v536M716 453h536M756 327q225 92 456 0M756 579q225-92 456 0"
+ ],
+ "personal-night": [
+  "M606 730 813 502 993 582 1282 246M665 364l148 138 227-260 242 4m-289 336 313 144",
+  "M630 278h8m30 560h12m555-421h8m-390-253h14m485 504h10M974 166v21m-10-10h20"
+ ],
+ "personal-ocean": [
+  "M419 480C681 228 912 650 1152 429S1394 346 1536 423",
+  "M463 555C733 310 921 716 1178 508S1390 429 1565 493",
+  "M536 641C788 491 939 777 1212 597S1427 527 1567 575"
+ ],
+ "personal-forest": [
+  "M590 687Q744 477 1007 269T1390 174M695 607Q710 358 848 269 880 469 695 607ZM804 507Q1027 489 1170 604 973 663 804 507ZM950 336Q962 204 1104 153 1091 281 950 336Z"
+ ],
+ "personal-sand": [
+  "M410 719Q694 339 1052 568T1534 382",
+  "M481 768Q744 407 1071 619T1534 448",
+  "M565 801Q800 495 1097 671T1534 525",
+  "M987 455a162 162 0 0 1 324 0"
+ ],
+ "personal-plum": [
+  "M981 186 1196 589 981 751 766 589Z M981 186v565m-215-162 215-91 215 91",
+  "M760 308 852 475 760 553 667 475Zm456 20 94 167-94 78-93-78Z"
+ ]
+};
+ const motifKeys=Object.keys(motifs), periods=[16,14,12,15,17,18,16,24,12,19,13,20,15,14,17,13,20,23,22,17,20,19,21];
  function svg(tag,attrs){const node=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));return node;}
- function ornament(t){
+ function ornament(t,kind){
+  const item=document.createElement("div");item.className="scene-illustration";
   const shape=svg("svg",{class:"atmosphere-relief",viewBox:"0 0 1440 900",preserveAspectRatio:"xMidYMid slice","aria-hidden":"true",focusable:"false"});
-  const phase=Object.keys(lines).indexOf(t[4])+1, lift=(phase%4)*12, skew=(phase%3-1)*42;
-  const ridge=y=>`M-140 ${y+192} C 155 ${y+175}, 369 ${y+166}, 610 ${y+18} S ${867+skew} ${y-104-lift}, 1110 ${y-32} S 1380 ${y+89}, 1560 ${y-13}`;
-  const soft=svg("g",{fill:t[0],stroke:"none"});
-  for(const [offset,alpha] of [[-102,.026],[-28,.043],[43,.027],[122,.02]])soft.append(svg("path",{d:ridge(370+offset)+" L1560 1080 H-140Z",opacity:alpha}));
-  shape.append(soft);
-  const contours=svg("g",{fill:"none",stroke:t[0],"stroke-width":".9","stroke-linecap":"round"});
-  for(let i=0;i<16;i++){
-   const y=255+i*26+Math.round(Math.sin(i*.56)*11);
-   contours.append(svg("path",{d:ridge(y),opacity:i%5===0?".17":i%2===0?".095":".055"}));
-  }
-  shape.append(contours);
-  const points=svg("g",{fill:t[0]});
-  for(let i=0;i<26;i++)points.append(svg("circle",{cx:565+(i*131)%810,cy:82+(i*109)%740,r:i%7===0?1.4:.75,opacity:i%4===0?".32":".14"}));
-  shape.append(points);
-  return shape;
+  const scene=svg("g",{class:"scene-float"}), lines=motifs[kind];
+  const shadow=svg("g",{fill:"none",stroke:t[0],"stroke-width":13,"stroke-linejoin":"round","stroke-linecap":"round",opacity:".036"});
+  const ink=svg("g",{fill:"none",stroke:t[0],"stroke-width":1.55,"stroke-linejoin":"round","stroke-linecap":"round"});
+  const dust=svg("g",{fill:t[0]});
+  lines.forEach((d,i)=>{shadow.append(svg("path",{d}));ink.append(svg("path",{d,opacity:i===0?".52":i===1?".34":".24"}));});
+  const seed=hashFor(kind)%83;
+  for(let i=0;i<15;i++)dust.append(svg("circle",{cx:515+(i*173+seed)%903,cy:75+(i*113+seed)%765,r:i%4===0?2.1:1,opacity:i%4===0?".44":".26"}));
+  scene.append(shadow,ink,dust);shape.append(scene);item.append(shape);return item;
  }
  const cards=()=>[...main.querySelectorAll(".project[data-theme]")];
  const news=()=>[...main.querySelectorAll(".announcement-card[id]")];
@@ -1653,7 +1824,7 @@ requestScroll();
   const archive=document.getElementById("announcement-archive");if(archive)decorate(archive,"announcement-archive","section");
  }
  refreshLocal();
- let visibleIndex=0,current="",pinned=null,holdUntil=0,frame=0,idle=0;
+ let current="",pinned=null,holdUntil=0,frame=0,idle=0;
  const personalPalettes={
   night:["#c1cdea","#a6b4cf","#191e35","#45516e","dawn"],
   ocean:["#a5daed","#98bed2","#122e41","#39617a","signal"],
@@ -1677,12 +1848,26 @@ requestScroll();
   visualIdentity=next;
   const t=fixedOn?personalPalettes[fixed]:palette(currentItem.id,currentItem.kind);
   for(const [key,value] of Object.entries({"--active-accent":t[0],"--active-rgb":rgb(t[0]),"--active-muted":t[1],"--active-surface":t[2],"--active-edge":t[3],"--scene-tint":rgb(t[0])}))root.style.setProperty(key,value);
-  const alt=1-visibleIndex, layer=layers[alt];
+  root.style.setProperty("--brotr-halo-tone",t[0]);
+  const kind=Object.hasOwn(motifs,next)?next:currentItem.kind==="news"?"announcement-archive":"projects";
+  const period=periods[motifKeys.indexOf(kind)];
+  const layer=document.createElement("div");layer.className="adaptive-layer";layer.dataset.scene=next;layer.dataset.motif=kind;
   layer.style.setProperty("--layer-rgb",rgb(t[0]));
   layer.style.setProperty("--layer-ink",t[2]);
-  layer.style.setProperty("--layer-shadow",t[3]);
-  layer.replaceChildren(ornament(t));
-  layers[visibleIndex].classList.remove("visible");layer.classList.add("visible");visibleIndex=alt;
+  layer.style.setProperty("--scene-enter","scene-enter-"+kind);
+  layer.style.setProperty("--scene-enter-time",(0.88+(period%7)*0.055)+"s");
+  layer.style.setProperty("--scene-float","scene-float-"+kind);
+  layer.style.setProperty("--scene-period",period+"s");
+  layer.append(ornament(t,kind));
+  sceneDeck.querySelector('[data-current-scene]')?.removeAttribute('data-current-scene');
+  layer.dataset.currentScene='true';
+  sceneDeck.append(layer);
+  while(sceneDeck.children.length>4)sceneDeck.firstElementChild.remove();
+  if(root.dataset.motion==="off"||reduced.matches||!sceneDeck.querySelector("[data-scene].visible"))layer.classList.add("visible");
+  else { layer.getBoundingClientRect();layer.classList.add("visible"); }
+  const clearCovered=()=>{if(!layer.isConnected)return;while(layer.previousElementSibling)layer.previousElementSibling.remove();};
+  setTimeout(clearCovered,1110);
+
  }
  function setIdentity(item){
   if(!item?.id)return;
