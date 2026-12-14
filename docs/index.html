@@ -1442,6 +1442,16 @@ main #language-info>.notice{padding:13px 16px;border-radius:10px;border-inline-s
 @media(prefers-contrast:more){.scene-illustration.scene-glass-ready>.scene-glass-photo{opacity:.23}}
 @media print{#projects .glass-cover{display:none!important}}
 </style>
+<style>
+/* One decorative source per scene. No outline silhouette behind the glass art. */
+#projects .project.brotr-cover-installed>svg.art{visibility:hidden}
+.adaptive-layer[data-motif="main"] .scene-illustration>.scene-glass-photo{width:min(59vw,690px);inset-inline-end:clamp(0px,4vw,48px)}
+.adaptive-layer[data-motif="main"] .scene-glass-ready>.scene-glass-photo{opacity:.49}
+@media(max-width:700px){.adaptive-layer[data-motif="main"] .scene-illustration>.scene-glass-photo{width:min(99vw,450px);inset-inline-end:-6vw}
+ .adaptive-layer[data-motif="main"] .scene-glass-ready>.scene-glass-photo{opacity:.32}
+}
+@media(prefers-contrast:more){.adaptive-layer[data-motif="main"] .scene-glass-ready>.scene-glass-photo{opacity:.23}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
@@ -1979,10 +1989,10 @@ requestScroll();
  const motifKeys=["main","explore","announcements","absolute-titles","absolute-titles-mod","announcement-archive","projects","mahoraga","levelist","mod-guides","games","apps","websites","social","community","updates","faq","language-info","personal-night","personal-ocean","personal-forest","personal-sand","personal-plum"], periods=[16,14,12,15,17,18,16,24,12,19,13,20,15,14,17,13,20,23,22,17,20,19,21];
  function svg(tag,attrs){const node=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));return node;}
 
- const glazedArts=Object.freeze({"projects":"projects","explore":"projects","games":"games","apps":"apps","websites":"websites","social":"social","community":"community","announcements":"announcements","absolute-titles":"titles","absolute-titles-mod":"titles","announcement-archive":"archive","mahoraga":"mahoraga","levelist":"levelist","mod-guides":"guides","updates":"levelist"});
+ const glazedArts=Object.freeze({"main":"orbital","projects":"projects","explore":"projects","games":"games","apps":"apps","websites":"websites","social":"social","community":"community","announcements":"announcements","absolute-titles":"titles","absolute-titles-mod":"titles","announcement-archive":"archive","mahoraga":"mahoraga","levelist":"levelist","mod-guides":"guides","updates":"updates","faq":"faq","language-info":"languages","personal-night":"night","personal-ocean":"ocean","personal-forest":"forest","personal-sand":"sand","personal-plum":"plum"});
  function glassImage(file,cls,parent,ready){
   const image=document.createElement("img");image.className=cls;image.alt="";image.setAttribute("aria-hidden","true");image.draggable=false;image.width=512;image.height=512;image.decoding="async";
-  image.addEventListener("load",()=>{parent.classList.add(ready);},{once:true});
+  image.addEventListener("load",()=>{parent.classList.add(ready);if(ready==="glass-cover-ready")parent.closest(".project")?.classList.add("brotr-cover-installed");},{once:true});
   image.addEventListener("error",()=>image.remove(),{once:true});
   parent.append(image);image.src="assets/scenes/"+file+".webp";
  }
@@ -1993,151 +2003,9 @@ requestScroll();
    card.append(pane);glassImage(id,"glass-cover-photo",pane,"glass-cover-ready");
   }
  }
- let artworkSerial=0;
  function ornament(t,kind){
-  const item=document.createElement("div");item.className="scene-illustration";
-  const shape=svg("svg",{class:"atmosphere-relief",viewBox:"0 0 1440 900",preserveAspectRatio:"xMidYMid slice","aria-hidden":"true",focusable:"false","data-illustration":kind});
-  const color=t[0], uid="relief-"+(++artworkSerial), ids={face:uid+"-face",side:uid+"-side",halo:uid+"-halo",edge:uid+"-edge"};
-  const defs=svg("defs",{});
-  function gradient(name,type,attrs,stops){
-   const g=svg(type,{id:ids[name],...attrs});
-   for(const [at,ink,opacity] of stops)g.append(svg("stop",{offset:at,"stop-color":ink,"stop-opacity":opacity}));
-   defs.append(g);
-  }
-  gradient("face","linearGradient",{x1:"12%",y1:"0%",x2:"83%",y2:"100%"},[["0%",color,.25],["48%",color,.073],["100%",color,.012]]);
-  gradient("side","linearGradient",{x1:"100%",y1:"0%",x2:"0%",y2:"90%"},[["0%",color,.13],["100%",color,.025]]);
-  gradient("edge","linearGradient",{x1:"0%",y1:"0%",x2:"100%",y2:"100%"},[["0%",color,.14],["46%",color,.58],["100%",color,.12]]);
-  gradient("halo","radialGradient",{},[["0%",color,.125],["58%",color,.043],["100%",color,0]]);
-  shape.append(defs);
-  const scene=svg("g",{class:"scene-float"});
-  const art=svg("g",{transform:"translate(1056 449)",fill:"none",stroke:"url(#"+ids.edge+")","stroke-width":"1.45","stroke-linecap":"round","stroke-linejoin":"round"});
-  const f=(part="face")=>"url(#"+ids[part]+")";
-  const path=(d,attrs={})=>art.append(svg("path",{d,...attrs}));
-  const disk=(cx,cy,r,attrs={})=>art.append(svg("circle",{cx,cy,r,...attrs}));
-  const pill=(x,y,width,height,rx=14,attrs={})=>art.append(svg("rect",{x,y,width,height,rx,...attrs}));
-  const face=(d,part="face")=>path(d,{fill:f(part)});
-  const mark=(x,y)=>path(`M${x-8} ${y}h16m-8-8v16`,{opacity:".46"});
-  const dots=(x,y,n)=>{for(let i=0;i<n;i++)disk(x+i*12,y,1.6,{fill:color,opacity:".31",stroke:"none"});};
-  function floor(y=160){
-   path(`M-263 ${y+18}Q-134 ${y-24} 0 ${y-17}T263 ${y+18} M-198 ${y+30}Q0 ${y-20} 198 ${y+30}`,{"stroke-dasharray":"2 8",opacity:".52"});
-  }
-  function prism(x,y,w,d,height){
-   face(`M${x} ${y}l${w} ${-d} ${w} ${d} ${-w} ${d}Z`);
-   face(`M${x} ${y}l${w} ${d}v${height}l${-w} ${-d}Z`,"side");
-   face(`M${x+w} ${y+d}l${w} ${-d}v${height}l${-w} ${d}Z`,"side");
-  }
-  function node(x,y,r=12){disk(x,y,r,{fill:f()});disk(x,y,2.5,{fill:color,stroke:"none",opacity:".52"});}
-  function ellipse(rx,ry,rotation=0,opacity=".64"){
-   art.append(svg("ellipse",{cx:0,cy:0,rx,ry,transform:`rotate(${rotation})`,opacity}));
-  }
-  switch(kind){
-   case "main":
-    scene.append(svg("ellipse",{cx:1050,cy:457,rx:369,ry:298,fill:f("halo")}));
-    path("M-342 156C-244 34-115-32 3-53s247-6 374-99M-296 184C-205 74-112 19 9-5S254-6 339-63M-291-98C-214-37-154-40-121-35M121 70c97 23 149 17 192 7",{opacity:".48"});
-    ellipse(266,85,-22,".39");ellipse(225,163,-18,".21");
-    mark(204,-105);mark(-186,113);dots(134,130,5);break;
-   case "explore":
-    prism(-190,18,80,40,40);prism(-25,16,84,42,48);prism(146,15,78,39,35);
-    prism(-96,-78,74,37,52);prism(70,-72,64,32,44);
-    path("M-218-95V-129h84m251 235h76V72M-206 102l61 32 166 18 169-35",{opacity:".56"});floor();break;
-   case "projects":
-    prism(-202,49,133,58,39);prism(-104,-32,72,34,58);prism(57,6,100,44,47);prism(36,-94,50,26,42);
-    path("M-139 24l23 11m193-36 31 14M-163 118h73m224-5h47");floor();break;
-   case "games":
-    face("M-190-41q15-59 85-59h208q69 0 84 60l35 130q13 61-20 74-22 10-45-12l-70-70H-85l-68 70q-21 22-46 12-32-13-21-67Z");
-    path("M-134-7v64m-32-32h64M-38 51h20m36 0h20M-79-70h158M-175 131l-16 12m367-12 16 12");
-    for(const [x,y] of [[132,-2],[159,25],[132,52],[105,25]])disk(x,y,8,{fill:f("side")});floor(190);break;
-   case "apps":
-    for(const [x,y,w,h] of [[-205,-123,174,110],[-8,-123,211,110],[-203,10,237,130],[57,10,144,130]]){
-      pill(x+8,y+8,w,h,19,{fill:f("side"),opacity:".52"});pill(x,y,w,h,19,{fill:f()});dots(x+22,y+28,3);path(`M${x+23} ${y+52}h${Math.round(w*.57)}m${-Math.round(w*.57)} 17h${Math.round(w*.37)}`);
-    }
-    path("M-221 165H209",{"stroke-dasharray":"37 13",opacity:".58"});break;
-   case "websites":
-    pill(-165,-102,361,215,23,{fill:f("side"),opacity:".65",transform:"translate(24 27)"});
-    pill(-193,-128,361,215,23,{fill:f()});path("M-192-85h359");dots(-169,-105,3);
-    path("M-104-38l-30 29 30 29m37-58 30 29-30 29m-14-66-13 74M2-41h102M2-9h76M2 23h88");
-    path("M-208 133h194m117 0h113m-14-259v61m-414-63v45",{opacity:".62"});break;
-   case "social":
-    face("M-207-100q0-19 19-19H40q19 0 19 19V12q0 19-19 19H-69l-51 43V31h-68q-19 0-19-19Z");
-    face("M-18 50q0-18 18-18h194q18 0 18 18v82q0 18-18 18h-26v43l-51-43H0q-18 0-18-18Z","side");
-    path("M-169-62H19m-188 25h128m-128 24h150M17 83h160M17 104h100");mark(161,-78);break;
-   case "community":
-   case "personal-forest":{
-    const n=kind==="community"?[[-211,46],[-135,-119],[-34,-42],[84,-137],[191,-6],[153,137],[-31,121]]:[[-207,112],[-142,-37],[-54,34],[-5,-136],[91,-66],[175,-140],[212,9]];
-    const d=n.map(([x,y])=>x+" "+y);
-    face(`M${d[0]}L${d[1]} ${d[2]} ${d[3]} ${d[4]} ${d[5]} ${d[6]}Z`,"side");
-    path(`M${d[1]}L${d[4]}M${d[6]}L${d[3]}M${d[0]}L${d[2]} ${d[5]}M${d[6]}L${d[4]}`);
-    n.forEach(([x,y],i)=>node(x,y,i%3===0?12:8));mark(-208,-90);break;}
-   case "absolute-titles":case "absolute-titles-mod":{
-    const alt=kind==="absolute-titles-mod";
-    const shift=alt?22:0;
-    const sheath=svg("g",{class:"brotr-news-sheet news-sheet-prism"}), mount=svg("g",{transform:`translate(22 ${shift})`});
-    for(const [d,part,w] of [
-      ["M-164 92 20-159Q29-173 47-161L207-52Q220-44 210-28L53 166Q42 181 23 172Z","side",1],
-      ["M-191 61-12-183Q-2-197 17-185L177-78Q192-68 182-53L23 141Q12 157-6 146Z","face",1.15],
-      ["M-165 69-28-118Q-15-135 4-123L138-34","side",.85]
-    ])sheath.append(svg("path",{d,fill:f(part),"stroke-width":w}));
-    mount.append(sheath);art.append(mount);break;}
-   case "announcements":{
-    // Offset, open-ended ribbons rather than a literal clip-art badge.
-    for(const [dy,dx,opacity] of [[-59,-31,.76],[0,0,1],[57,34,.49]]){
-     const band=svg("g",{transform:`translate(${dx} ${dy})`,opacity});
-     const float=svg("g",{class:"brotr-news-sheet news-sheet-ribbon"});
-     float.append(svg("path",{d:"M-225 115C-138 105-90 67-33 11S99-102 233-107C104-83 62-23 5 27S-114 116-225 115Z",fill:f("face"),"stroke-width":"1.05"}));
-     float.append(svg("path",{d:"M-166 118C-81 104-28 58 14 18S99-59 158-82",opacity:".50","stroke-width":".75"}));
-     band.append(float);art.append(band);
-    }
-    break;}
-   case "announcement-archive":{
-    for(let i=0;i<4;i++){
-     const frame=svg("g",{transform:`translate(${i*21-34} ${i*31-65})`,opacity:1-i*.16});
-     const float=svg("g",{class:"brotr-news-sheet news-sheet-archive"});
-     float.append(svg("path",{d:"M-209 30-20-64Q-6-73 11-63L209 30Q223 38 203 48L7 124Q-9 130-22 124L-205 49Q-224 40-209 30Z",fill:f(i%2?"side":"face"),"stroke-width":"1"}));
-     frame.append(float);art.append(frame);
-    }break;}
-   case "mahoraga":
-    disk(0,0,155,{fill:f()});disk(0,0,130);disk(0,0,105);disk(0,0,53,{fill:f("side")});
-    for(let i=0;i<8;i++)path("M0-175v66m-12-38h24",{transform:`rotate(${45*i})`,opacity:".77"});
-    path("M0-28 28 0 0 28-28 0Z");floor(196);break;
-   case "levelist":case "updates":{
-    const reverse=kind==="updates"?-1:1;
-    for(let i=0;i<5;i++){
-     const x=-193+i*79,y=82-i*37*reverse;
-     pill(x,y,55,72,8,{fill:f()});path(`M${x+9} ${y+26}h35m-35 18h25`);
-     if(i<4)path(`M${x+55} ${y+32}h16v${-37*reverse}h8`,{opacity:".65"});
-    }
-    path("M-204-49h113m-113-21h66M114 143h92");floor(181);break;}
-   case "guides":
-   case "mod-guides":
-    face("M-205-99q119-46 205 19 86-65 205-19V100q-128-32-205 30-77-62-205-30Z");
-    path("M0-79v208M-177-55q90-20 146 19m-146 20q90-20 146 19m-146 20q90-20 146 19m62-78q56-39 146-19m-146 58q56-39 146-19m-146 58q56-39 146-19");floor(164);break;
-   case "faq":
-    disk(0,0,134,{fill:f()});disk(0,0,159,{opacity:".36","stroke-dasharray":"3 11"});
-    path("M-42-44c0-58 108-61 106-1-1 32-40 35-53 59-4 7-5 15-5 26");disk(6,68,5,{fill:color,stroke:"none",opacity:".55"});mark(-145,-122);mark(144,113);break;
-   case "language-info":
-    disk(0,0,144,{fill:f()});ellipse(79,144,0);ellipse(38,144,0,".49");
-    path("M-144 0h288m-269-70q125 53 250 0m-250 140q125-53 250 0");ellipse(194,66,-29,".47");break;
-   case "personal-ocean":case "personal-sand":{
-    const z=kind==="personal-sand"?1:-1;
-    for(let i=0;i<5;i++){const y=(i-2)*28;
-      face(`M-275 ${y+82*z}C-155 ${y-100*z}-52 ${y-17*z} 46 ${y-39*z}S186 ${y-88*z} 278 ${y-14*z}Q142 ${y-40*z} 56 ${y-3*z}T-275 ${y+89*z}Z`,"side");
-    }
-    mark(147,-140);break;}
-   case "personal-plum":
-    face("M0-162 151-9 0 158-151-9Z");face("M0-162 0 54-151-9Z","side");face("M0-162 151-9 0 54Z");
-    path("M0 54v104m-195-79 20 21-20 22-21-22Zm376-176 24 26-24 27-24-27Z");break;
-   default:
-    disk(0,0,131,{fill:f()});ellipse(222,77,-31,".58");ellipse(205,107,39,".46");
-    path("M-215 49l107-146L-7 57 124-124l98 128");for(const [x,y] of [[-215,49],[-108,-97],[-7,57],[124,-124],[222,4]])node(x,y,7);break;
-  }
-  if(kind!=="main")scene.append(svg("ellipse",{cx:1056,cy:451,rx:347,ry:234,fill:f("halo")}));
-  const grain=svg("g",{fill:color,opacity:".25"});
-  for(let i=0;i<13;i++)grain.append(svg("circle",{cx:685+(i*149+hashFor(kind)%71)%685,cy:137+(i*107)%596,r:i%5===0?1.5:.72}));
-  const rim=art.querySelector("path[fill],rect[fill]");
-  if(rim){const glint=rim.cloneNode();glint.setAttribute("class","scene-highlight");glint.setAttribute("fill","none");glint.setAttribute("stroke",color);glint.setAttribute("stroke-width","1.3");glint.setAttribute("pathLength","100");art.append(glint);}
-  scene.append(art,grain);
-  shape.append(scene);item.append(shape);
-  if(Object.hasOwn(glazedArts,kind))glassImage(glazedArts[kind],"scene-glass-photo",item,"scene-glass-ready");
+  const item=document.createElement("div");item.className="scene-illustration";item.dataset.illustration=kind;
+  glassImage(glazedArts[kind]||glazedArts.projects,"scene-glass-photo",item,"scene-glass-ready");
   return item;
  }
  const cards=()=>[...main.querySelectorAll(".project[data-theme]")];
