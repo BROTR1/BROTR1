@@ -1067,10 +1067,10 @@ html{transition:--brotr-halo-tone .95s cubic-bezier(.22,.72,.26,1)}
 @keyframes brotr-halo-turn{to{transform:rotate(360deg)}}
 @keyframes brotr-halo-breathe{from{opacity:.68;scale:.993}to{opacity:1;scale:1.011}}
 .adaptive-layer{transition:opacity .96s cubic-bezier(.23,.68,.24,1)}
-.adaptive-layer svg.atmosphere-relief{inset:-3%;width:106%;height:106%;opacity:.56;mask-image:radial-gradient(ellipse 76% 68% at 74% 48%,#000 6%,#000d 43%,#0005 73%,transparent 100%)}
+.adaptive-layer svg.atmosphere-relief{inset:-3%;width:106%;height:106%;opacity:.64;mask-image:radial-gradient(ellipse 64% 66% at 75% 49%,#000 9%,#000d 51%,#0005 77%,transparent 100%)}
 .adaptive-layer .scene-illustration{width:100%;height:100%;position:absolute;inset:0;transform-origin:72% 51%}
 .adaptive-layer .atmosphere-relief .scene-float{transform-origin:72% 51%;transform-box:view-box}
-@media(max-width:700px){.adaptive-layer svg.atmosphere-relief{opacity:.46;mask-image:radial-gradient(ellipse 78% 67% at 72% 48%,#000 9%,#000b 49%,transparent 97%)}}
+@media(max-width:700px){.adaptive-layer svg.atmosphere-relief{opacity:.49;mask-image:radial-gradient(ellipse 78% 67% at 72% 48%,#000 9%,#000b 49%,transparent 97%)}}
 html[data-device-effects="lite"] .adaptive-layer svg.atmosphere-relief{opacity:.36}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion="off"]):not([data-personal-motion="calm"]) .adaptive-layer.visible .scene-illustration{animation:var(--scene-enter) var(--scene-enter-time,.96s) cubic-bezier(.24,.72,.26,1) both}
@@ -1724,138 +1724,144 @@ requestScroll();
   return auto.get(key);
  }
  const rgb=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16)).join(",");
- const motifs={
- "main": [
-  "M-120 725C240 715 430 420 770 260S1260 145 1540 315",
-  "M-160 785C305 750 460 466 812 309S1260 204 1540 374",
-  "M370 900C658 641 872 550 1070 560S1370 615 1540 728",
-  "M790 115C918 176 1069 204 1215 186S1400 127 1510 111"
- ],
- "explore": [
-  "M484 536 845 126 1370 243 1540 617 1175 828 622 751Z",
-  "M484 536 942 445 1370 243m-428 202 233 383m-553-77 320-306 598 172m-695-491 97 319",
-  "M714 638 925 273 1317 415 1200 681Z"
- ],
- "announcements": [
-  "M655 751C665 472 869 254 1197 203",
-  "M751 732C753 497 938 335 1219 291",
-  "M850 711C881 523 995 421 1249 387",
-  "M946 706Q980 534 1266 479"
- ],
- "absolute-titles": [
-  "M655 654 563 302 793 401 984 184 1171 401 1402 302 1310 654Z",
-  "M666 712h636M751 578 699 398l127 55 158-170 158 170 127-55-51 180Z",
-  "M984 454l59 67-59 67-59-67Z"
- ],
- "absolute-titles-mod": [
-  "M636 684 567 451 790 492 981 233 1172 492 1395 451 1326 684Z",
-  "M752 718h459M981 364l96 123-96 115-96-115Z",
-  "M736 411 687 364 735 300l49 63Zm487 0-48-47 48-63 49 63Z"
- ],
- "announcement-archive": [
-  "M672 215h702v438H672Z",
-  "M624 276h702v438H624Z",
-  "M576 337h702v438H576Z",
-  "M664 453h385m-385 79h294m-294 79h430"
- ],
- "projects": [
-  "M646 463 861 350 1076 463 860 575Z m0 0v179l214 113 216-111V463 M860 575v180",
-  "M905 265 1118 152 1333 265 1118 377Z m213 112v162m215-274v163l-215 111-43-22",
-  "M1076 589l157-80 165 86-165 83Z m157 89v116m165-199v116l-165 83-157-83v-122"
- ],
- "mahoraga": [
-  "M983 183a265 265 0 1 1-.1 0Z M983 251a197 197 0 1 1-.1 0Z M983 312a136 136 0 1 1-.1 0Z",
-  "M983 152v134m0 320v134M689 446h134m320 0h134M774 237l96 96m226 226 96 96M774 655l96-96m226-226 96-96",
-  "M983 367 1062 447 983 527 904 447Z"
- ],
- "levelist": [
-  "M540 671h157V533h169V401h186V278h288",
-  "M680 755h182V635h191V504h172V389h139",
-  "M609 419h119v-90h167V188h440",
-  "M1267 236l67 42-67 42m11 51 64 41-64 41"
- ],
- "mod-guides": [
-  "M575 711Q827 589 981 705Q1135 589 1387 711V305Q1135 190 981 313Q827 190 575 305Z M981 313v392",
-  "M635 359q157-59 276 12m-276 63q157-59 276 12m-276 63q157-59 276 12m140-150q119-71 276-12m-276 86q119-71 276-12m-276 86q119-71 276-12"
- ],
- "games": [
-  "M566 528 724 309 892 309 987 400h126l94-91h139l119 219-121 180-149-89H821l-141 89Z",
-  "M777 416v128m-64-64h128M1205 449l37 38-37 38-37-38Zm100 0 37 38-37 38-37-38Z",
-  "M885 484h60m63 0h60"
- ],
- "apps": [
-  "M602 263Q602 211 653 211h185q51 0 51 52v195q0 51-51 51H653q-51 0-51-51Z",
-  "M965 263q0-52 51-52h186q51 0 51 52v195q0 51-51 51h-186q-51 0-51-51Z",
-  "M786 584q0-42 42-42h183q42 0 42 42v145q0 42-42 42H828q-42 0-42-42Z",
-  "M686 365h117m304-58v116m-58-58h116M862 659h109"
- ],
- "websites": [
-  "M747 281h562q21 0 21 21v291q0 21-21 21H747q-21 0-21-21V302q0-21 21-21ZM726 337h604",
-  "M777 306h2m17 0h2m17 0h2m59 0h125m-68 87h299m-299 38h197m-197 38h235m-235 38h161",
-  "M822 414l-42 41 42 41m55-82 42 41-42 41m-14-101-26 119",
-  "M1090 644h164q65 0 65-31m-523-2v44q0 18 18 18h220"
- ],
- "social": [
-  "M597 239h439v255H801L721 572v-78H597Z",
-  "M931 398h456v247h-118v80l-95-80H931Z",
-  "M683 335h245m-245 70h171M1025 499h261m-261 71h205"
- ],
- "community": [
-  "M550 590 761 283 994 449 1167 219 1397 529 1205 730 994 449 550 590m211-307 406-64m38 511-444-447",
-  "M550 573a17 17 0 1 1-.1 0Zm211-307a17 17 0 1 1-.1 0Zm233 166a17 17 0 1 1-.1 0Zm173-230a17 17 0 1 1-.1 0Zm230 310a17 17 0 1 1-.1 0Zm-192 201a17 17 0 1 1-.1 0Z"
- ],
- "updates": [
-  "M566 633 792 633 792 480 1043 480 1043 343 1291 343 1291 191",
-  "M695 709v-76m176-76v-77m257-61v-76m70 0v-79",
-  "M643 395h157m-157 34h104m211-171h160m-160 34h110m-99 331h220m-220 38h174"
- ],
- "faq": [
-  "M760 426C760 316 846 253 955 253 1073 253 1156 310 1156 411 1156 498 1064 527 1010 569 985 589 979 618 979 648",
-  "M971 706a26 26 0 1 1-.1 0Z",
-  "M582 635Q541 409 719 254M1260 314Q1402 522 1265 722"
- ],
- "language-info": [
-  "M984 185a268 268 0 1 1-.1 0Z",
-  "M984 185C766 218 766 688 984 721 1202 688 1202 218 984 185ZM984 185v536M716 453h536M756 327q225 92 456 0M756 579q225-92 456 0"
- ],
- "personal-night": [
-  "M606 730 813 502 993 582 1282 246M665 364l148 138 227-260 242 4m-289 336 313 144",
-  "M630 278h8m30 560h12m555-421h8m-390-253h14m485 504h10M974 166v21m-10-10h20"
- ],
- "personal-ocean": [
-  "M419 480C681 228 912 650 1152 429S1394 346 1536 423",
-  "M463 555C733 310 921 716 1178 508S1390 429 1565 493",
-  "M536 641C788 491 939 777 1212 597S1427 527 1567 575"
- ],
- "personal-forest": [
-  "M590 687Q744 477 1007 269T1390 174M695 607Q710 358 848 269 880 469 695 607ZM804 507Q1027 489 1170 604 973 663 804 507ZM950 336Q962 204 1104 153 1091 281 950 336Z"
- ],
- "personal-sand": [
-  "M410 719Q694 339 1052 568T1534 382",
-  "M481 768Q744 407 1071 619T1534 448",
-  "M565 801Q800 495 1097 671T1534 525",
-  "M987 455a162 162 0 0 1 324 0"
- ],
- "personal-plum": [
-  "M981 186 1196 589 981 751 766 589Z M981 186v565m-215-162 215-91 215 91",
-  "M760 308 852 475 760 553 667 475Zm456 20 94 167-94 78-93-78Z"
- ]
-};
- const motifKeys=Object.keys(motifs), periods=[16,14,12,15,17,18,16,24,12,19,13,20,15,14,17,13,20,23,22,17,20,19,21];
+ const motifKeys=["main","explore","announcements","absolute-titles","absolute-titles-mod","announcement-archive","projects","mahoraga","levelist","mod-guides","games","apps","websites","social","community","updates","faq","language-info","personal-night","personal-ocean","personal-forest","personal-sand","personal-plum"], periods=[16,14,12,15,17,18,16,24,12,19,13,20,15,14,17,13,20,23,22,17,20,19,21];
  function svg(tag,attrs){const node=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));return node;}
+
+ let artworkSerial=0;
  function ornament(t,kind){
   const item=document.createElement("div");item.className="scene-illustration";
-  const shape=svg("svg",{class:"atmosphere-relief",viewBox:"0 0 1440 900",preserveAspectRatio:"xMidYMid slice","aria-hidden":"true",focusable:"false"});
-  const scene=svg("g",{class:"scene-float"}), lines=motifs[kind];
-  const shadow=svg("g",{fill:"none",stroke:t[0],"stroke-width":5,"stroke-linejoin":"round","stroke-linecap":"round",opacity:".028"});
-  const ink=svg("g",{fill:"none",stroke:t[0],"stroke-width":1.3,"stroke-linejoin":"round","stroke-linecap":"round"});
-  const dust=svg("g",{fill:t[0]});
-  lines.forEach((d,i)=>{shadow.append(svg("path",{d}));ink.append(svg("path",{d,opacity:i===0?".42":i===1?".32":".23"}));});
-  const seed=hashFor(kind)%83;
-  for(let i=0;i<9;i++)dust.append(svg("circle",{cx:515+(i*173+seed)%903,cy:75+(i*113+seed)%765,r:i%4===0?1.6:.85,opacity:i%4===0?".30":".18"}));
-  const highlight=svg("path",{class:"scene-highlight",d:lines[0],pathLength:"100",fill:"none",stroke:t[0],"stroke-width":"1.7","stroke-linecap":"round"});
-  if(kind==="websites")scene.append(svg("rect",{x:726,y:281,width:604,height:333,rx:21,fill:t[0],opacity:".036"}));
-  scene.append(shadow,ink,highlight,dust);shape.append(scene);item.append(shape);return item;
+  const shape=svg("svg",{class:"atmosphere-relief",viewBox:"0 0 1440 900",preserveAspectRatio:"xMidYMid slice","aria-hidden":"true",focusable:"false","data-illustration":kind});
+  const color=t[0], uid="relief-"+(++artworkSerial), ids={face:uid+"-face",side:uid+"-side",halo:uid+"-halo",edge:uid+"-edge"};
+  const defs=svg("defs",{});
+  function gradient(name,type,attrs,stops){
+   const g=svg(type,{id:ids[name],...attrs});
+   for(const [at,ink,opacity] of stops)g.append(svg("stop",{offset:at,"stop-color":ink,"stop-opacity":opacity}));
+   defs.append(g);
+  }
+  gradient("face","linearGradient",{x1:"12%",y1:"0%",x2:"83%",y2:"100%"},[["0%",color,.25],["48%",color,.073],["100%",color,.012]]);
+  gradient("side","linearGradient",{x1:"100%",y1:"0%",x2:"0%",y2:"90%"},[["0%",color,.13],["100%",color,.025]]);
+  gradient("edge","linearGradient",{x1:"0%",y1:"0%",x2:"100%",y2:"100%"},[["0%",color,.14],["46%",color,.58],["100%",color,.12]]);
+  gradient("halo","radialGradient",{},[["0%",color,.125],["58%",color,.043],["100%",color,0]]);
+  shape.append(defs);
+  const scene=svg("g",{class:"scene-float"});
+  const art=svg("g",{transform:"translate(1056 449)",fill:"none",stroke:"url(#"+ids.edge+")","stroke-width":"1.45","stroke-linecap":"round","stroke-linejoin":"round"});
+  const f=(part="face")=>"url(#"+ids[part]+")";
+  const path=(d,attrs={})=>art.append(svg("path",{d,...attrs}));
+  const disk=(cx,cy,r,attrs={})=>art.append(svg("circle",{cx,cy,r,...attrs}));
+  const pill=(x,y,width,height,rx=14,attrs={})=>art.append(svg("rect",{x,y,width,height,rx,...attrs}));
+  const face=(d,part="face")=>path(d,{fill:f(part)});
+  const mark=(x,y)=>path(`M${x-8} ${y}h16m-8-8v16`,{opacity:".46"});
+  const dots=(x,y,n)=>{for(let i=0;i<n;i++)disk(x+i*12,y,1.6,{fill:color,opacity:".31",stroke:"none"});};
+  function floor(y=160){
+   path(`M-263 ${y+18}Q-134 ${y-24} 0 ${y-17}T263 ${y+18} M-198 ${y+30}Q0 ${y-20} 198 ${y+30}`,{"stroke-dasharray":"2 8",opacity:".52"});
+  }
+  function prism(x,y,w,d,height){
+   face(`M${x} ${y}l${w} ${-d} ${w} ${d} ${-w} ${d}Z`);
+   face(`M${x} ${y}l${w} ${d}v${height}l${-w} ${-d}Z`,"side");
+   face(`M${x+w} ${y+d}l${w} ${-d}v${height}l${-w} ${d}Z`,"side");
+  }
+  function node(x,y,r=12){disk(x,y,r,{fill:f()});disk(x,y,2.5,{fill:color,stroke:"none",opacity:".52"});}
+  function ellipse(rx,ry,rotation=0,opacity=".64"){
+   art.append(svg("ellipse",{cx:0,cy:0,rx,ry,transform:`rotate(${rotation})`,opacity}));
+  }
+  function crest(open=false){
+   disk(0,-4,144,{"stroke-dasharray":"1 8",opacity:".55"});
+   disk(0,-4,119,{fill:f(),opacity:".84"});
+   face("M-82 36-100-53-55-29 0-79 55-29 100-53 82 36Z");
+   path("M-71 58H71M-64 23H64M0-24 17-6 0 13-17-6Z");
+   if(open){path("M-135 59q-53-54-30-121M132 63q53-54 33-122");mark(0,-168)}
+   else {mark(-168,-48);mark(168,-48)}
+  }
+  switch(kind){
+   case "main":
+    scene.append(svg("ellipse",{cx:1050,cy:457,rx:369,ry:298,fill:f("halo")}));
+    path("M-342 156C-244 34-115-32 3-53s247-6 374-99M-296 184C-205 74-112 19 9-5S254-6 339-63M-291-98C-214-37-154-40-121-35M121 70c97 23 149 17 192 7",{opacity:".48"});
+    ellipse(266,85,-22,".42");ellipse(240,111,23,".31");ellipse(225,163,-18,".28");
+    mark(204,-105);mark(-186,113);dots(134,130,5);break;
+   case "explore":
+    prism(-190,18,80,40,40);prism(-25,16,84,42,48);prism(146,15,78,39,35);
+    prism(-96,-78,74,37,52);prism(70,-72,64,32,44);
+    path("M-218-95V-129h84m251 235h76V72M-206 102l61 32 166 18 169-35",{opacity:".56"});floor();break;
+   case "projects":
+    prism(-202,49,133,58,39);prism(-104,-32,72,34,58);prism(57,6,100,44,47);prism(36,-94,50,26,42);
+    path("M-139 24l23 11m193-36 31 14M-163 118h73m224-5h47");floor();break;
+   case "games":
+    face("M-190-41q15-59 85-59h208q69 0 84 60l35 130q13 61-20 74-22 10-45-12l-70-70H-85l-68 70q-21 22-46 12-32-13-21-67Z");
+    path("M-134-7v64m-32-32h64M-38 51h20m36 0h20M-79-70h158M-175 131l-16 12m367-12 16 12");
+    for(const [x,y] of [[132,-2],[159,25],[132,52],[105,25]])disk(x,y,8,{fill:f("side")});floor(190);break;
+   case "apps":
+    for(const [x,y,w,h] of [[-205,-123,174,110],[-8,-123,211,110],[-203,10,237,130],[57,10,144,130]]){
+      pill(x+8,y+8,w,h,19,{fill:f("side"),opacity:".52"});pill(x,y,w,h,19,{fill:f()});dots(x+22,y+28,3);path(`M${x+23} ${y+52}h${Math.round(w*.57)}m${-Math.round(w*.57)} 17h${Math.round(w*.37)}`);
+    }
+    path("M-221 165H209",{"stroke-dasharray":"37 13",opacity:".58"});break;
+   case "websites":
+    pill(-165,-102,361,215,23,{fill:f("side"),opacity:".65",transform:"translate(24 27)"});
+    pill(-193,-128,361,215,23,{fill:f()});path("M-192-85h359");dots(-169,-105,3);
+    path("M-104-38l-30 29 30 29m37-58 30 29-30 29m-14-66-13 74M2-41h102M2-9h76M2 23h88");
+    path("M-208 133h194m117 0h113m-14-259v61m-414-63v45",{opacity:".62"});break;
+   case "social":
+    face("M-207-100q0-19 19-19H40q19 0 19 19V12q0 19-19 19H-69l-51 43V31h-68q-19 0-19-19Z");
+    face("M-18 50q0-18 18-18h194q18 0 18 18v82q0 18-18 18h-26v43l-51-43H0q-18 0-18-18Z","side");
+    path("M-169-62H19m-188 25h128m-128 24h150M17 83h160M17 104h100");mark(161,-78);break;
+   case "community":
+   case "personal-forest":{
+    const n=kind==="community"?[[-211,46],[-135,-119],[-34,-42],[84,-137],[191,-6],[153,137],[-31,121]]:[[-207,112],[-142,-37],[-54,34],[-5,-136],[91,-66],[175,-140],[212,9]];
+    const d=n.map(([x,y])=>x+" "+y);
+    face(`M${d[0]}L${d[1]} ${d[2]} ${d[3]} ${d[4]} ${d[5]} ${d[6]}Z`,"side");
+    path(`M${d[1]}L${d[4]}M${d[6]}L${d[3]}M${d[0]}L${d[2]} ${d[5]}M${d[6]}L${d[4]}`);
+    n.forEach(([x,y],i)=>node(x,y,i%3===0?12:8));mark(-208,-90);break;}
+   case "absolute-titles":case "absolute-titles-mod":
+    crest(kind==="absolute-titles-mod");floor(182);break;
+   case "announcements":
+    disk(0,-10,106,{fill:f()});path("M-50 3h34l60-44v64L-16 5m-26 4 21 47h21l-12-43M89-9h31m-39-34 25-13m-24 81 25 12");
+    for(let i=0;i<3;i++)path(`M${134+i*26} ${-69-i*16}q${46+i*5} 60 0 ${122+i*27}`,{opacity:".69"});
+    mark(-165,-68);floor(160);break;
+   case "announcement-archive":
+    pill(-162,-124,305,189,20,{fill:f("side"),transform:"translate(35 33)",opacity:".62"});
+    pill(-181,-90,305,190,20,{fill:f("side"),transform:"translate(19 21)",opacity:".71"});
+    pill(-195,-51,308,185,20,{fill:f()});path("M-169 9H86m-96 29h-90m-54 44H66");dots(-165,-18,4);mark(148,-128);break;
+   case "mahoraga":
+    disk(0,0,155,{fill:f()});disk(0,0,130);disk(0,0,105);disk(0,0,53,{fill:f("side")});
+    for(let i=0;i<8;i++)path("M0-175v66m-12-38h24",{transform:`rotate(${45*i})`,opacity:".77"});
+    path("M0-28 28 0 0 28-28 0Z");floor(196);break;
+   case "levelist":case "updates":{
+    const reverse=kind==="updates"?-1:1;
+    for(let i=0;i<5;i++){
+     const x=-193+i*79,y=82-i*37*reverse;
+     pill(x,y,55,72,8,{fill:f()});path(`M${x+9} ${y+26}h35m-35 18h25`);
+     if(i<4)path(`M${x+55} ${y+32}h16v${-37*reverse}h8`,{opacity:".65"});
+    }
+    path("M-204-49h113m-113-21h66M114 143h92");floor(181);break;}
+   case "guides":
+   case "mod-guides":
+    face("M-205-99q119-46 205 19 86-65 205-19V100q-128-32-205 30-77-62-205-30Z");
+    path("M0-79v208M-177-55q90-20 146 19m-146 20q90-20 146 19m-146 20q90-20 146 19m62-78q56-39 146-19m-146 58q56-39 146-19m-146 58q56-39 146-19");floor(164);break;
+   case "faq":
+    disk(0,0,134,{fill:f()});disk(0,0,159,{opacity:".36","stroke-dasharray":"3 11"});
+    path("M-42-44c0-58 108-61 106-1-1 32-40 35-53 59-4 7-5 15-5 26");disk(6,68,5,{fill:color,stroke:"none",opacity:".55"});mark(-145,-122);mark(144,113);break;
+   case "language-info":
+    disk(0,0,144,{fill:f()});ellipse(79,144,0);ellipse(38,144,0,".49");
+    path("M-144 0h288m-269-70q125 53 250 0m-250 140q125-53 250 0");ellipse(194,66,-29,".47");break;
+   case "personal-ocean":case "personal-sand":{
+    const z=kind==="personal-sand"?1:-1;
+    for(let i=0;i<5;i++){const y=(i-2)*28;
+      face(`M-275 ${y+82*z}C-155 ${y-100*z}-52 ${y-17*z} 46 ${y-39*z}S186 ${y-88*z} 278 ${y-14*z}Q142 ${y-40*z} 56 ${y-3*z}T-275 ${y+89*z}Z`,"side");
+    }
+    mark(147,-140);break;}
+   case "personal-plum":
+    face("M0-162 151-9 0 158-151-9Z");face("M0-162 0 54-151-9Z","side");face("M0-162 151-9 0 54Z");
+    path("M0 54v104m-195-79 20 21-20 22-21-22Zm376-176 24 26-24 27-24-27Z");break;
+   default:
+    disk(0,0,131,{fill:f()});ellipse(222,77,-31,".58");ellipse(205,107,39,".46");
+    path("M-215 49l107-146L-7 57 124-124l98 128");for(const [x,y] of [[-215,49],[-108,-97],[-7,57],[124,-124],[222,4]])node(x,y,7);break;
+  }
+  if(kind!=="main")scene.append(svg("ellipse",{cx:1056,cy:451,rx:347,ry:234,fill:f("halo")}));
+  const grain=svg("g",{fill:color,opacity:".25"});
+  for(let i=0;i<13;i++)grain.append(svg("circle",{cx:685+(i*149+hashFor(kind)%71)%685,cy:137+(i*107)%596,r:i%5===0?1.5:.72}));
+  const rim=art.querySelector("path[fill],rect[fill]");
+  if(rim){const glint=rim.cloneNode();glint.setAttribute("class","scene-highlight");glint.setAttribute("fill","none");glint.setAttribute("stroke",color);glint.setAttribute("stroke-width","1.3");glint.setAttribute("pathLength","100");art.append(glint);}
+  scene.append(art,grain);
+  shape.append(scene);item.append(shape);return item;
  }
  const cards=()=>[...main.querySelectorAll(".project[data-theme]")];
  const news=()=>[...main.querySelectorAll(".announcement-card[id]")];
@@ -1903,7 +1909,7 @@ requestScroll();
   const t=fixedOn?personalPalettes[fixed]:palette(currentItem.id,currentItem.kind);
   for(const [key,value] of Object.entries({"--active-accent":t[0],"--active-rgb":rgb(t[0]),"--active-muted":t[1],"--active-surface":t[2],"--active-edge":t[3],"--scene-tint":rgb(t[0])}))root.style.setProperty(key,value);
   root.style.setProperty("--brotr-halo-tone",t[0]);
-  const kind=Object.hasOwn(motifs,next)?next:currentItem.kind==="news"?"announcement-archive":"projects";
+  const kind=motifKeys.includes(next)?next:currentItem.kind==="news"?"announcement-archive":"projects";
   const period=periods[motifKeys.indexOf(kind)];
   const layer=document.createElement("div");layer.className="adaptive-layer";layer.dataset.scene=next;layer.dataset.motif=kind;
   layer.style.setProperty("--layer-rgb",rgb(t[0]));
