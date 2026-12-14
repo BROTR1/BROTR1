@@ -622,6 +622,70 @@ a{color:#222!important}
 #announcement-past .announcement-card{border-top-width:1px;border-top-color:var(--studio-stroke)}
 #announcement-past .announcement-intro{padding-block:16px;background:none}
 #announcement-past .announcement-intro h3{font-size:clamp(1.2rem,3.5vw,1.62rem)}
+
+/* Editorial refresh: preserve every project theme and use its existing color tokens. */
+:root{--editorial-text:#e8edf6;--editorial-muted:#c4cdda;--editorial-gold:#f1d4a0}
+main .section-head{margin-bottom:clamp(18px,3vw,32px)}
+main .section-head h2{margin-block:0;line-height:1.08}
+main .section-head p{max-width:43ch;color:var(--editorial-muted);line-height:1.62;text-wrap:pretty}
+.hero p{max-width:52ch;color:var(--editorial-muted);text-wrap:pretty}
+.hero-news-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;max-width:360px;width:100%;margin-block:clamp(13px,2vw,19px) 0;padding:9px 11px;border:1px solid var(--studio-stroke);border-radius:12px;background:linear-gradient(110deg,rgba(var(--active-rgb),.11),rgba(var(--active-rgb),.025));color:var(--editorial-text);min-height:48px}
+.hero-news-link:hover{border-color:var(--active-accent);background:rgba(var(--active-rgb),.15)}
+.hero-news-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:rgba(var(--active-rgb),.13);color:var(--active-accent)}
+.hero-news-copy{display:grid;gap:1px;min-width:0;line-height:1.22}
+.hero-news-copy>span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--editorial-muted)}
+.hero-news-copy strong{font-size:.84rem;font-weight:670;overflow-wrap:anywhere}
+.hero-news-link>svg{color:var(--active-accent)}
+.hub-card,.project,.resource,.directory-card{box-shadow:0 9px 27px #05080e30}
+.hub-card h3,.project h3,.resource h3,.directory-card h3{letter-spacing:-.025em;text-wrap:balance}
+.hub-card p,.project-body p,.resource p,.directory-card p{line-height:1.65;text-wrap:pretty}
+.panel p,.notice,.faq p{line-height:1.65}
+.btn,.filter,.faq details>summary,.mod-guide-details>summary{touch-action:manipulation}
+:is(.hero-news-link,.hub-card,.project a,.resource,.directory-card a,.foot-links a):focus-visible{outline:2px solid var(--active-accent);outline-offset:3px}
+.foot{display:grid;align-items:start;gap:18px}
+.foot p{max-width:58ch}
+.section-head .section-emblem{border-color:rgba(var(--active-rgb),.23)}
+.announcements-section .section-head{padding-bottom:clamp(13px,2.4vw,22px);border-bottom:1px solid var(--studio-stroke);margin-bottom:17px}
+.announcements-section .section-emblem{background:linear-gradient(140deg,#b9954428,#1b1b23);border-color:#cda76152;color:var(--editorial-gold)}
+.announcement-list-label{display:flex;align-items:center;gap:8px;color:var(--editorial-gold);letter-spacing:.14em;margin-bottom:10px}
+.studio-news-dot{width:7px;height:7px;border-radius:50%;background:#e0bf7e;box-shadow:0 0 0 4px #c39b492c}
+#announcement-featured .announcement-card{border:1px solid #c9a76b66;border-radius:17px;box-shadow:0 18px 44px #06091254,0 1px 0 #d9ae6e22 inset}
+#announcement-featured .announcement-intro{position:relative;isolation:isolate;padding:clamp(19px,4.5vw,42px);background:radial-gradient(ellipse at 90% 12%,#ad803326,transparent 58%),linear-gradient(120deg,#191c25,#12151e 72%)}
+#announcement-featured .announcement-intro h3{position:relative;letter-spacing:-.048em;font-size:clamp(1.95rem,5.1vw,3.45rem);margin:13px 0 8px}
+#announcement-featured .announcement-intro p{max-width:54ch;color:var(--editorial-muted);font-size:clamp(.94rem,1.4vw,1.05rem);line-height:1.55}
+#announcement-featured .announcement-intro:has(.announcement-emblem-art){padding-right:clamp(108px,26%,250px)}
+.announcement-emblem-art{display:none}
+#announcement-featured .announcement-emblem-art{display:block;position:absolute;z-index:-1;pointer-events:none;width:clamp(84px,23%,194px);right:clamp(11px,4%,42px);top:50%;transform:translateY(-50%);color:#eac88a;opacity:.92}
+.announcement-emblem-art svg{width:100%;height:auto}
+.announcement-meta,.announcement-target{gap:8px 10px}
+.announcement-meta time,.announcement-date{color:#d0d8e6}
+.announcement-date{padding-left:9px;border-left:1px solid #ad8d54a6;font-weight:620}
+.announcement-details>summary,.announcement-archive>summary{color:var(--editorial-text);touch-action:manipulation}
+.announcement-details>summary::after,.announcement-archive>summary::after{content:none!important}
+.announcement-details>summary>svg,.announcement-archive>summary>svg{flex:none;color:var(--editorial-gold)}
+#announcement-featured .announcement-details>summary{background:#cfaa6b0f;border-top-color:#c9a76b35}
+#announcement-featured .announcement-details>summary:hover{background:#cfaa6b22}
+.announcement-content h4{font-size:.94rem;letter-spacing:.035em;color:var(--editorial-gold);margin-top:23px;padding-bottom:6px;border-bottom:1px solid var(--studio-stroke)}
+.announcement-features li{padding:12px 14px;background:rgba(var(--active-rgb),.045)}
+.announcement-features li strong{color:#ecf1fa}
+.announcement-features li span{color:#c5cede}
+.announcement-archive{border-radius:14px}
+.announcement-archive>summary{justify-content:flex-start}
+.announcement-archive>summary>svg{margin-inline-start:auto}
+.archive-count{display:inline-grid;place-items:center;min-width:25px;height:25px;padding-inline:5px;border-radius:50px;color:var(--editorial-gold);background:#cda76120;font-size:.74rem}
+.archive-search-tools{display:grid;gap:5px;max-width:410px;margin-bottom:13px}
+.archive-search-tools label{color:var(--editorial-muted);font-size:.82rem}
+.archive-search-tools input{width:100%;min-width:0;min-height:44px;padding:9px 12px;color:var(--editorial-text);border:1px solid var(--studio-stroke);border-radius:9px;background:#0c111a;font-size:16px}
+.archive-search-tools input:focus-visible{outline:2px solid var(--active-accent);outline-offset:2px}
+#announcement-no-results{margin:0;color:var(--editorial-muted)}
+@media(min-width:760px){.foot{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:600px){
+  #announcement-featured .announcement-intro:has(.announcement-emblem-art){padding-right:clamp(17px,4vw,27px)}
+  #announcement-featured .announcement-emblem-art{right:10px;top:7px;transform:none;width:88px;opacity:.16}
+  .announcement-date{border-left:0;padding-left:0;flex-basis:100%}
+  .hero-news-link{max-width:100%}
+}
+@media print{.hero-news-link,.announcement-emblem-art{display:none!important}}
 </style>
 </head>
 <body>
@@ -633,7 +697,7 @@ a{color:#222!important}
 <div class="nav-tools"><div class="language-control js-only"><svg class="brotr-icon icon-globe" data-icon="globe" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3 12h18"/><path class="icon-detail" d="M5 6.3a15 15 0 0 0 14 0M5 17.7a15 15 0 0 1 14 0"/></svg><label for="language-select"><span lang="en">Language</span><span lang="tr">Dil</span></label><select id="language-select" aria-label="Choose language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select><button type="button" id="language-trigger" class="language-trigger" aria-expanded="false" aria-controls="language-panel" aria-label="Choose language" hidden><svg class="brotr-icon icon-globe" data-icon="globe" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3 12h18"/><path class="icon-detail" d="M5 6.3a15 15 0 0 0 14 0M5 17.7a15 15 0 0 1 14 0"/></svg><span id="language-current">EN</span><svg class="language-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="language-panel" class="language-panel" role="group" aria-label="Language options" hidden><div class="language-panel-heading"><span lang="en">Site language</span><span lang="tr">Site dili</span></div><button type="button" class="language-option" data-site-language="tr" aria-pressed="false"><span class="language-code">TR</span><span class="language-name">Türkçe</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="language-option" data-site-language="en" aria-pressed="false"><span class="language-code">EN</span><span class="language-name">English</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div></div><button class="motion-toggle js-only" id="motion-toggle" type="button" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion"><svg class="brotr-icon icon-motion" data-icon="motion" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 5 14 3-7h5"/><path class="icon-detail" d="M3 4h3M18 20h3"/></svg><span lang="en">Effects</span><span lang="tr">Efektler</span></button><button class="menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="brotr-icon icon-menu" data-icon="menu" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 </div><div class="read-progress" aria-hidden="true"><span id="read-progress"></span></div></header>
 <main class="wrap" id="main">
-<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow"><span class="pip"></span><span lang="en">Independent developer · Official project hub</span><span lang="tr">Bağımsız geliştirici · Resmî proje merkezi</span></div><h1 id="hero-title"><span lang="en"><span class="hero-brand-word">BROTR</span><em>Project Hub</em></span><span lang="tr"><span class="hero-brand-word">BROTR</span><em>Proje Merkezi</em></span></h1><p><span lang="en">Our official hub for mods, games, applications, websites, updates and community resources.</span><span lang="tr">Modlarımız, oyunlarımız, uygulamalarımız, internet sitelerimiz, güncellemelerimiz ve topluluğumuz tek bir adreste.</span></p><div class="actions"><a class="btn primary" href="#explore"><span lang="en">View projects</span><span lang="tr">Projelerimiz</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn" href="https://github.com/BROTR1"><span lang="en">GitHub profile</span><span lang="tr">GitHub profili</span><svg class="brotr-icon icon-external" data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path class="icon-detail" d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div><div class="hero-caption-rule"><span lang="en">INDEPENDENT DEVELOPMENT</span><span lang="tr">BAĞIMSIZ GELİŞTİRME</span></div></div>
+<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow"><span class="pip"></span><span lang="en">Independent developer · Official project hub</span><span lang="tr">Bağımsız geliştirici · Resmî proje merkezi</span></div><h1 id="hero-title"><span lang="en"><span class="hero-brand-word">BROTR</span><em>Project Hub</em></span><span lang="tr"><span class="hero-brand-word">BROTR</span><em>Proje Merkezi</em></span></h1><p><span lang="en">Our official hub for mods, games, applications, websites, updates and community resources.</span><span lang="tr">Modlarımız, oyunlarımız, uygulamalarımız, internet sitelerimiz, güncellemelerimiz ve topluluğumuz tek bir adreste.</span></p><div class="actions"><a class="btn primary" href="#explore"><span lang="en">View projects</span><span lang="tr">Projelerimiz</span><svg class="brotr-icon icon-arrow" data-icon="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn" href="https://github.com/BROTR1"><span lang="en">GitHub profile</span><span lang="tr">GitHub profili</span><svg class="brotr-icon icon-external" data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path class="icon-detail" d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div><a class="hero-news-link" href="#announcements"><span class="hero-news-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-12 5h6m-6 3h4"/></svg></span><span class="hero-news-copy"><span lang="en">From the studio</span><span lang="tr">BROTR’den haberler</span><strong><span lang="en">Read the latest announcements</span><span lang="tr">Son duyurulara göz at</span></strong></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><div class="hero-caption-rule"><span lang="en">INDEPENDENT DEVELOPMENT</span><span lang="tr">BAĞIMSIZ GELİŞTİRME</span></div></div>
 <div class="hero-mark"><svg class="hero-orbit-instrument" viewBox="0 0 400 400" aria-hidden="true" fill="none"><g stroke="#a5b0c8" stroke-width=".8"><path d="M200 17V25" transform="rotate(0 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(6 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(12 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(18 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(24 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(30 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(36 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(42 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(48 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(54 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(60 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(66 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(72 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(78 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(84 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(90 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(96 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(102 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(108 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(114 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(120 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(126 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(132 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(138 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(144 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(150 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(156 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(162 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(168 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(174 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(180 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(186 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(192 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(198 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(204 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(210 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(216 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(222 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(228 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(234 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(240 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(246 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(252 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(258 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(264 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(270 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(276 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(282 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(288 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(294 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(300 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(306 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(312 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(318 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(324 200 200)" opacity=".23"/><path d="M200 17V25" transform="rotate(330 200 200)" opacity=".65"/><path d="M200 21V25" transform="rotate(336 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(342 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(348 200 200)" opacity=".23"/><path d="M200 21V25" transform="rotate(354 200 200)" opacity=".23"/><circle cx="200" cy="200" r="164" opacity=".16"/><circle cx="200" cy="200" r="149" stroke-dasharray="1 7" opacity=".27"/><g class="instrument-spin"><circle cx="200" cy="200" r="181" stroke-dasharray="74 1063" stroke-linecap="round" opacity=".85"/><circle cx="381" cy="200" r="3" fill="#dce5f9" stroke="none"/><path d="M200 19v8M200 373v8M19 200h8M373 200h8" opacity=".75"/></g><g class="instrument-counter"><circle cx="200" cy="200" r="153" stroke-dasharray="35 926" stroke-linecap="round" opacity=".65"/><circle cx="47" cy="200" r="2" fill="#aabbd8" stroke="none"/></g></g></svg><div class="hero-stars" aria-hidden="true"><i style="left:83.00%;top:50.00%;--dot:3px;--alpha:0.24;--period:7s;--delay:-0s;--dx:-3px;--dy:-4px"></i><i style="left:23.45%;top:74.32%;--dot:2px;--alpha:0.34;--period:8s;--delay:-1s;--dx:4px;--dy:5px"></i><i style="left:53.41%;top:11.15%;--dot:2px;--alpha:0.44;--period:9s;--delay:-2s;--dx:-5px;--dy:6px"></i><i style="left:75.55%;top:83.33%;--dot:2px;--alpha:0.54;--period:10s;--delay:-3s;--dx:6px;--dy:-7px"></i><i style="left:5.69%;top:42.16%;--dot:3px;--alpha:0.64;--period:11s;--delay:-4s;--dx:-7px;--dy:4px"></i><i style="left:77.84%;top:32.29%;--dot:2px;--alpha:0.24;--period:12s;--delay:-5s;--dx:3px;--dy:5px"></i><i style="left:40.65%;top:84.77%;--dot:2px;--alpha:0.34;--period:7s;--delay:-6s;--dx:-4px;--dy:-6px"></i><i style="left:32.03%;top:15.39%;--dot:2px;--alpha:0.44;--period:8s;--delay:-7s;--dx:5px;--dy:7px"></i><i style="left:89.45%;top:64.41%;--dot:3px;--alpha:0.54;--period:9s;--delay:-0s;--dx:-6px;--dy:4px"></i><i style="left:8.40%;top:67.17%;--dot:2px;--alpha:0.64;--period:10s;--delay:-1s;--dx:7px;--dy:-5px"></i><i style="left:63.99%;top:20.11%;--dot:2px;--alpha:0.24;--period:11s;--delay:-2s;--dx:-3px;--dy:6px"></i><i style="left:60.77%;top:84.35%;--dot:2px;--alpha:0.34;--period:12s;--delay:-3s;--dx:4px;--dy:7px"></i><i style="left:16.26%;top:30.44%;--dot:3px;--alpha:0.44;--period:7s;--delay:-4s;--dx:-5px;--dy:-4px"></i><i style="left:91.02%;top:40.98%;--dot:2px;--alpha:0.54;--period:8s;--delay:-5s;--dx:6px;--dy:5px"></i><i style="left:24.12%;top:86.81%;--dot:2px;--alpha:0.64;--period:9s;--delay:-6s;--dx:-7px;--dy:6px"></i><i style="left:45.76%;top:17.27%;--dot:2px;--alpha:0.24;--period:10s;--delay:-7s;--dx:3px;--dy:-7px"></i><i style="left:77.53%;top:73.20%;--dot:3px;--alpha:0.34;--period:11s;--delay:-0s;--dx:-4px;--dy:4px"></i><i style="left:11.03%;top:51.61%;--dot:2px;--alpha:0.44;--period:12s;--delay:-1s;--dx:5px;--dy:5px"></i><i style="left:79.77%;top:20.38%;--dot:2px;--alpha:0.54;--period:7s;--delay:-2s;--dx:-6px;--dy:-6px"></i><i style="left:47.92%;top:94.95%;--dot:2px;--alpha:0.64;--period:8s;--delay:-3s;--dx:7px;--dy:7px"></i><i style="left:28.86%;top:24.66%;--dot:3px;--alpha:0.24;--period:9s;--delay:-4s;--dx:-3px;--dy:4px"></i><i style="left:85.68%;top:54.80%;--dot:2px;--alpha:0.34;--period:10s;--delay:-5s;--dx:4px;--dy:-5px"></i></div><div class="orbit-detail" aria-hidden="true"></div><div class="orbit-detail second" aria-hidden="true"></div><div class="mark-core"><img draggable="false" src="assets/brotr-logo.svg" alt="BROTR" width="288" height="288" referrerpolicy="no-referrer"></div><span class="mark-caption"><span lang="en">BROTR / ORIGINAL MARK</span><span lang="tr">BROTR / ORİJİNAL LOGO</span></span></div></section>
 <div class="strip"><div><strong>02</strong><p><span lang="en">Featured published mods</span><span lang="tr">Öne çıkan yayımlanmış mod</span></p></div><div><strong><span lang="en">One ecosystem</span><span lang="tr">Tek ekosistem</span></strong><p><span lang="en">Mods · Games · Apps · Web</span><span lang="tr">Modlar · Oyunlar · Uygulamalar · Web</span></p></div><div><strong><span lang="en">Community first</span><span lang="tr">Topluluk odaklı</span></strong><p><span lang="en">Feedback &amp; translations</span><span lang="tr">Geri bildirim ve çeviriler</span></p></div></div>
 <section class="section hub-section" id="explore"><div class="section-head"><div><span class="section-emblem"><svg class="brotr-icon icon-folder" data-icon="folder" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="icon-detail" d="M3 10h18"/></svg></span><span class="index">00 /</span><h2><span lang="en">Project categories</span><span lang="tr">Proje kategorileri</span></h2></div><p><span lang="en">One home for every kind of project. Choose a category to explore.</span><span lang="tr">Her tür proje için tek merkez. Keşfetmek istediğin kategoriyi seç.</span></p></div>
@@ -644,11 +708,12 @@ a{color:#222!important}
   <p><span lang="en">Project news and release updates from BROTR.</span><span lang="tr">BROTR projelerinden duyurular ve çıkış haberleri.</span></p>
 </div>
 
-<div class="announcement-list-label"><span lang="en">Latest announcement</span><span lang="tr">En yeni duyuru</span></div>
+<div class="announcement-list-label"><span class="studio-news-dot" aria-hidden="true"></span><span lang="en">Latest from BROTR</span><span lang="tr">En yeni duyuru</span></div>
 <!-- Add each new article to announcement-featured with a unique id, ISO data-published and a visible time element in both languages. The newest stays featured; earlier entries move into the archive. -->
 <div id="announcement-featured" class="announcement-list">
 <article class="panel announcement-card" id="absolute-titles" data-published="2026-12-14" aria-labelledby="absolute-titles-heading">
   <header class="announcement-intro">
+    <div class="announcement-emblem-art" aria-hidden="true"><svg viewBox="0 0 200 190" fill="none" focusable="false"><path d="M100 10l69 39v81l-69 40-69-40V49l69-39Z" stroke="currentColor" opacity=".34"/><path d="m100 21 58 33v69l-58 34-58-34V54l58-33Z" stroke="currentColor" opacity=".24"/><circle cx="100" cy="88" r="47" stroke="currentColor" stroke-dasharray="2 5" opacity=".45"/><path d="m71 73 14 10 15-20 15 20 14-10-8 31H79l-8-31ZM82 113h36" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 35v8m0 92v8m-55-55h8m94 0h8" stroke="currentColor" opacity=".6"/><path d="M100 8v8m69 114 7 4M31 130l-7 4" stroke="currentColor" stroke-width="2"/></svg></div>
     <div class="announcement-meta"><span class="tag announcement-status"><span lang="en">IN DEVELOPMENT</span><span lang="tr">GELİŞTİRME AŞAMASINDA</span></span><time datetime="2026-12-14"><span lang="en">December 14, 2026</span><span lang="tr">14 Aralık 2026</span></time></div>
     <h3 id="absolute-titles-heading">Absolute: Titles</h3>
     <p><span lang="en">Collect titles, unlock abilities, and shape how you progress in Minecraft.</span><span lang="tr">Minecraft’ta unvan topla, yetenekler aç ve kendi ilerleme yolunu belirle.</span></p>
@@ -740,8 +805,13 @@ a{color:#222!important}
 </article>
 </div>
 <details class="announcement-archive" id="announcement-archive">
-  <summary><span lang="en">Browse past announcements</span><span lang="tr">Eski duyurulara göz at</span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary>
+  <summary><span lang="en">Browse past announcements</span><span lang="tr">Eski duyurulara göz at</span><span id="announcement-archive-count" class="archive-count" hidden aria-hidden="true"></span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary>
   <div class="announcement-archive-content">
+    <div id="announcement-search-tools" class="archive-search-tools" hidden>
+      <label for="announcement-search"><span lang="en">Search past announcements</span><span lang="tr">Eski duyurularda ara</span></label>
+      <input type="search" id="announcement-search" autocomplete="off" spellcheck="false">
+    </div>
+    <p id="announcement-no-results" role="status" hidden><span lang="en">No announcements match your search.</span><span lang="tr">Aramana uygun duyuru bulunamadı.</span></p>
     <p id="announcement-empty"><span lang="en">There are no past announcements yet. They will appear here with their original dates.</span><span lang="tr">Henüz eski duyuru yok. Önceki duyurular yayımlandıkları tarihlerle burada görünecek.</span></p>
     <div id="announcement-past" class="announcement-list"></div>
   </div>
@@ -772,6 +842,30 @@ a{color:#222!important}
   }
   empty.hidden = records.length > 1;
   archive.dataset.entries = String(Math.max(0, records.length - 1));
+  const count = document.getElementById("announcement-archive-count");
+  const search = document.getElementById("announcement-search");
+  const tools = document.getElementById("announcement-search-tools");
+  const noResults = document.getElementById("announcement-no-results");
+  const previous = records.slice(1);
+  if (count && previous.length) {
+    count.textContent = String(previous.length);
+    count.hidden = false;
+  }
+  const fold = (value) => value.toLocaleLowerCase("tr-TR").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").trim();
+  const updateSearch = () => {
+    const query = fold(search?.value || "");
+    let matched = 0;
+    for (const entry of previous) {
+      entry.hidden = query !== "" && !fold(entry.textContent).includes(query);
+      if (!entry.hidden) matched++;
+    }
+    if (noResults) noResults.hidden = query === "" || matched > 0;
+  };
+  if (search && tools && previous.length >= 3) {
+    tools.hidden = false;
+    search.addEventListener("input", updateSearch);
+  }
 
   function revealArchivedLink() {
     let id;
@@ -780,6 +874,10 @@ a{color:#222!important}
     if (!id) return;
     const target = document.getElementById(id);
     if (!target || !past.contains(target)) return;
+    if (search && target.closest("article")?.hidden) {
+      search.value = "";
+      updateSearch();
+    }
     archive.open = true;
     const insideDetails = target.closest("details.announcement-details");
     if (insideDetails) insideDetails.open = true;
