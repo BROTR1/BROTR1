@@ -871,6 +871,50 @@ html[data-personal-cursor="precision"]{--brotr-pointer:url("data:image/svg+xml,%
  html[data-personal-cursor]:not([data-personal-cursor="system"]) :is(a,button,summary,[role="button"],select,label:has(input[type="radio"])){cursor:var(--brotr-pointer),pointer}
  html[data-personal-cursor]:not([data-personal-cursor="system"]) :is(input:not([type="radio"]):not([type="checkbox"]),textarea,[contenteditable="true"]){cursor:text}
 }
+
+/* Device interaction baseline: retain zoom, respect safe areas and give touch targets space. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.appearance-dialog{inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);margin:auto;width:min(690px,calc(100% - 28px - var(--safe-left) - var(--safe-right)));max-height:min(690px,calc(100vh - 28px - var(--safe-top) - var(--safe-bottom)));max-height:min(690px,calc(100dvh - 28px - var(--safe-top) - var(--safe-bottom)))}
+.appearance-dialog-head>*{min-width:0}
+.appearance-dialog-foot{min-height:0}
+.appearance-reset,.appearance-done{min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere}
+.appearance-scroll{min-block-size:0;scrollbar-gutter:stable}
+.appearance-field select{max-width:100%;min-width:0}
+.announcement-intro h3,.announcement-intro p,.announcement-content :is(p,h4),.announcement-features li,.announcement-archive summary,.section-head h2,.directory-card :is(h3,p),.resource :is(h3,p),.project-body :is(h3,p){overflow-wrap:anywhere}
+#navigation,.language-panel,.appearance-scroll{overscroll-behavior:contain}
+:where(.nav-tools button,.appearance-dialog button,.appearance-cursor,.language-option,.btn,.filter,.browse-reset,.foot-links a,.announcement-details>summary,.announcement-archive>summary,.faq summary){touch-action:manipulation}
+@media(pointer:coarse),(max-width:700px){
+  #appearance-toggle{width:44px;min-width:44px;height:44px}
+  #language-trigger,#motion-toggle,#menu{min-height:44px;min-width:44px}
+  .appearance-field select,.search input,.archive-search-tools input{font-size:16px}
+  .appearance-cursor-body{min-height:71px}
+  .project .actions .link,.foot-links a,.browse-reset{min-height:44px}
+  .project .actions .link,.foot-links a{display:inline-flex;align-items:center}
+}
+@media(max-width:370px){
+  .nav-tools{gap:3px}
+  .nav .brand{gap:5px;flex:0 0 auto}
+  .language-control .language-trigger{padding-inline:5px}
+  .language-trigger .language-chevron{display:none}
+  .hero-news-link,.announcement-list,.project-body{min-width:0}
+  .appearance-dialog-head,.appearance-scroll,.appearance-dialog-foot{padding-inline:11px}
+  .appearance-dialog-foot{gap:5px}
+}
+@media(max-width:305px){
+  .nav .brand img{width:24px;height:24px}
+  .language-trigger .icon-globe{display:none}
+  .language-control .language-trigger{justify-content:center}
+  .nav .brand{font-size:12px;letter-spacing:.07em}
+}
+@media(orientation:portrait) and (max-width:580px){
+  .announcement-features,.appearance-fields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:460px){
+  .appearance-dialog{max-height:min(690px,calc(100vh - 16px - var(--safe-top) - var(--safe-bottom)));max-height:min(690px,calc(100dvh - 16px - var(--safe-top) - var(--safe-bottom)))}
+  .appearance-dialog-head{padding-block:7px}
+  .appearance-dialog-foot{padding-block:5px}
+  .appearance-scroll{padding-block:8px}
+}
 </style>
 <script>
 (function(){
@@ -937,8 +981,12 @@ function sync(){
 function position(){
  if(panel.hidden)return;
  const r=trigger.getBoundingClientRect(), view=window.visualViewport;
- const left=view?.offsetLeft||0,top=view?.offsetTop||0,vw=view?.width||innerWidth,vh=view?.height||innerHeight;
+ const safe=getComputedStyle(root),px=key=>Math.max(0,parseFloat(safe.getPropertyValue(key))||0);
+ const insetL=px("--safe-left"),insetR=px("--safe-right"),insetT=px("--safe-top"),insetB=px("--safe-bottom");
+ const left=(view?.offsetLeft||0)+insetL,top=(view?.offsetTop||0)+insetT;
+ const vw=Math.max(120,(view?.width||innerWidth)-insetL-insetR),vh=Math.max(100,(view?.height||innerHeight)-insetT-insetB);
  const margin=12,gap=8;
+ panel.style.maxWidth=Math.max(96,vw-margin*2)+"px";
  const below=Math.max(0,top+vh-r.bottom-gap-margin),above=Math.max(0,r.top-top-gap-margin);
  const down=below>=Math.min(260,above);
  const available=Math.max(72,down?below:above);
@@ -1288,7 +1336,10 @@ filters.forEach(b=>b.addEventListener("click",()=>chooseProjectFilter(b.dataset.
 search.addEventListener("input",filterProjects);
 reset.addEventListener("click",()=>{search.value="";chooseProjectFilter("all");search.focus({preventScroll:true});});
 filterProjects();
-const menu=byId("menu"),nav=byId("navigation");function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus();}});
+const menu=byId("menu"),nav=byId("navigation");function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+const navMode=matchMedia("(max-width: 650px), (orientation: landscape) and (max-height: 520px) and (max-width: 1024px)");
+if(navMode.addEventListener)navMode.addEventListener("change",closeMenu);else navMode.addListener?.(closeMenu);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus();}});
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const code=byId(b.dataset.copy);try{await navigator.clipboard.writeText(code.textContent);byId("copy-status").textContent=t("Command copied.","Komut kopyalandı.");b.classList.add("copy-confirmed");window.setTimeout(()=>b.classList.remove("copy-confirmed"),1000);}catch{const selection=window.getSelection();if(selection){const range=document.createRange();range.selectNodeContents(code);selection.removeAllRanges();selection.addRange(range);}byId("copy-status").textContent=t("Command selected; press Ctrl+C to copy.","Komut seçildi; Ctrl+C ile kopyalayabilirsin.");} }));
 </script>
 <script>
