@@ -686,6 +686,10 @@ main .section-head p{max-width:43ch;color:var(--editorial-muted);line-height:1.6
   .hero-news-link{max-width:100%}
 }
 @media print{.hero-news-link,.announcement-emblem-art{display:none!important}}
+
+.managed-announcement-paragraph{white-space:pre-line;overflow-wrap:anywhere}
+.announcement-chevron{flex:none;color:var(--editorial-gold)}
+.announcement-details[open]>summary .announcement-chevron{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -816,14 +820,25 @@ main .section-head p{max-width:43ch;color:var(--editorial-muted);line-height:1.6
     <div id="announcement-past" class="announcement-list"></div>
   </div>
 </details>
+<script src="brotr-news.js"></script>
 <script>
-(function () {
+(async function () {
   const featured = document.getElementById("announcement-featured");
   const archive = document.getElementById("announcement-archive");
   const past = document.getElementById("announcement-past");
   const empty = document.getElementById("announcement-empty");
   if (!featured || !archive || !past || !empty) return;
 
+  // The separately editable feed is data, not markup; the original static cards still work if it is unavailable.
+  if (globalThis.BROTRNews) {
+    try {
+      const saved = await BROTRNews.read(new URL("brotr-announcements.json", document.baseURI));
+      const cards = saved.posts.filter((row) => !document.getElementById(row.id)).map((row) => BROTRNews.render(document,row));
+      featured.append(...cards);
+    } catch (error) {
+      // Do not let an unavailable feed disable the static archive.
+    }
+  }
   const records = [...featured.children, ...past.children].filter(
     (entry) => entry.matches("article[data-published]")
   );
