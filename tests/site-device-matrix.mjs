@@ -90,12 +90,11 @@ for(const [name,w,h,touch,lang] of cases){
   await page.locator('[data-theme-select="mahoraga"]').press("Enter");
   await page.locator('html[data-identity="mahoraga"]').waitFor({state:"attached"});await noOverflow();
  });
- if(touch||w===1440)await verify("publishing desk",async()=>{
-  await page.goto(base+"yayin.html?lang="+lang);
-  await page.locator("#desk-fields fieldset").first().waitFor({state:"visible"});
-  assert.equal(await page.locator("#desk-fields fieldset").count(),10);
-  await noOverflow();
-  assert(await page.locator("#generate").isVisible());
+ if(name==="compact phone")await verify("private publishing desk",async()=>{
+  for(const path of ["yayin.html","brotr-editor.js"]){
+   const response=await page.request.get(new URL(path,base).href);
+   assert.equal(response.status(),404,path+" must not be served publicly");
+  }
  });
  if(js.length)failures.push("page errors: "+js.join(" | "));
  serious+=failures.length;touchIssues+=small.length;
