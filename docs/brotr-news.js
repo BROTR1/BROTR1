@@ -1,6 +1,7 @@
 /* BROTR announcements: shared schema and safe read-only rendering. */
 (function (root) {
   "use strict";
+  const LOCALES = [["en","en-US"],["tr","tr-TR"],["es","es-ES"],["de","de-DE"],["fr","fr-FR"],["ja","ja-JP"],["pt","pt-BR"],["ru","ru-RU"],["it","it-IT"],["zh-CN","zh-CN"]];
   const one = (v, max) => {
     if (typeof v !== "string") throw new Error("TEXT_REQUIRED");
     const text = v.trim();
@@ -19,7 +20,8 @@
     if (!v || typeof v !== "object" || !/^news-[a-z0-9](?:[a-z0-9-]{0,69}[a-z0-9])?$/u.test(v.id || "")) throw new Error("INVALID_ID");
     if (typeof v.date !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/u.test(v.date) || !Number.isFinite(Date.parse(v.date)) || new Date(v.date).toISOString() !== v.date) throw new Error("INVALID_DATE");
     const localized = (lang) => ({title:one(v[lang]?.title,96),summary:one(v[lang]?.summary,240),body:one(v[lang]?.body,6500)});
-    return {id:v.id, date:v.date, tr:localized("tr"), en:localized("en"), link:secureLink(v.link)};
+    const translated = Object.fromEntries(LOCALES.map(([lang]) => [lang,localized(lang)]));
+    return {id:v.id,date:v.date,...translated,link:secureLink(v.link)};
   }
   function catalog(v) {
     if (!v || v.version !== 1 || !Array.isArray(v.posts) || v.posts.length > 2000) throw new Error("INVALID_CATALOG");
@@ -33,12 +35,18 @@
     if (value !== undefined) el.textContent = value;
     return el;
   };
-  function localized(d, parent, names) {
-    for (const lang of ["en","tr"]) {
-      const el = create(d,"span","",names[lang]);
-      el.lang = lang;
+  function localized(d,parent,names) {
+    for(const [lang] of LOCALES){
+      const el=create(d,"span","",names[lang]);
+      el.lang=lang;el.dataset.brotrNative=lang;
+      el.hidden=lang!==(globalThis.BROTRI18N?.current||"en");
       parent.append(el);
     }
+  }
+  function ui(d,parent,key,tr){
+    const label=create(d,"span","",globalThis.BROTRI18N?.t(key,tr)||key);
+    label.dataset.i18nKey=key;label.dataset.i18nTr=tr;
+    parent.append(label);
   }
   function render(d, input) {
     const row = post(input);
@@ -48,34 +56,34 @@
     const top = create(d,"header","announcement-intro");
     const meta = create(d,"div","announcement-meta");
     const badge = create(d,"span","tag announcement-status");
-    localized(d,badge,{en:"BROTR NEWS",tr:"BROTR DUYURUSU"});
+    ui(d,badge,"BROTR NEWS","BROTR DUYURUSU");
     const time = create(d,"time");
     time.dateTime = row.date;
     const fmt = (locale) => new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:"Europe/Istanbul"}).format(new Date(row.date));
-    localized(d,time,{en:fmt("en-US"),tr:fmt("tr-TR")});
+    localized(d,time,Object.fromEntries(LOCALES.map(([lang,locale])=>[lang,fmt(locale)])));
     meta.append(badge,time);
     const heading = create(d,"h3");
     heading.id = row.id + "-heading";
-    localized(d,heading,{en:row.en.title,tr:row.tr.title});
+    localized(d,heading,Object.fromEntries(LOCALES.map(([lang])=>[lang,row[lang].title])));
     card.setAttribute("aria-labelledby",heading.id);
     const brief = create(d,"p");
-    localized(d,brief,{en:row.en.summary,tr:row.tr.summary});
+    localized(d,brief,Object.fromEntries(LOCALES.map(([lang])=>[lang,row[lang].summary])));
     top.append(meta,heading,brief);
     const disclosure = create(d,"details","announcement-details");
     const summary = create(d,"summary");
-    localized(d,summary,{en:"Read the full announcement",tr:"Duyurunun tamamını oku"});
+    ui(d,summary,"Read the full announcement","Duyurunun tamamını oku");
     const chevron = create(d,"span","announcement-chevron","⌄");
     chevron.setAttribute("aria-hidden","true");
     summary.append(chevron);
     disclosure.append(summary);
-    for (const lang of ["en","tr"]) {
+    for(const [lang] of LOCALES){
       const pane = create(d,"div","announcement-content");
-      pane.lang = lang;
+      pane.lang=lang;pane.dataset.brotrNative=lang;pane.hidden=lang!==(globalThis.BROTRI18N?.current||"en");
       for (const block of row[lang].body.split(/\n\s*\n/)) {
         pane.append(create(d,"p","managed-announcement-paragraph",block));
       }
       if (row.link) {
-        const link = create(d,"a","link",lang === "tr" ? "Bağlantıyı aç" : "Open link");
+        const link=create(d,"a","link");ui(d,link,"Open link","Bağlantıyı aç");
         link.href = row.link;
         link.rel = "noopener noreferrer";
         pane.append(link);
