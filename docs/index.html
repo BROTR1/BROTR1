@@ -1454,6 +1454,34 @@ main #language-info>.notice{padding:13px 16px;border-radius:10px;border-inline-s
 }
 @media(prefers-contrast:more){.adaptive-layer[data-motif="main"] .scene-glass-ready>.scene-glass-photo{opacity:.23}}
 </style>
+<style>
+/* Header icon feedback only; labels, targets and navigation are unchanged. */
+.site-header #navigation>a>svg{flex:none;transform-box:fill-box;transform-origin:center;transform:none}
+#navigation>a[href="#main"]{--nav-icon-y:-3px;--nav-icon-angle:0deg}
+#navigation>a[href="#announcements"]{--nav-icon-x:1px;--nav-icon-angle:-13deg}
+#navigation>a[href="#projects"]{--nav-icon-angle:15deg}
+#navigation>a[href="#games"]{--nav-icon-x:-1px;--nav-icon-angle:-13deg}
+#navigation>a[href="#apps"]{--nav-icon-y:-2px;--nav-icon-angle:12deg}
+#navigation>a[href="#websites"]{--nav-icon-x:2px;--nav-icon-angle:-5deg}
+#navigation>a[href="#social"]{--nav-icon-angle:19deg}
+#navigation>a[href="#community"]{--nav-icon-x:1px;--nav-icon-angle:7deg}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]) .site-header #navigation>a>svg{
+  transition:translate .32s cubic-bezier(.18,.78,.26,1),rotate .36s cubic-bezier(.18,.78,.26,1),scale .26s cubic-bezier(.18,.78,.26,1),opacity .19s ease,filter .24s ease;
+ }
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]) .site-header #navigation>a:focus-visible>svg{
+  translate:var(--nav-icon-x,0px) var(--nav-icon-y,-2px);rotate:var(--nav-icon-angle,0deg);
+  scale:1.16;opacity:1;filter:drop-shadow(0 0 3px rgba(var(--active-rgb),.55));
+ }
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]) .site-header #navigation>a:active>svg{scale:.84;transition-duration:.085s}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ html:not([data-motion="off"]):not([data-personal-motion="calm"]) .site-header #navigation>a:hover:not(:active)>svg{
+  translate:var(--nav-icon-x,0px) var(--nav-icon-y,-2px);rotate:var(--nav-icon-angle,0deg);
+  scale:1.16;opacity:1;filter:drop-shadow(0 0 3px rgba(var(--active-rgb),.55));
+ }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
@@ -2502,6 +2530,36 @@ document.addEventListener("dragstart",e=>{if(e.target.closest(".brand img,.mark-
  input.addEventListener?.("change", recover);
  reduced.addEventListener?.("change", recover);
  new MutationObserver(recover).observe(root, {attributes:true,attributeFilter:["data-motion","data-personal-motion","data-device-effects"]});
+})();
+</script>
+<script>
+(() => {
+ const nav = document.getElementById("navigation");
+ if (!nav) return;
+ const root = document.documentElement;
+ const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+ const running = new Map();
+ const enabled = () => !reduced.matches && root.dataset.motion !== "off" && root.dataset.personalMotion !== "calm";
+ nav.addEventListener("click", event => {
+  if (!enabled() || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const link = event.target.closest("#navigation > a");
+  const icon = link?.querySelector(":scope > svg");
+  if (!icon?.animate) return;
+  running.get(icon)?.cancel();
+  // Independent of hover's translate/rotate/scale. Never intercept the link.
+  const pulse = icon.animate([
+   {transform:"translateY(0) scale(1)",offset:0},
+   {transform:"translateY(1px) scale(.76)",offset:.18},
+   {transform:"translateY(-3px) scale(1.24)",filter:"brightness(1.55) drop-shadow(0 0 4px currentColor)",offset:.48},
+   {transform:"translateY(.5px) scale(.95)",offset:.76},
+   {transform:"translateY(0) scale(1)",offset:1}
+  ],{duration:390,easing:"cubic-bezier(.22,.68,.26,1)"});
+  running.set(icon,pulse);
+  pulse.finished.catch(() => {}).finally(() => { if (running.get(icon) === pulse) running.delete(icon); });
+ },{capture:true});
+ function sync(){ if (!enabled()) { running.forEach(animation => animation.cancel()); running.clear(); } }
+ reduced.addEventListener?.("change",sync);
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["data-motion","data-personal-motion"]});
 })();
 </script>
 </body></html>
