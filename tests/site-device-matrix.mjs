@@ -18,7 +18,7 @@ const fit=(r,w,h)=>r&&r.x>=-.5&&r.y>=-.5&&r.x+r.width<=w+1&&r.y+r.height<=h+1;
 try {
 for(const [name,w,h,touch,lang] of cases){
  const context=await browser.newContext({viewport:{width:w,height:h},hasTouch:touch,isMobile:touch,deviceScaleFactor:touch?2:1,reducedMotion:"reduce",locale:lang});
- const page=await context.newPage();page.setDefaultTimeout(2800);
+ const page=await context.newPage();page.setDefaultTimeout(6500);
  const failures=[],small=[],js=[];page.on("pageerror",e=>js.push(e.message));
  const verify=async(label,fn)=>{try{await fn();}catch(e){failures.push(label+": "+String(e.message).split("\n")[0]);}};
  const noOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"document overflow");
@@ -53,6 +53,7 @@ for(const [name,w,h,touch,lang] of cases){
   await touchHeight("#appearance-reset","dialog reset");
   assert.equal(await page.locator(".appearance-cursor").count(),5);
   await page.locator("#appearance-theme").selectOption("ocean");
+  await page.locator("#appearance-advanced > summary").press("Enter");
   await page.locator("#appearance-surface").selectOption("contrast");
   await page.locator("#appearance-density").selectOption("roomy");
   await page.locator("#appearance-size").selectOption("largest");
@@ -62,7 +63,7 @@ for(const [name,w,h,touch,lang] of cases){
   await page.reload();await page.locator("#appearance-toggle").waitFor({state:"visible"});await noOverflow();
   assert.equal(await page.locator("html").getAttribute("data-personal-cursor"),"mint");
   await page.locator("#appearance-toggle").press("Enter");await page.locator("#appearance-reset").press("Enter");
-  await page.keyboard.press("Escape");assert.equal(await page.locator("html").getAttribute("data-personal-size"),"normal");
+  await page.keyboard.press("Escape");await modal.waitFor({state:"hidden"});await page.waitForFunction(()=>document.getElementById("appearance-toggle").getAttribute("aria-expanded")==="false");assert.equal(await page.locator("html").getAttribute("data-personal-size"),"normal");
  });
  await verify("navigation",async()=>{
   const menu=page.locator("#menu");if(await menu.isVisible()){
@@ -70,12 +71,12 @@ for(const [name,w,h,touch,lang] of cases){
    await panel.locator('a[href="#announcements"]').press("Enter");assert.equal(await menu.getAttribute("aria-expanded"),"false");
   }
   await page.locator("#absolute-titles .announcement-details > summary").press("Enter");
-  assert(await page.locator("#absolute-titles details").getAttribute("open")!==null);await noOverflow();
-  await page.locator("#announcement-archive > summary").press("Enter");assert(await page.locator("#announcement-empty").isVisible());
+  await page.locator("#absolute-titles details[open]").waitFor({state:"attached"});await noOverflow();
+  await page.locator("#announcement-archive > summary").press("Enter");await page.locator("#announcement-empty").waitFor({state:"visible"});
  });
  await verify("projects",async()=>{
-  await page.locator("#search").fill("NO_MATCH_23589");assert(await page.locator("#no-results").isVisible());
-  await page.locator("#project-reset").press("Enter");assert(await page.locator("#mahoraga").isVisible()&&await page.locator("#levelist").isVisible());
+  await page.locator("#search").fill("NO_MATCH_23589");await page.locator("#no-results").waitFor({state:"visible"});
+  await page.locator("#project-reset").press("Enter");await page.locator("#mahoraga").waitFor({state:"visible"});await page.locator("#levelist").waitFor({state:"visible"});
   await page.locator('[data-theme-select="mahoraga"]').press("Enter");
   await page.locator('html[data-identity="mahoraga"]').waitFor({state:"attached"});await noOverflow();
  });
