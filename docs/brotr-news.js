@@ -48,15 +48,56 @@
     label.dataset.i18nKey=key;label.dataset.i18nTr=tr;
     parent.append(label);
   }
+  // Rich editorial blocks use text only: ## Heading, then - Title | Description.
+  // Plain announcements continue to render as paragraphs, including malformed blocks.
+  function renderBody(d, pane, body) {
+    let sectionIndex=0;
+    for (const block of body.split(/\n\s*\n/)) {
+      const lines=block.split(/\r?\n/);
+      const heading=lines[0].match(/^##\s+(.{1,120})$/u);
+      const cards=lines.slice(1).map(line=>line.match(/^-\s+([^|]{1,150})\s*\|\s*(\S.*)$/u));
+      if (!heading || !cards.length || !cards.every(Boolean)) {
+        pane.append(create(d,"p","managed-announcement-paragraph",block));
+        continue;
+      }
+      const section=create(d,"section","managed-feature-group");
+      section.dataset.featureGroup=String(++sectionIndex);
+      const title=create(d,"h4","",heading[1].trim());
+      const list=create(d,"ul","announcement-features");
+      for(const match of cards){
+        const item=create(d,"li");
+        item.append(create(d,"strong","",match[1].trim()),create(d,"span","",match[2].trim()));
+        list.append(item);
+      }
+      section.append(title,list);pane.append(section);
+    }
+  }
+  const titlesUpdateId="news-absolute-titles-development-2026-12-25";
+  const titlesStatus={"en":"IN DEVELOPMENT","tr":"GELİŞTİRME AŞAMASINDA","es":"EN DESARROLLO","de":"IN ENTWICKLUNG","fr":"EN DÉVELOPPEMENT","ja":"開発中","pt":"EM DESENVOLVIMENTO","ru":"В РАЗРАБОТКЕ","it":"IN SVILUPPO","zh-CN":"开发中"};
+  const titlesRelease={"en":"Release date: to be announced","tr":"Çıkış tarihi: henüz açıklanmadı","es":"Fecha por anunciar","de":"Termin noch offen","fr":"Date à annoncer","ja":"公開日未定","pt":"Data a anunciar","ru":"Дата не объявлена","it":"Data da annunciare","zh-CN":"发布日期待定"};
+  function titlesEmblem(d) {
+    const art=create(d,"div","announcement-emblem-art");
+    art.setAttribute("aria-hidden","true");
+    const svg=d.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 96 96");svg.setAttribute("focusable","false");
+    const rect=d.createElementNS(svg.namespaceURI,"rect");
+    for (const [key,value] of Object.entries({x:5,y:5,width:86,height:86,rx:21,fill:"currentColor","fill-opacity":".075",stroke:"currentColor","stroke-opacity":".42"}))rect.setAttribute(key,value);
+    const path=d.createElementNS(svg.namespaceURI,"path");
+    for (const [key,value] of Object.entries({d:"M25 37 37 43 48 29 59 43 71 37 65 61H31Z M34 68h28",fill:"none",stroke:"currentColor","stroke-width":"3.25","stroke-linecap":"round","stroke-linejoin":"round"}))path.setAttribute(key,value);
+    svg.append(rect,path);art.append(svg);return art;
+  }
   function render(d, input) {
     const row = post(input);
+    const titlesUpdate=row.id===titlesUpdateId;
     const card = create(d,"article","panel announcement-card");
     card.id = row.id;
+    if(titlesUpdate)card.classList.add("titles-development-update");
     card.dataset.published = row.date;
     const top = create(d,"header","announcement-intro");
     const meta = create(d,"div","announcement-meta");
     const badge = create(d,"span","tag announcement-status");
-    ui(d,badge,"BROTR NEWS","BROTR DUYURUSU");
+    if(titlesUpdate)localized(d,badge,titlesStatus);
+    else ui(d,badge,"BROTR NEWS","BROTR DUYURUSU");
     const time = create(d,"time");
     time.dateTime = row.date;
     const fmt = (locale) => new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:"Europe/Istanbul"}).format(new Date(row.date));
@@ -68,7 +109,13 @@
     card.setAttribute("aria-labelledby",heading.id);
     const brief = create(d,"p");
     localized(d,brief,Object.fromEntries(LOCALES.map(([lang])=>[lang,row[lang].summary])));
+    if(titlesUpdate)top.append(titlesEmblem(d));
     top.append(meta,heading,brief);
+    if(titlesUpdate){
+      const target=create(d,"div","announcement-target");
+      const release=create(d,"span","announcement-date");localized(d,release,titlesRelease);
+      target.append(create(d,"span","tag","Minecraft Java Edition"),create(d,"span","tag","NeoForge 1.21.1"),release);top.append(target);
+    }
     const disclosure = create(d,"details","announcement-details");
     const summary = create(d,"summary");
     ui(d,summary,"Read the full announcement","Duyurunun tamamını oku");
@@ -79,9 +126,7 @@
     for(const [lang] of LOCALES){
       const pane = create(d,"div","announcement-content");
       pane.lang=lang;pane.dataset.brotrNative=lang;pane.hidden=lang!==(globalThis.BROTRI18N?.current||"en");
-      for (const block of row[lang].body.split(/\n\s*\n/)) {
-        pane.append(create(d,"p","managed-announcement-paragraph",block));
-      }
+      renderBody(d,pane,row[lang].body);
       if (row.link) {
         const link=create(d,"a","link");ui(d,link,"Open link","Bağlantıyı aç");
         link.href = row.link;
