@@ -695,6 +695,23 @@ main .section-head p{max-width:43ch;color:var(--editorial-muted);line-height:1.6
 .announcement-chevron{flex:none;color:var(--editorial-gold)}
 .announcement-details[open]>summary .announcement-chevron{transform:rotate(180deg)}
 
+/* Rich editorial announcements: same visual language as the original feature grid. */
+.managed-feature-group{margin-block:clamp(19px,3.2vw,34px);min-width:0}
+.managed-feature-group h4{color:#f1d4a0;margin:0 0 11px;padding-bottom:8px;border-bottom:1px solid var(--studio-stroke);font-size:1rem;letter-spacing:.015em;line-height:1.45}
+.managed-feature-group .announcement-features{gap:10px}
+.managed-feature-group .announcement-features li{background:linear-gradient(122deg,rgba(183,142,88,.07),rgba(255,255,255,.018));border-color:rgba(188,157,110,.24);padding:12px 14px;transition:background .22s ease,border-color .22s ease;line-height:1.5;overflow-wrap:anywhere}
+.managed-feature-group .announcement-features li strong{display:block;font-size:1rem;line-height:1.4}
+.managed-feature-group .announcement-features li span{margin-top:5px;line-height:1.52}
+.managed-feature-group .announcement-features li:hover{border-color:rgba(231,185,113,.52);background:rgba(183,142,88,.13)}
+.titles-development-update .managed-feature-group[data-feature-group="3"] li{background:linear-gradient(125deg,rgba(141,105,206,.12),rgba(255,255,255,.018));border-color:rgba(176,141,241,.3)}
+.titles-development-update .managed-feature-group[data-feature-group="3"] li:last-child{background:linear-gradient(125deg,rgba(197,144,50,.13),rgba(255,255,255,.018));border-color:rgba(219,179,90,.4)}
+.titles-development-update .announcement-content>.managed-announcement-paragraph:first-child{padding:12px 14px;border-inline-start:2px solid #c8a36a;border-radius:0 8px 8px 0;background:rgba(183,142,88,.065);max-width:none;margin-block:8px 0}
+.titles-development-update .announcement-content>.link{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border-radius:9px;border:1px solid rgba(188,157,110,.4);background:rgba(183,142,88,.08)}
+@media(min-width:561px){.managed-feature-group .announcement-features li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:560px){.managed-feature-group .announcement-features li{padding:11px 12px}.managed-feature-group h4{font-size:.96rem}}
+@media(prefers-reduced-motion:reduce){.managed-feature-group .announcement-features li{transition:none}}
+
+
 /* BROTR | Studio presentation */
 :root{--studio-white:#f3f6fc;--studio-copy:#c7d1df;--studio-dark:#101521;--studio-line:#a4b5cd29}
 .site-header{background:linear-gradient(180deg,#101621f7,#0d121bf5);border-bottom-color:var(--studio-line)}
@@ -1739,7 +1756,7 @@ sync();
   </div>
 </details>
 <script src="brotr-i18n.js?v=20261214-menu2"></script>
-<script src="brotr-news.js"></script>
+<script src="brotr-news.js?v=20261225-feature-grid"></script>
 <script>
 (function () {
   "use strict";
